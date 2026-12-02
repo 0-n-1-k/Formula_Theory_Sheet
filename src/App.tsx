@@ -550,6 +550,7 @@ export interface FormulaCardViewProps {
   onPeekTopic?: (topicId: string) => void;
   onPinCard?: (card: FormulaCardRecord) => void;
   isPinned?: boolean;
+  isHudMode?: boolean;
   hideContext?: boolean;
   topicTitle?: string;
   showTopicTag?: boolean;
@@ -576,6 +577,7 @@ export const FormulaCardView = memo(function FormulaCardView({
   onPeekTopic,
   onPinCard,
   isPinned = false,
+  isHudMode = false,
   hideContext = false,
   topicTitle,
   showTopicTag = false,
@@ -702,8 +704,8 @@ export const FormulaCardView = memo(function FormulaCardView({
           {onPeekTopic ? (
             <button
               type="button"
-              className="fm-hud-btn fm-peek-btn"
-              aria-label={`Peek full topic for ${card.title}`}
+              className="fm-hud-btn fm-topic-btn"
+              aria-label={`View all cards in topic for ${card.title}`}
               data-tip="View all cards in this topic"
               data-tip-tone="course"
               onClick={(e) => {
@@ -711,22 +713,42 @@ export const FormulaCardView = memo(function FormulaCardView({
                 onPeekTopic(card.topicId);
               }}
             >
-              [PEEK TOPIC]
+              Topic
             </button>
           ) : null}
           {onPinCard ? (
             <button
               type="button"
               className={`fm-hud-btn fm-pin-btn${isPinned ? ' on' : ''}`}
-              aria-label={`Pin ${card.title} to fullscreen corner dock`}
-              data-tip={isPinned ? 'Pinned to your screen' : 'Pin this card while you practice'}
+              aria-label={
+                isPinned
+                  ? `Unpin ${card.title} from PDF`
+                  : `Pin ${card.title} onto PDF`
+              }
+              aria-pressed={isPinned}
+              data-tip={isPinned ? 'Unpin card' : 'Pin onto PDF'}
               data-tip-tone="course"
               onClick={(e) => {
                 e.stopPropagation();
                 onPinCard(card);
               }}
             >
-              {isPinned ? '[PINNED]' : '[PIN]'}
+              <svg
+                className="fm-pin-icon"
+                width="12"
+                height="12"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9.8 2.2L13.8 6.2L12.1 7.9L10.9 7.5L8.2 10.2L8.7 12.1L7.3 13.5L4.9 11.1L2.2 13.8" />
+                <path d="M4.9 11.1L2.5 8.7L3.9 7.3L5.8 7.8L8.5 5.1L8.1 3.9L9.8 2.2" />
+              </svg>
+              <span>{isPinned ? 'Pinned' : 'Pin'}</span>
             </button>
           ) : null}
           {onSaveNote ? (
@@ -810,23 +832,51 @@ export const FormulaCardView = memo(function FormulaCardView({
             Copy
           </button>
         </span>
-        <span className="fmh-corner-actions">
-          {onCopyDeepLink ? (
-            <button
-              type="button"
-              className="fmlink-btn"
-              aria-label="Copy direct link"
-              data-tip="Copy direct link"
-              data-tip-tone="neutral"
-              onClick={(e) => {
-                e.stopPropagation();
-                onCopyDeepLink(card);
-              }}
+        {!isHudMode ? (
+          <span className="fmh-corner-actions">
+            {onCopyDeepLink ? (
+              <button
+                type="button"
+                className="fmlink-btn"
+                aria-label="Copy direct link"
+                data-tip="Copy direct link"
+                data-tip-tone="neutral"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onCopyDeepLink(card);
+                }}
+              >
+                <svg
+                  className="fmlink-icon"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M10 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-3" />
+                  <path d="M16 3l5 5-5 5" />
+                  <path d="M21 8h-6.5a6.5 6.5 0 0 0-6.5 6.5V16" />
+                </svg>
+              </button>
+            ) : null}
+            <a
+              href={reportTypoHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fmtypo"
+              aria-label="Report Problem"
+              data-tip="Report Problem"
+              data-tip-tone="warn"
+              onClick={(e) => e.stopPropagation()}
             >
               <svg
-                className="fmlink-icon"
-                width="14"
-                height="14"
+                width="15"
+                height="15"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -835,39 +885,13 @@ export const FormulaCardView = memo(function FormulaCardView({
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <path d="M10 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-3" />
-                <path d="M16 3l5 5-5 5" />
-                <path d="M21 8h-6.5a6.5 6.5 0 0 0-6.5 6.5V16" />
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13.2" />
+                <circle cx="12" cy="17" r="0.85" fill="currentColor" stroke="none" />
               </svg>
-            </button>
-          ) : null}
-          <a
-            href={reportTypoHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="fmtypo"
-            aria-label="Report Problem"
-            data-tip="Report Problem"
-            data-tip-tone="warn"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-              <line x1="12" y1="9" x2="12" y2="13.2" />
-              <circle cx="12" cy="17" r="0.85" fill="currentColor" stroke="none" />
-            </svg>
-          </a>
-        </span>
+            </a>
+          </span>
+        ) : null}
       </div>
       <div className="fmbody">
         {card.htmlContent ? (
@@ -1581,7 +1605,11 @@ export default function App() {
   const [hudScope, setHudScope] = useState<'ALL' | 'FM' | 'THM'>('ALL');
   const [hudCourseScope, setHudCourseScope] = useState<'COURSE' | 'ALL'>('COURSE');
   const [hudRenderLimit, setHudRenderLimit] = useState<number>(12);
-  const [hudHeightPx, setHudHeightPx] = useState<number | null>(null);
+  const [hudHeightPx, setHudHeightPx] = useState<number>(() =>
+    typeof window !== 'undefined'
+      ? clampHudHeightPx(Math.max(460, Math.round(window.innerHeight * 0.52)), window.innerHeight)
+      : 460
+  );
   const [isResizingHud, setIsResizingHud] = useState<boolean>(false);
   const [peekTopicId, setPeekTopicId] = useState<string | null>(null);
   const [pinnedCards, setPinnedCards] = useState<FormulaCardRecord[]>([]);
@@ -1611,7 +1639,7 @@ export default function App() {
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const fsSearchInputRef = useRef<HTMLInputElement | null>(null);
   const fsSearchHudRef = useRef<HTMLDivElement | null>(null);
-  const hudHeightRef = useRef<number | null>(null);
+  const hudHeightRef = useRef<number>(hudHeightPx);
   const pinnedCardDomRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const fsTopicStripRef = useRef<HTMLDivElement | null>(null);
   const fsHudResultsRef = useRef<HTMLDivElement | null>(null);
@@ -1954,7 +1982,6 @@ export default function App() {
       }
       setPinnedLayouts((prev) => clampPinnedLayoutsToViewport(prev, vw, vh));
       setHudHeightPx((prev) => {
-        if (prev === null) return null;
         const clamped = clampHudHeightPx(prev, vh);
         hudHeightRef.current = clamped;
         return clamped;
@@ -2030,7 +2057,6 @@ export default function App() {
       const hudEl = fsSearchHudRef.current;
       if (hudEl) {
         hudEl.style.height = `${nextHeight}px`;
-        hudEl.style.maxHeight = `${nextHeight}px`;
       }
     };
 
@@ -2049,7 +2075,7 @@ export default function App() {
       const finalHeight =
         latestClientY !== null
           ? clampHudHeightPx(latestClientY, window.innerHeight)
-          : hudHeightRef.current ?? Math.round(window.innerHeight * 0.5);
+          : hudHeightRef.current;
       hudHeightRef.current = finalHeight;
       setHudHeightPx(finalHeight);
       const neededCards = Math.max(12, Math.ceil(finalHeight / 95) * 3);
@@ -5855,7 +5881,9 @@ export default function App() {
                             type="button"
                             id="fsHudPullTab"
                             className="fs-hud-pull-tab"
-                            aria-label="Open Fullscreen Formula Search HUD"
+                            aria-label="Open Quick-Glance Search HUD"
+                            data-tip="Open Quick Glance (/)"
+                            data-tip-tone="course"
                             onClick={() => {
                               setFsHudPointerTop(true);
                               window.requestAnimationFrame(() => {
@@ -5863,11 +5891,11 @@ export default function App() {
                               });
                             }}
                           >
-                            <span>SEARCH HUD</span>
+                            <span>QUICK GLANCE</span>
                             <span className="fs-hud-pull-key">/</span>
                             {pinnedCards.length > 0 ? (
                               <span className="fs-hud-pull-pins">
-                                {pinnedCards.length} PINNED
+                                {pinnedCards.length} pinned
                               </span>
                             ) : null}
                           </button>
@@ -5881,11 +5909,7 @@ export default function App() {
                       id="fsSearchHud"
                       role="region"
                       aria-label="Fullscreen Quick-Glance Formula and Theorem Search HUD"
-                      style={
-                        hudHeightPx !== null
-                          ? { height: `${hudHeightPx}px`, maxHeight: `${hudHeightPx}px` }
-                          : undefined
-                      }
+                      style={{ height: `${hudHeightPx}px` }}
                       onMouseEnter={() => {
                         if (!fsHudHovered) setFsHudHovered(true);
                       }}
@@ -5900,27 +5924,29 @@ export default function App() {
                         }
                       }}
                     >
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          gap: '10px',
-                          flexWrap: 'wrap',
-                        }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                          <span className="ntype-badge" style={{ color: 'var(--accent)' }}>
-                            [:: QUICK-GLANCE HUD ::]
-                          </span>
-                          <div className="chip-group" role="group" aria-label="HUD Search Scope">
+                      <div className="fs-hud-header">
+                        <div className="fs-hud-header-left">
+                          <span className="fs-hud-title">QUICK GLANCE</span>
+                          <div
+                            className="fs-hud-scope-strip"
+                            role="group"
+                            aria-label="HUD Search Scope"
+                          >
                             {(['ALL', 'FM', 'THM'] as const).map((scMode) => (
                               <button
                                 key={scMode}
                                 type="button"
-                                className={`chip-btn${hudScope === scMode ? ' active' : ''}`}
+                                className={`fs-hud-scope-btn${hudScope === scMode ? ' active' : ''}`}
                                 data-hud-scope={scMode}
                                 aria-pressed={hudScope === scMode}
+                                data-tip={
+                                  scMode === 'ALL'
+                                    ? 'Show formulas and theorems'
+                                    : scMode === 'FM'
+                                    ? 'Show formulas only'
+                                    : 'Show theorems only'
+                                }
+                                data-tip-tone="course"
                                 onClick={() => setHudScope(scMode)}
                               >
                                 {scMode === 'ALL'
@@ -5931,62 +5957,109 @@ export default function App() {
                               </button>
                             ))}
                           </div>
-                          {peekedSection ? (
+                          {peekedSection && hudQuery.trim().length > 0 ? (
                             <button
                               type="button"
                               id="btnBackToHudResults"
-                              className="sb-btn"
-                              style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+                              className="fs-hud-back-btn"
+                              data-tip="Return to search results"
+                              data-tip-tone="course"
                               onClick={() => setPeekTopicId(null)}
                             >
-                              [&lt;- BACK TO SEARCH RESULTS]
+                              <svg
+                                width="13"
+                                height="13"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.75"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                              >
+                                <path d="M10 3.5L5.5 8L10 12.5" />
+                              </svg>
+                              <span>Back to results</span>
                             </button>
                           ) : null}
                         </div>
 
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                          {QUICK_SHORTCUTS.map((sc) => (
-                            <button
-                              key={sc}
-                              type="button"
-                              className="sh-shortcut-pill"
-                              onMouseDown={(e) => e.preventDefault()}
-                              onClick={() => {
-                                setHudQuery(sc);
-                                setPeekTopicId(null);
-                                recordSearchHistory(sc);
-                              }}
-                            >
-                              {sc}
-                            </button>
-                          ))}
+                        <div className="fs-hud-header-mid">
+                          <div
+                            className="fs-hud-shortcuts-strip"
+                            role="group"
+                            aria-label="Quick search shortcuts"
+                          >
+                            {QUICK_SHORTCUTS.map((sc) => {
+                              const isShortcutActive =
+                                hudQuery.trim().toLowerCase() === sc.toLowerCase();
+                              return (
+                                <button
+                                  key={sc}
+                                  type="button"
+                                  className={`fs-hud-shortcut-pill${isShortcutActive ? ' active' : ''}`}
+                                  data-tip={`Search "${sc}"`}
+                                  data-tip-tone="course"
+                                  onMouseDown={(e) => e.preventDefault()}
+                                  onClick={() => {
+                                    setHudQuery(sc);
+                                    setPeekTopicId(null);
+                                    recordSearchHistory(sc);
+                                  }}
+                                >
+                                  {sc}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <div className="fs-hud-header-right">
                           {pinnedCards.length > 0 ? (
                             <button
                               type="button"
                               id="fsUnpinAllBtn"
-                              className="sb-btn fm-unpin-btn"
+                              className="fs-hud-unpin-all-btn"
+                              data-tip="Remove all pinned cards"
+                              data-tip-tone="danger"
                               onClick={handleUnpinAll}
                             >
-                              [UNPIN ALL ({pinnedCards.length})]
+                              Unpin all · {pinnedCards.length}
                             </button>
                           ) : null}
                           <button
                             type="button"
-                            className="sb-btn"
+                            id="fsHudCloseBtn"
+                            className="fs-hud-close-btn"
+                            aria-label="Hide panel"
+                            data-tip="Hide panel (Esc)"
+                            data-tip-tone="neutral"
                             onClick={retractHud}
                           >
-                            [HIDE HUD]
+                            <svg
+                              width="14"
+                              height="14"
+                              viewBox="0 0 14 14"
+                              fill="none"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M3.25 3.25L10.75 10.75M10.75 3.25L3.25 10.75"
+                                stroke="currentColor"
+                                strokeWidth="1.6"
+                                strokeLinecap="round"
+                              />
+                            </svg>
                           </button>
                         </div>
                       </div>
 
                       <div
-                        className={`search-wrap${hudQuery.trim().length > 0 ? ' has-query' : ''}`}
-                        style={{ flex: '0 0 auto' }}
+                        className={`search-wrap fs-hud-search-wrap${hudQuery.trim().length > 0 ? ' has-query' : ''}${
+                          hudDisplayedCards.length === 0 ? ' zero-match' : ''
+                        }`}
+                        role="search"
                       >
-                        <label htmlFor="fsFmq" className="search-prefix">
-                          [/]
-                        </label>
                         <input
                           ref={fsSearchInputRef}
                           type="search"
@@ -6006,74 +6079,114 @@ export default function App() {
                               recordSearchHistory(hudQuery);
                             }
                           }}
-                          placeholder="Search formulas, theories or definitions in-place..."
+                          placeholder="Search formulas, theories or definitions"
                           aria-label="Search formulas, theories or definitions in-place"
                           autoComplete="off"
                           spellCheck={false}
-                          style={{
-                            width: '100%',
-                            height: '40px',
-                            padding: '0 140px 0 46px',
-                            borderRadius: '10px',
-                            border: '1px solid var(--accent)',
-                            background: 'rgba(8, 8, 12, 0.92)',
-                            color: 'var(--text-primary)',
-                            fontSize: 'var(--fs-base)',
-                            outline: 'none',
-                          }}
                         />
-                        <button
-                          type="button"
-                          className="search-clear-btn"
-                          hidden={!hudQuery && !peekTopicId}
-                          onClick={() => {
-                            setHudQuery('');
-                            setPeekTopicId(null);
-                          }}
-                        >
-                          [CLR]
-                        </button>
-                        <span className="fmstat">
-                          {hudDisplayedCards.length} SHOWN
+                        <span className="search-right-meta">
+                          <button
+                            type="button"
+                            className="fs-search-clear-btn"
+                            aria-label="Clear search"
+                            data-tip="Clear"
+                            data-tip-tone="neutral"
+                            hidden={hudQuery.length === 0}
+                            onClick={() => {
+                              setHudQuery('');
+                              setPeekTopicId(null);
+                              fsSearchInputRef.current?.focus();
+                            }}
+                          >
+                            <svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 14 14"
+                              fill="none"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M3.25 3.25L10.75 10.75M10.75 3.25L3.25 10.75"
+                                stroke="currentColor"
+                                strokeWidth="1.7"
+                                strokeLinecap="round"
+                              />
+                            </svg>
+                          </button>
+                          <span className="fmstat fs-hud-count-pill" role="status" aria-live="polite">
+                            {hudDisplayedCards.length} shown
+                          </span>
                         </span>
                       </div>
 
                       <div className="fs-topic-toolbar">
                         <button
                           type="button"
-                          className={`fm-hud-btn${hudCourseScope === 'ALL' ? ' on' : ''}`}
+                          className={`fs-scope-toggle-pill${hudCourseScope === 'ALL' ? ' active' : ''}`}
                           onClick={() => {
                             setHudCourseScope((prev) => (prev === 'COURSE' ? 'ALL' : 'COURSE'));
                             setPeekTopicId(null);
                           }}
-                          data-tip="Switch between this course and all courses"
+                          data-tip={
+                            hudCourseScope === 'COURSE'
+                              ? 'Switch to all courses'
+                              : `Filter to ${activePracticeModule.courseBadge}`
+                          }
                           data-tip-tone="course"
                         >
                           {hudCourseScope === 'COURSE'
-                            ? `[SCOPE: ${activePracticeModule.courseBadge} (${hudCourseSections.length} TOPICS)]`
-                            : `[SCOPE: ALL COURSES (${hudCourseSections.length} TOPICS)]`}
+                            ? `${activePracticeModule.courseBadge} · ${hudCourseSections.length}`
+                            : `All courses · ${hudCourseSections.length}`}
                         </button>
 
                         <div className="fs-topic-scroll-btns">
                           <button
                             type="button"
-                            className="fm-hud-btn"
-                            aria-label="Scroll topic pills left"
+                            className="fs-topic-scroll-btn"
+                            aria-label="Scroll topics left"
+                            data-tip="Scroll topics left"
+                            data-tip-tone="neutral"
                             onClick={() => {
                               fsTopicStripRef.current?.scrollBy({ left: -320, behavior: 'smooth' });
                             }}
                           >
-                            [&lt;]
+                            <svg
+                              width="14"
+                              height="14"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.75"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M10 3.5L5.5 8L10 12.5" />
+                            </svg>
                           </button>
                           <button
                             type="button"
-                            className="fm-hud-btn"
-                            aria-label="Scroll topic pills right"
+                            className="fs-topic-scroll-btn"
+                            aria-label="Scroll topics right"
+                            data-tip="Scroll topics right"
+                            data-tip-tone="neutral"
                             onClick={() => {
                               fsTopicStripRef.current?.scrollBy({ left: 320, behavior: 'smooth' });
                             }}
                           >
-                            [&gt;]
+                            <svg
+                              width="14"
+                              height="14"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.75"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M6 3.5L10.5 8L6 12.5" />
+                            </svg>
                           </button>
                         </div>
 
@@ -6092,9 +6205,12 @@ export default function App() {
                             type="button"
                             className={`fs-topic-pill${peekTopicId === null ? ' active' : ''}`}
                             data-peek-topic="ALL"
+                            data-tip="Show all topics in current scope"
+                            data-tip-tone="course"
                             onClick={() => setPeekTopicId(null)}
                           >
-                            All Topics ({hudTotalCourseCardsCount})
+                            <span className="fs-topic-pill-title">All Topics</span>
+                            <span className="fs-topic-pill-count">{hudTotalCourseCardsCount}</span>
                           </button>
                           {hudCourseSections.map((sec) => (
                             <button
@@ -6102,13 +6218,17 @@ export default function App() {
                               type="button"
                               className={`fs-topic-pill${peekTopicId === sec.id ? ' active' : ''}`}
                               data-peek-topic={sec.id}
+                              data-tip={`${sec.course} · ${sec.title}`}
+                              data-tip-tone="course"
                               onClick={() =>
                                 setPeekTopicId((prev) => (prev === sec.id ? null : sec.id))
                               }
                             >
-                              {hudCourseScope === 'ALL'
-                                ? `[${sec.course}] ${sec.title} (${sec.cards.length})`
-                                : `${sec.title} (${sec.cards.length})`}
+                              {hudCourseScope === 'ALL' ? (
+                                <span className="fs-topic-pill-course">{sec.course}</span>
+                              ) : null}
+                              <span className="fs-topic-pill-title">{sec.title}</span>
+                              <span className="fs-topic-pill-count">{sec.cards.length}</span>
                             </button>
                           ))}
                         </div>
@@ -6128,52 +6248,65 @@ export default function App() {
                           }
                         }}
                       >
-                        <div className="fmgrid">
-                          {hudVisibleCards.map((card, idx) => {
-                            const rawWide = Boolean(cardLayoutMetaById.get(card.id)?.isWide);
-                            const effectiveIsWide =
-                              rawWide || hudRowLayout.promotedWideIds.has(card.id);
+                        {hudVisibleCards.length > 0 ? (
+                          <div className="fmgrid">
+                            {hudVisibleCards.map((card, idx) => {
+                              const rawWide = Boolean(cardLayoutMetaById.get(card.id)?.isWide);
+                              const effectiveIsWide =
+                                rawWide || hudRowLayout.promotedWideIds.has(card.id);
 
-                            return (
-                              <FormulaCardView
-                                key={`hud-${card.id}`}
-                                card={card}
-                                cardIndex={idx + 1}
-                                isWide={effectiveIsWide}
-                                showTopicTag={isPdfFullscreen}
-                                topicTitle={topicTitleById.get(card.topicId)}
-                                isLearned={Boolean(persisted.learned[card.id])}
-                                isStarred={Boolean(persisted.starred[card.id])}
-                                noteText={persisted.notes?.[card.id] || ''}
-                                isKeyboardActive={idx === activeHudNavIndex}
-                                isHidden={false}
-                                selfTest={Boolean(persisted.selfTest)}
-                                hideContext={true}
-                                onToggleStar={handleToggleStar}
-                                onToggleLearned={handleToggleLearned}
-                                onCopyLatex={handleCopyLatex}
-                                onSaveNote={handleSaveNote}
-                                onCopyDeepLink={handleCopyDeepLink}
-                                onPeekTopic={(tId) => setPeekTopicId(tId)}
-                                onPinCard={handlePinCard}
-                                isPinned={pinnedCards.some((p) => p.id === card.id)}
-                                highlightTokens={hudTokens.length > 0 ? hudTokens : undefined}
-                              />
-                            );
-                          })}
-                        </div>
+                              return (
+                                <FormulaCardView
+                                  key={`hud-${card.id}`}
+                                  card={card}
+                                  cardIndex={idx + 1}
+                                  isWide={effectiveIsWide}
+                                  isHudMode={true}
+                                  showTopicTag={isPdfFullscreen && peekTopicId === null}
+                                  topicTitle={topicTitleById.get(card.topicId)}
+                                  isLearned={Boolean(persisted.learned[card.id])}
+                                  isStarred={Boolean(persisted.starred[card.id])}
+                                  noteText={persisted.notes?.[card.id] || ''}
+                                  isKeyboardActive={idx === activeHudNavIndex}
+                                  isHidden={false}
+                                  selfTest={Boolean(persisted.selfTest)}
+                                  hideContext={true}
+                                  onToggleStar={handleToggleStar}
+                                  onToggleLearned={handleToggleLearned}
+                                  onCopyLatex={handleCopyLatex}
+                                  onSaveNote={handleSaveNote}
+                                  onCopyDeepLink={handleCopyDeepLink}
+                                  onPeekTopic={
+                                    peekTopicId === card.topicId
+                                      ? undefined
+                                      : (tId) => setPeekTopicId(tId)
+                                  }
+                                  onPinCard={handlePinCard}
+                                  isPinned={pinnedCards.some((p) => p.id === card.id)}
+                                  highlightTokens={hudTokens.length > 0 ? hudTokens : undefined}
+                                />
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <div className="fs-hud-empty">
+                            <span>No matching cards found in this scope.</span>
+                          </div>
+                        )}
                         {hudVisibleCards.length < hudDisplayedCards.length ? (
-                          <div style={{ display: 'flex', justifyContent: 'center', padding: '10px 0 4px' }}>
+                          <div className="fs-hud-load-more-wrap">
                             <button
                               type="button"
-                              className="fm-hud-btn"
+                              className="fs-hud-load-more-btn"
+                              data-tip="Load next 24 cards"
+                              data-tip-tone="course"
                               onClick={() =>
                                 setHudRenderLimit((prev) =>
                                   Math.min(prev + 24, hudDisplayedCards.length)
                                 )
                               }
                             >
-                              [LOAD MORE CARDS ({hudVisibleCards.length} / {hudDisplayedCards.length})]
+                              Show more cards · {hudVisibleCards.length} of {hudDisplayedCards.length}
                             </button>
                           </div>
                         ) : null}
@@ -6195,12 +6328,15 @@ export default function App() {
                         onDoubleClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
-                          hudHeightRef.current = null;
+                          const resetHeight = clampHudHeightPx(
+                            Math.max(460, Math.round(window.innerHeight * 0.52)),
+                            window.innerHeight
+                          );
+                          hudHeightRef.current = resetHeight;
                           if (fsSearchHudRef.current) {
-                            fsSearchHudRef.current.style.height = '';
-                            fsSearchHudRef.current.style.maxHeight = '';
+                            fsSearchHudRef.current.style.height = `${resetHeight}px`;
                           }
-                          setHudHeightPx(null);
+                          setHudHeightPx(resetHeight);
                         }}
                       >
                         <span className="fs-hud-resize-grip" aria-hidden="true" />
@@ -6290,8 +6426,8 @@ export default function App() {
                                   data-tip-tone="neutral"
                                 >
                                   <div className="fs-pinned-title">
-                                    <span className="ntype-badge fs-pinned-course-badge">
-                                      [{pCard.course}]
+                                    <span className="fs-pinned-course-badge">
+                                      {pCard.course}
                                     </span>
                                     <SecondaryMathText
                                       className=""
@@ -6305,33 +6441,71 @@ export default function App() {
                                   <div className="fs-pinned-actions">
                                     <button
                                       type="button"
-                                      className="fm-hud-btn"
+                                      className="fs-pin-icon-btn"
                                       aria-label={`Copy ${pCard.title}`}
-                                      data-tip="Copy this card"
+                                      data-tip="Copy to clipboard"
                                       data-tip-tone="neutral"
                                       onClick={() => handleCopyLatex(pinCopyPayload)}
                                     >
-                                      [CPY]
+                                      <svg
+                                        width="13"
+                                        height="13"
+                                        viewBox="0 0 16 16"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="1.5"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        aria-hidden="true"
+                                      >
+                                        <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
+                                        <path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5" />
+                                      </svg>
                                     </button>
                                     <button
                                       type="button"
-                                      className="fm-hud-btn"
-                                      aria-label={`Compact mode for ${pCard.title}`}
-                                      data-tip="Shrink to formula only"
+                                      className="fs-pin-icon-btn"
+                                      aria-label={`Shrink ${pCard.title} to formula only`}
+                                      data-tip="Formula-only view"
                                       data-tip-tone="neutral"
                                       onClick={() => handleToggleMinimizePin(pCard.id)}
                                     >
-                                      [_]
+                                      <svg
+                                        width="13"
+                                        height="13"
+                                        viewBox="0 0 16 16"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="1.65"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        aria-hidden="true"
+                                      >
+                                        <path d="M4 9.5L8 5.5L12 9.5" />
+                                      </svg>
                                     </button>
                                     <button
                                       type="button"
-                                      className="fm-hud-btn fm-unpin-btn"
+                                      className="fs-pin-icon-btn is-danger"
                                       aria-label={`Unpin ${pCard.title}`}
                                       data-tip="Unpin card"
-                                      data-tip-tone="neutral"
+                                      data-tip-tone="danger"
                                       onClick={() => handleUnpinCard(pCard.id)}
                                     >
-                                      [X]
+                                      <svg
+                                        width="13"
+                                        height="13"
+                                        viewBox="0 0 14 14"
+                                        fill="none"
+                                        aria-hidden="true"
+                                      >
+                                        <path
+                                          d="M3.25 3.25L10.75 10.75M10.75 3.25L3.25 10.75"
+                                          stroke="currentColor"
+                                          strokeWidth="1.6"
+                                          strokeLinecap="round"
+                                        />
+                                      </svg>
                                     </button>
                                   </div>
                                 </div>
@@ -6339,23 +6513,48 @@ export default function App() {
                                 <div className="fs-pinned-formula-only-actions">
                                   <button
                                     type="button"
-                                    className="fm-hud-btn"
+                                    className="fs-pin-icon-btn"
                                     aria-label={`Expand pinned card ${pCard.title}`}
                                     data-tip="Expand card"
                                     data-tip-tone="neutral"
                                     onClick={() => handleToggleMinimizePin(pCard.id)}
                                   >
-                                    [+]
+                                    <svg
+                                      width="13"
+                                      height="13"
+                                      viewBox="0 0 16 16"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeWidth="1.65"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      aria-hidden="true"
+                                    >
+                                      <path d="M4 6.5L8 10.5L12 6.5" />
+                                    </svg>
                                   </button>
                                   <button
                                     type="button"
-                                    className="fm-hud-btn fm-unpin-btn"
+                                    className="fs-pin-icon-btn is-danger"
                                     aria-label={`Unpin ${pCard.title}`}
                                     data-tip="Unpin card"
-                                    data-tip-tone="neutral"
+                                    data-tip-tone="danger"
                                     onClick={() => handleUnpinCard(pCard.id)}
                                   >
-                                    [X]
+                                    <svg
+                                      width="13"
+                                      height="13"
+                                      viewBox="0 0 14 14"
+                                      fill="none"
+                                      aria-hidden="true"
+                                    >
+                                      <path
+                                        d="M3.25 3.25L10.75 10.75M10.75 3.25L3.25 10.75"
+                                        stroke="currentColor"
+                                        strokeWidth="1.6"
+                                        strokeLinecap="round"
+                                      />
+                                    </svg>
                                   </button>
                                 </div>
                               )}
