@@ -95,10 +95,10 @@ export function chooseTourDockPosition(
   targetRect: SpotlightRect | null,
   dockHeight: number,
   viewportHeight: number,
-  topSafeOffset = 72
+  topSafeOffset = 72,
+  dockMargin = 20
 ): TourDockPosition {
   if (!targetRect) return 'bottom';
-  const dockMargin = 20;
   const bottomDockTop = viewportHeight - dockHeight - dockMargin;
   const targetBottom = targetRect.top + targetRect.height;
 
@@ -117,4 +117,50 @@ export function chooseTourDockPosition(
 
   // If a very tall element spans both, keep docked at bottom for consistent button placement
   return 'bottom';
+}
+
+/**
+ * Clamps a spotlight rect vertically so its cutout and glowing reticle never run behind
+ * or encircle the active tour dock on compact phone screens.
+ */
+export function clampSpotlightToDockClearance(
+  rect: SpotlightRect | null,
+  dockPosition: TourDockPosition,
+  dockHeight: number,
+  viewportHeight: number,
+  topSafeOffset = 12,
+  dockMargin = 14,
+  clearanceGap = 10
+): SpotlightRect | null {
+  if (!rect) return null;
+
+  if (dockPosition === 'bottom') {
+    const maxBottom = Math.max(rect.top + 24, viewportHeight - dockHeight - dockMargin - clearanceGap);
+    const currentBottom = rect.top + rect.height;
+    if (currentBottom > maxBottom) {
+      const clampedHeight = maxBottom - rect.top;
+      if (clampedHeight < 20) return null;
+      return {
+        top: rect.top,
+        left: rect.left,
+        width: rect.width,
+        height: clampedHeight,
+      };
+    }
+    return rect;
+  }
+
+  const minTop = topSafeOffset + dockHeight + clearanceGap;
+  const currentBottom = rect.top + rect.height;
+  if (rect.top < minTop) {
+    const clampedHeight = currentBottom - minTop;
+    if (clampedHeight < 20) return null;
+    return {
+      top: minTop,
+      left: rect.left,
+      width: rect.width,
+      height: clampedHeight,
+    };
+  }
+  return rect;
 }

@@ -118,7 +118,6 @@ import {
 } from './components/OnboardingTour';
 import {
   OfflineIndicator,
-  PWAInstallHeaderBtn,
   PWAInstallMenuItem,
 } from './components/PWAControls';
 import { ShortcutsModal } from './components/ShortcutsModal';
@@ -320,13 +319,18 @@ export const DoomsdayToggleButton = memo(function DoomsdayToggleButton({
   }, []);
 
   const parts = formatDoomsdayParts(examDate, nowMs);
+  const isMobileIconState = goalOpen || !parts;
 
   return (
     <button
       type="button"
-      className={`goal-toggle-btn${goalOpen ? ' active' : ' is-closed-live'}`}
+      className={`goal-toggle-btn${goalOpen ? ' active' : ' is-closed-live'}${isMobileIconState ? ' is-icon-mobile' : ''}`}
       id="goalToggleBtn"
-      aria-label="Toggle Study Progress and Exam Countdown Drawer"
+      aria-label={
+        isMobileIconState
+          ? 'Adjust exam date'
+          : 'Toggle Study Progress and Exam Countdown Drawer'
+      }
       aria-expanded={goalOpen}
       data-tip={goalOpen ? 'Hide exam countdown' : 'Set your exam date'}
       data-tip-tone="danger"
@@ -336,35 +340,54 @@ export const DoomsdayToggleButton = memo(function DoomsdayToggleButton({
         <span className="doomsday-btn-live">
           <span className="doomsday-tag">{parts.prefix}</span>
           <span className="doomsday-segments">
-            <span className="dd-seg">
+            <span className="dd-seg dd-seg-day">
               <span className="dd-val">{parts.days}</span>
               <span className="dd-unit">D</span>
             </span>
-            <span className="dd-sep">:</span>
-            <span className="dd-seg">
+            <span className="dd-sep dd-sep-dh">:</span>
+            <span className="dd-seg dd-seg-hr">
               <span className="dd-val">{parts.hrs}</span>
               <span className="dd-unit">H</span>
             </span>
-            <span className="dd-sep">:</span>
-            <span className="dd-seg">
+            <span className="dd-sep dd-sep-min">:</span>
+            <span className="dd-seg dd-seg-min">
               <span className="dd-val">{parts.mins}</span>
               <span className="dd-unit">M</span>
             </span>
-            <span className="dd-sep">:</span>
-            <span className="dd-seg">
+            <span className="dd-sep dd-sep-sec">:</span>
+            <span className="dd-seg dd-seg-sec">
               <span className="dd-val">{parts.secs}</span>
               <span className="dd-unit">S</span>
             </span>
           </span>
         </span>
       ) : (
-        <span className="ntype-badge">
-          {goalOpen
-            ? 'Adjust exam date'
-            : parts
-            ? `${parts.prefix} ${parts.days}D ${parts.hrs}H`
-            : 'Adjust exam date'}
-        </span>
+        <>
+          <span className="goal-mobile-icon" aria-hidden="true">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.85"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" />
+              <line x1="16" y1="2.5" x2="16" y2="6.5" />
+              <line x1="8" y1="2.5" x2="8" y2="6.5" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </span>
+          <span className="ntype-badge goal-desktop-label">
+            {goalOpen
+              ? 'Adjust exam date'
+              : parts
+              ? `${parts.prefix} ${parts.days}D ${parts.hrs}H`
+              : 'Adjust exam date'}
+          </span>
+        </>
       )}
     </button>
   );
@@ -2797,7 +2820,7 @@ export default function App() {
     if (isCramSprintActive) {
       setHighYieldOnly(false);
       setPersisted((prev) => ({ ...prev, status: 'all' }));
-      showToast('CRAM SPRINT ENDED — SHOWING ALL CARDS');
+      showToast('EXAM SPRINT ENDED — SHOWING ALL CARDS');
       return;
     }
     setHighYieldOnly(true);
@@ -2806,7 +2829,7 @@ export default function App() {
       status: 'unlearned',
       tab: prev.tab === 'prac' ? 'fm' : prev.tab,
     }));
-    showToast('LAST-NIGHT SPRINT ACTIVE // 5/5 HIGH-YIELD UNLEARNED');
+    showToast('EXAM SPRINT ACTIVE // 5/5 HIGH-YIELD UNLEARNED');
   }, [isCramSprintActive, showToast]);
 
   const handlePrintSheet = useCallback(
@@ -4521,7 +4544,12 @@ export default function App() {
                   }
                 }}
               >
-                <h1 className="brand-title">{CURRENT_TERM_CONFIG.brandTitle}</h1>
+                <h1 className="brand-title">
+                  <span className="brand-title-full">{CURRENT_TERM_CONFIG.brandTitle}</span>
+                  <span className="brand-title-short">
+                    BUET EEE · {CURRENT_TERM_CONFIG.compactCode.replace(/\s*·\s*/g, '/')}
+                  </span>
+                </h1>
                 <p className="brand-sub">{CURRENT_TERM_CONFIG.brandSubtitle}</p>
               </div>
             </div>
@@ -4551,7 +4579,8 @@ export default function App() {
                 aria-label="View Theorems and Definitions Sheet"
                 onClick={() => handleTabChange('thm')}
               >
-                <span>Theorems &amp; Definitions</span>
+                <span className="tab-label-full">Theorems &amp; Definitions</span>
+                <span className="tab-label-short">Theorems</span>
                 <span className="tn" id="cntThm">
                   {thmCardsWithIndex.length}
                 </span>
@@ -4576,9 +4605,6 @@ export default function App() {
               goalOpen={persisted.goalOpen}
               onToggle={handleToggleGoal}
             />
-            <PWAInstallHeaderBtn
-              onInstalled={() => showToast('APP INSTALLED FOR OFFLINE REVISION')}
-            />
             <div
               ref={toolsWrapRef}
               className={`tools-menu-wrap${toolsOpen ? ' open' : ''}`}
@@ -4589,6 +4615,7 @@ export default function App() {
                 className={`settings-icon-btn${toolsOpen ? ' active' : ''}`}
                 aria-label="Open Settings Menu"
                 aria-expanded={toolsOpen}
+                aria-controls="settingsMenu"
                 data-tip="Settings"
                 data-tip-tone="neutral"
                 onClick={() => setToolsOpen((o) => !o)}
@@ -4609,20 +4636,20 @@ export default function App() {
                 </svg>
               </button>
               <div
-                className={`tools-dropdown${toolsOpen ? ' open' : ''}`}
+                id="settingsMenu"
+                className={`tools-dropdown settings-menu${toolsOpen ? ' open' : ''}`}
                 role="menu"
                 aria-hidden={!toolsOpen}
                 inert={!toolsOpen}
               >
-                <div className="dropdown-sec-label">TOPIC ACCORDIONS</div>
+                <div className="dropdown-sec-label">TOPICS</div>
                 <button
                   type="button"
                   className="dropdown-item"
                   role="menuitem"
                   onClick={() => handleExpandCollapseAll(true)}
                 >
-                  <span>Expand All Topics</span>
-                  <span className="ntype-badge">[+]</span>
+                  <span>Open all topics</span>
                 </button>
                 <button
                   type="button"
@@ -4630,19 +4657,20 @@ export default function App() {
                   role="menuitem"
                   onClick={() => handleExpandCollapseAll(false)}
                 >
-                  <span>Collapse All Topics</span>
-                  <span className="ntype-badge">[-]</span>
+                  <span>Close all topics</span>
                 </button>
                 <div className="dropdown-divider" />
-                <div className="dropdown-sec-label">DISPLAY &amp; WORKSPACE</div>
+                <div className="dropdown-sec-label">READING &amp; DISPLAY</div>
                 <button
                   type="button"
                   className={`dropdown-item${persisted.singleCol ? ' active' : ''}`}
                   role="menuitem"
                   onClick={handleToggleSingleCol}
                 >
-                  <span>Single-Column Wide Cards</span>
-                  <span className="ntype-badge">{persisted.singleCol ? '1-COL' : '2-COL'}</span>
+                  <span>Wide cards (1 per row)</span>
+                  <span className={`settings-toggle-pill${persisted.singleCol ? ' is-on' : ''}`}>
+                    {persisted.singleCol ? 'ON' : 'OFF'}
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -4650,8 +4678,10 @@ export default function App() {
                   role="menuitem"
                   onClick={handleToggleHideDetails}
                 >
-                  <span>Hide Context &amp; Strategy Pods</span>
-                  <span className="ntype-badge">{persisted.hideDetails ? 'ON' : 'OFF'}</span>
+                  <span>Formula-only view</span>
+                  <span className={`settings-toggle-pill${persisted.hideDetails ? ' is-on' : ''}`}>
+                    {persisted.hideDetails ? 'ON' : 'OFF'}
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -4659,8 +4689,10 @@ export default function App() {
                   role="menuitem"
                   onClick={handleToggleSelfTest}
                 >
-                  <span>Self-Test Blur Mode</span>
-                  <span className="ntype-badge">{persisted.selfTest ? 'ON' : 'OFF'}</span>
+                  <span>Blur formulas (self-test)</span>
+                  <span className={`settings-toggle-pill${persisted.selfTest ? ' is-on' : ''}`}>
+                    {persisted.selfTest ? 'ON' : 'OFF'}
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -4672,8 +4704,8 @@ export default function App() {
                     setShortcutsOpen(true);
                   }}
                 >
-                  <span>Keyboard Shortcuts</span>
-                  <span className="ntype-badge">[?]</span>
+                  <span>Keyboard shortcuts</span>
+                  <kbd className="settings-kbd">?</kbd>
                 </button>
                 <button
                   type="button"
@@ -4689,11 +4721,10 @@ export default function App() {
                     setTourOpen(true);
                   }}
                 >
-                  <span>Take a Quick Tour</span>
-                  <span className="ntype-badge">TOUR</span>
+                  <span>How to use this site</span>
                 </button>
                 <div className="dropdown-divider" />
-                <div className="dropdown-sec-label">EXAM PRINT &amp; OFFLINE</div>
+                <div className="dropdown-sec-label">PRINT &amp; OFFLINE</div>
                 <button
                   type="button"
                   className="dropdown-item"
@@ -4701,8 +4732,7 @@ export default function App() {
                   id="printStarredBtn"
                   onClick={() => handlePrintSheet('starred')}
                 >
-                  <span>Print Starred Sheet (A4)</span>
-                  <span className="ntype-badge">A4</span>
+                  <span>Print starred cards</span>
                 </button>
                 <button
                   type="button"
@@ -4711,8 +4741,7 @@ export default function App() {
                   id="printUnlearnedBtn"
                   onClick={() => handlePrintSheet('unlearned')}
                 >
-                  <span>Print Unlearned Sheet (A4)</span>
-                  <span className="ntype-badge">A4</span>
+                  <span>Print unlearned cards</span>
                 </button>
                 <button
                   type="button"
@@ -4721,20 +4750,20 @@ export default function App() {
                   id="printCurrentBtn"
                   onClick={() => handlePrintSheet('current')}
                 >
-                  <span>Print Current View (A4)</span>
-                  <span className="ntype-badge">A4</span>
+                  <span>Print current view</span>
                 </button>
                 <PWAInstallMenuItem
                   onCloseMenu={() => setToolsOpen(false)}
-                  onInstalled={() => showToast('APP INSTALLED FOR OFFLINE REVISION')}
+                  onInstalled={() => showToast('APP INSTALLED FOR OFFLINE USE')}
+                  onNotify={showToast}
                 />
                 <div className="dropdown-divider" />
-                <div className="dropdown-sec-label">DATA &amp; FEEDBACK</div>
+                <div className="dropdown-sec-label">BACKUP &amp; FEEDBACK</div>
                 <button
                   type="button"
                   className="dropdown-item"
                   role="menuitem"
-                  aria-label="Export or Import Progress JSON"
+                  aria-label="Back up or restore progress"
                   onClick={() => {
                     setActiveFlashcard(null);
                     setModalMode('io');
@@ -4754,8 +4783,7 @@ export default function App() {
                     setModalOpen(true);
                   }}
                 >
-                  <span>Export / Import JSON</span>
-                  <span className="ntype-badge">IO</span>
+                  <span>Back up or restore progress</span>
                 </button>
                 <a
                   href={buildReportTypoUrl()}
@@ -4765,8 +4793,7 @@ export default function App() {
                   role="menuitem"
                   onClick={() => setToolsOpen(false)}
                 >
-                  <span>Report Typo on GitHub</span>
-                  <span className="ntype-badge">GH</span>
+                  <span>Report a mistake</span>
                 </a>
                 <button
                   type="button"
@@ -4774,8 +4801,7 @@ export default function App() {
                   role="menuitem"
                   onClick={handleResetProgress}
                 >
-                  <span>Reset All Progress</span>
-                  <span className="ntype-badge">CLR</span>
+                  <span>Reset all progress</span>
                 </button>
               </div>
             </div>
@@ -5383,7 +5409,7 @@ export default function App() {
                       data-tip="Exit last-night sprint"
                       data-tip-tone="course"
                     >
-                      CRAM SPRINT: {filterSummary.cramSprintRemainingCount} LEFT ×
+                      EXAM SPRINT: {filterSummary.cramSprintRemainingCount} LEFT ×
                     </button>
                   ) : (
                     <>
@@ -5582,7 +5608,7 @@ export default function App() {
                           onClick={handleCramSprintToggle}
                         >
                           <span className="bento-chip-label">
-                            {isCramSprintActive ? '● LAST-NIGHT SPRINT' : '○ LAST-NIGHT SPRINT'}
+                            {isCramSprintActive ? '● EXAM SPRINT' : '○ EXAM SPRINT'}
                           </span>
                           <span className="bento-chip-count">
                             {filterSummary.cramSprintRemainingCount} LEFT

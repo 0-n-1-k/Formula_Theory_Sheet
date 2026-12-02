@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   buildSpotlightCutoutPath,
   chooseTourDockPosition,
+  clampSpotlightToDockClearance,
   interpolateSpotlightRect,
   isSpotlightSettled,
 } from './onboardingTourLayout';
@@ -51,4 +52,48 @@ test('chooseTourDockPosition defaults to bottom and flips to top when target sit
     chooseTourDockPosition({ top: 40, left: 100, width: 500, height: 820 }, 130, 900),
     'bottom'
   );
+});
+
+test('clampSpotlightToDockClearance prevents tall mobile targets from running behind the tour dock', () => {
+  // Tall dashboard on 375x667 iPhone SE with 170px bottom dock
+  const clamped = clampSpotlightToDockClearance(
+    { top: 18, left: 6, width: 363, height: 600 },
+    'bottom',
+    170,
+    667,
+    12,
+    12,
+    10
+  );
+  assert.ok(clamped);
+  // maxBottom = 667 - 170 - 12 - 10 = 475 -> height = 475 - 18 = 457
+  assert.equal(clamped.top, 18);
+  assert.equal(clamped.top + clamped.height, 475);
+
+  // Target that clears the dock remains unchanged
+  const untouched = clampSpotlightToDockClearance(
+    { top: 44, left: 8, width: 359, height: 48 },
+    'bottom',
+    170,
+    667,
+    12,
+    12,
+    10
+  );
+  assert.deepEqual(untouched, { top: 44, left: 8, width: 359, height: 48 });
+
+  // Top-docked bar trims top edge of a tall element cleanly
+  const topClamped = clampSpotlightToDockClearance(
+    { top: 100, left: 8, width: 359, height: 500 },
+    'top',
+    160,
+    667,
+    12,
+    12,
+    10
+  );
+  assert.ok(topClamped);
+  // minTop = 12 + 160 + 10 = 182
+  assert.equal(topClamped.top, 182);
+  assert.equal(topClamped.top + topClamped.height, 600);
 });

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import {
   buildSpotlightCutoutPath,
   chooseTourDockPosition,
+  clampSpotlightToDockClearance,
   interpolateSpotlightRect,
   isSpotlightSettled,
   type SpotlightRect,
@@ -95,6 +96,23 @@ function prefersReducedMotion(): boolean {
   );
 }
 
+function getViewportMetrics(svgEl: SVGSVGElement | null): { vw: number; vh: number; isMobile: boolean } {
+  const vw = svgEl?.clientWidth || document.documentElement.clientWidth || window.innerWidth;
+  const vh = svgEl?.clientHeight || window.visualViewport?.height || window.innerHeight;
+  return { vw, vh, isMobile: vw <= 600 };
+}
+
+function getTopSafeOffset(isMobile: boolean): number {
+  const chromeEl = document.querySelector<HTMLElement>('.top-chrome');
+  if (chromeEl) {
+    const pos = window.getComputedStyle(chromeEl).position;
+    if (pos === 'sticky' || pos === 'fixed') {
+      return Math.round(chromeEl.getBoundingClientRect().height) + 12;
+    }
+  }
+  return isMobile ? 12 : 16;
+}
+
 function isElementVisible(el: Element | null): el is HTMLElement {
   if (!el || !(el instanceof HTMLElement)) return false;
   if (el.hidden) return false;
@@ -122,7 +140,11 @@ function resolveStepElements(step: TourStep): HTMLElement[] {
   return [];
 }
 
-function measureCombinedRect(elements: HTMLElement[]): SpotlightRect | null {
+function measureCombinedRect(
+  elements: HTMLElement[],
+  vw: number,
+  vh: number
+): SpotlightRect | null {
   if (elements.length === 0) return null;
   let minTop = Infinity;
   let minLeft = Infinity;
@@ -140,13 +162,12 @@ function measureCombinedRect(elements: HTMLElement[]): SpotlightRect | null {
 
   if (!Number.isFinite(minTop)) return null;
 
-  const pad = 6;
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const top = Math.max(4, minTop - pad);
-  const left = Math.max(4, minLeft - pad);
-  const right = Math.min(vw - 4, maxRight + pad);
-  const bottom = Math.min(vh - 4, maxBottom + pad);
+  const pad = vw <= 600 ? 5 : 6;
+  const edgePad = 4;
+  const top = Math.max(edgePad, minTop - pad);
+  const left = Math.max(edgePad, minLeft - pad);
+  const right = Math.min(vw - edgePad, maxRight + pad);
+  const bottom = Math.min(vh - edgePad, maxBottom + pad);
   const width = right - left;
   const height = bottom - top;
 
@@ -223,6 +244,7 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
   const rafIdRef = useRef<number | null>(null);
   const lastFrameMsRef = useRef<number>(0);
   const activeScrollUntilRef = useRef<number>(0);
+  const dockPosRef = useRef<TourDockPosition>('bottom');
 
   const step = TOUR_STEPS[stepIdx] ?? TOUR_STEPS[0];
   const totalSteps = TOUR_STEPS.length;
@@ -263,9 +285,8 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
 
   // Directly paint the SVG scrim cutout and glowing reticle with zero React re-renders
   const applyGeometryToDom = useCallback((rect: SpotlightRect | null) => {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
     const svgEl = svgRef.current;
+    const { vw, vh } = getViewportMetrics(svgEl);
     if (svgEl) {
       svgEl.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
     }
@@ -297,10 +318,25 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
   const stepRef = useRef<TourStep>(step);
   stepRef.current = step;
 
-  const updateDockPosition = useCallback((rect: SpotlightRect | null) => {
-    const dockHeight = dockRef.current?.offsetHeight || 132;
-    const nextDock = chooseTourDockPosition(rect, dockHeight, window.innerHeight, 72);
+  const computeClearedSpotlight = useCallback((elements: HTMLElement[]) => {
+    const { vw, vh, isMobile } = getViewportMetrics(svgRef.current);
+    const rawRect = measureCombinedRect(elements, vw, vh);
+    const dockHeight = dockRef.current?.offsetHeight || (isMobile ? 164 : 132);
+    const dockMargin = isMobile ? 12 : 18;
+    const topSafeOffset = getTopSafeOffset(isMobile);
+    const nextDock = chooseTourDockPosition(rawRect, dockHeight, vh, topSafeOffset, dockMargin);
+    dockPosRef.current = nextDock;
     setDockPos((prev) => (prev === nextDock ? prev : nextDock));
+    const clearedRect = clampSpotlightToDockClearance(
+      rawRect,
+      nextDock,
+      dockHeight,
+      vh,
+      topSafeOffset,
+      dockMargin,
+      10
+    );
+    return { rawRect, clearedRect, nextDock, vw, vh, isMobile, dockHeight, dockMargin, topSafeOffset };
   }, []);
 
   const startAnimationLoop = useCallback(() => {
@@ -315,7 +351,8 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
       const stillScrolling = nowMs < activeScrollUntilRef.current;
       if (stillScrolling) {
         const els = resolveStepElements(stepRef.current);
-        targetRectRef.current = measureCombinedRect(els);
+        const { clearedRect } = computeClearedSpotlight(els);
+        targetRectRef.current = clearedRect;
       }
 
       const target = targetRectRef.current;
@@ -363,7 +400,7 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
     };
 
     rafIdRef.current = window.requestAnimationFrame(tick);
-  }, [applyGeometryToDom]);
+  }, [applyGeometryToDom, computeClearedSpotlight]);
 
   const measureAndSyncStep = useCallback(
     (scrollIntoSafeZone: boolean) => {
@@ -372,87 +409,109 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
       const signal = readTargetCourseSignal(elements);
       setAccentSignal((prev) => (prev === signal ? prev : signal));
 
+      const { vh, isMobile, dockHeight, dockMargin, topSafeOffset } =
+        computeClearedSpotlight(elements);
+
       if (scrollIntoSafeZone && elements.length > 0) {
         const target = elements[0];
         const r = target.getBoundingClientRect();
-        const dockReserve = (dockRef.current?.offsetHeight || 136) + 32;
-        const safeTop = 76;
-        const safeBottom = window.innerHeight - dockReserve;
-        const isStickyTop = r.top >= 0 && r.bottom <= 140;
+        const dockReserve = dockHeight + dockMargin + 18;
+        const safeTop = topSafeOffset;
+        const safeBottom = vh - dockReserve;
+        const availableHeight = Math.max(120, safeBottom - safeTop);
+        const isTopChromeControl = Boolean(target.closest('.top-chrome'));
 
-        if (!isStickyTop && (r.top < safeTop || r.bottom > safeBottom)) {
-          const desiredTop = Math.max(
-            safeTop + 16,
-            Math.round((window.innerHeight - dockReserve - Math.min(r.height, 260)) * 0.42)
-          );
-          const scrollDelta = r.top - desiredTop;
-          const nextScrollY = Math.max(0, window.scrollY + scrollDelta);
+        if (isTopChromeControl && window.scrollY > 4) {
           try {
             window.scrollTo({
-              top: nextScrollY,
+              top: 0,
               behavior: prefersReducedMotion() ? 'auto' : 'smooth',
             });
           } catch {
-            window.scrollTo(0, nextScrollY);
+            window.scrollTo(0, 0);
           }
           activeScrollUntilRef.current = performance.now() + 560;
+        } else if (!isTopChromeControl && (r.top < safeTop || r.bottom > safeBottom)) {
+          // For tall containers on mobile (like the Dashboard or long formula cards), align top near safeTop
+          // so the maximum content stays visible above the bottom tour dock.
+          const isTallElement = r.height > availableHeight * 0.85;
+          const desiredTop = isTallElement
+            ? safeTop + (isMobile ? 4 : 12)
+            : Math.max(
+                safeTop + 12,
+                Math.round(safeTop + (availableHeight - r.height) * 0.38)
+              );
+          const scrollDelta = r.top - desiredTop;
+          const nextScrollY = Math.max(0, Math.round(window.scrollY + scrollDelta));
+          if (Math.abs(nextScrollY - window.scrollY) > 4) {
+            try {
+              window.scrollTo({
+                top: nextScrollY,
+                behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+              });
+            } catch {
+              window.scrollTo(0, nextScrollY);
+            }
+            activeScrollUntilRef.current = performance.now() + 560;
+          }
         }
       }
 
-      const rect = measureCombinedRect(elements);
-      targetRectRef.current = rect;
-      updateDockPosition(rect);
+      const { clearedRect } = computeClearedSpotlight(elements);
+      targetRectRef.current = clearedRect;
       startAnimationLoop();
     },
-    [open, step, startAnimationLoop, updateDockPosition]
+    [open, step, computeClearedSpotlight, startAnimationLoop]
   );
 
-  // Measure on open / step change (with a micro follow-up after parent DOM updates)
+  // Measure on open / step change after parent DOM updates settle (single scroll trigger to avoid smooth-scroll stall)
   useLayoutEffect(() => {
     if (!open) {
       stopAnimationLoop();
       return;
     }
-    measureAndSyncStep(true);
     const rafFollowup = window.requestAnimationFrame(() => {
       measureAndSyncStep(true);
     });
     const postScrollCheck = window.setTimeout(() => {
       const els = resolveStepElements(step);
-      const rect = measureCombinedRect(els);
-      targetRectRef.current = rect;
-      updateDockPosition(rect);
+      const { clearedRect } = computeClearedSpotlight(els);
+      targetRectRef.current = clearedRect;
       startAnimationLoop();
-    }, 520);
+    }, 580);
 
     return () => {
       window.cancelAnimationFrame(rafFollowup);
       window.clearTimeout(postScrollCheck);
     };
-  }, [open, step, measureAndSyncStep, stopAnimationLoop, startAnimationLoop, updateDockPosition]);
+  }, [open, step, measureAndSyncStep, stopAnimationLoop, computeClearedSpotlight, startAnimationLoop]);
 
-  // Keep spotlight locked to target on scroll and resize at 60fps via refs (no React setState churn)
+  // Keep spotlight locked to target on scroll, resize, and mobile visualViewport shifts at 60fps
   useEffect(() => {
     if (!open) return;
 
     const handleViewportChange = () => {
       const els = resolveStepElements(stepRef.current);
-      const rect = measureCombinedRect(els);
-      targetRectRef.current = rect;
+      const { clearedRect } = computeClearedSpotlight(els);
+      targetRectRef.current = clearedRect;
       // Snap directly during active user scroll so spotlight tracks 1:1 with zero lag
-      currentRectRef.current = rect;
-      applyGeometryToDom(rect);
-      updateDockPosition(rect);
+      currentRectRef.current = clearedRect;
+      applyGeometryToDom(clearedRect);
     };
 
     window.addEventListener('scroll', handleViewportChange, { passive: true, capture: true });
     window.addEventListener('resize', handleViewportChange, { passive: true });
+    const vv = window.visualViewport;
+    vv?.addEventListener('resize', handleViewportChange);
+    vv?.addEventListener('scroll', handleViewportChange);
     return () => {
       window.removeEventListener('scroll', handleViewportChange, true);
       window.removeEventListener('resize', handleViewportChange);
+      vv?.removeEventListener('resize', handleViewportChange);
+      vv?.removeEventListener('scroll', handleViewportChange);
       stopAnimationLoop();
     };
-  }, [open, applyGeometryToDom, updateDockPosition, stopAnimationLoop]);
+  }, [open, applyGeometryToDom, computeClearedSpotlight, stopAnimationLoop]);
 
   // Keyboard navigation: Escape closes, ArrowRight/Enter advances, ArrowLeft goes back
   useEffect(() => {
