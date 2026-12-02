@@ -9120,11 +9120,53 @@ table.mini,
 }
 
 /* ======================== MOBILE RESPONSIVE LAYOUT (<= 768px & <= 640px) ======================== */
-/* Desktop (>= 861px) defaults: hide mobile-only label/icon variants */
+/* Desktop (>= 861px) defaults: hide mobile-only label variants & style calendar icon button */
 .brand-title-short,
-.tab-label-short,
-.goal-mobile-icon {
+.tab-label-short {
   display: none;
+}
+
+.goal-calendar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.goal-calendar-icon svg {
+  display: block;
+  transition: transform 0.2s var(--ease-out), color 0.2s ease;
+}
+
+#goalToggleBtn.goal-toggle-btn.is-icon-only {
+  width: 48px;
+  min-width: 48px;
+  padding: 0;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+#goalToggleBtn.goal-toggle-btn.is-icon-only:hover {
+  color: var(--text-primary);
+}
+
+#goalToggleBtn.goal-toggle-btn.is-icon-only:hover .goal-calendar-icon svg {
+  transform: scale(1.06);
+}
+
+#goalToggleBtn.goal-toggle-btn.is-icon-only.active,
+#goalToggleBtn.goal-toggle-btn.is-icon-only[aria-expanded="true"] {
+  color: #ffd60a;
+}
+
+@media (max-width: 860px) {
+  #goalToggleBtn.goal-toggle-btn.is-icon-only {
+    width: 38px;
+    min-width: 38px;
+    padding: 0;
+    justify-content: center;
+    justify-self: end;
+  }
 }
 
 @media (max-width: 768px) {
@@ -9214,21 +9256,15 @@ table.mini,
     flex-shrink: 0;
   }
 
-  #goalToggleBtn.goal-toggle-btn.is-icon-mobile {
+  #goalToggleBtn.goal-toggle-btn.is-icon-only {
     width: 34px;
     min-width: 34px;
     padding: 0;
   }
 
-  #goalToggleBtn.goal-toggle-btn.is-icon-mobile .goal-desktop-label {
-    display: none;
-  }
-
-  #goalToggleBtn.goal-toggle-btn.is-icon-mobile .goal-mobile-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
+  #goalToggleBtn.goal-toggle-btn.is-icon-only .goal-calendar-icon svg {
+    width: 16px;
+    height: 16px;
   }
 
   #goalToggleBtn .doomsday-btn-live {
@@ -9454,7 +9490,7 @@ table.mini,
 
 @media (max-width: 640px) {
   /* Hide minutes on small phones so countdown stays super compact: e.g. 16d 13h */
-  #goalToggleBtn.goal-toggle-btn:not(.is-icon-mobile) {
+  #goalToggleBtn.goal-toggle-btn:not(.is-icon-only) {
     padding: 0 8px;
   }
 

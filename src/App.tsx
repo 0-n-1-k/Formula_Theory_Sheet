@@ -319,15 +319,15 @@ export const DoomsdayToggleButton = memo(function DoomsdayToggleButton({
   }, []);
 
   const parts = formatDoomsdayParts(examDate, nowMs);
-  const isMobileIconState = goalOpen || !parts;
+  const isIconOnly = goalOpen || !parts;
 
   return (
     <button
       type="button"
-      className={`goal-toggle-btn${goalOpen ? ' active' : ' is-closed-live'}${isMobileIconState ? ' is-icon-mobile' : ''}`}
+      className={`goal-toggle-btn${goalOpen ? ' active' : ' is-closed-live'}${isIconOnly ? ' is-icon-only' : ''}`}
       id="goalToggleBtn"
       aria-label={
-        isMobileIconState
+        isIconOnly
           ? 'Adjust exam date'
           : 'Toggle Study Progress and Exam Countdown Drawer'
       }
@@ -362,32 +362,23 @@ export const DoomsdayToggleButton = memo(function DoomsdayToggleButton({
           </span>
         </span>
       ) : (
-        <>
-          <span className="goal-mobile-icon" aria-hidden="true">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.85"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" />
-              <line x1="16" y1="2.5" x2="16" y2="6.5" />
-              <line x1="8" y1="2.5" x2="8" y2="6.5" />
-              <line x1="3" y1="10" x2="21" y2="10" />
-            </svg>
-          </span>
-          <span className="ntype-badge goal-desktop-label">
-            {goalOpen
-              ? 'Adjust exam date'
-              : parts
-              ? `${parts.prefix} ${parts.days}D ${parts.hrs}H`
-              : 'Adjust exam date'}
-          </span>
-        </>
+        <span className="goal-calendar-icon" aria-hidden="true">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.85"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" />
+            <line x1="16" y1="2.5" x2="16" y2="6.5" />
+            <line x1="8" y1="2.5" x2="8" y2="6.5" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+        </span>
       )}
     </button>
   );
