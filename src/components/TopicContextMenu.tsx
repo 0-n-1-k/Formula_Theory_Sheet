@@ -77,8 +77,8 @@ export const TopicContextMenu: React.FC<TopicContextMenuProps> = ({
 
     if (!useSheet) {
       const el = menuRef.current;
-      const width = el?.offsetWidth || 276;
-      const height = el?.offsetHeight || 360;
+      const width = el?.offsetWidth || 248;
+      const height = el?.offsetHeight || 280;
       setCoords(
         computeContextMenuPosition(menu.anchorX, menu.anchorY, width, height, vw, vh)
       );
@@ -212,8 +212,19 @@ export const TopicContextMenu: React.FC<TopicContextMenuProps> = ({
       };
 
   const statusSummary = stats.isReferenceOnly
-    ? `${stats.totalCount} cards · ${stats.starredCount} starred`
-    : `${stats.learnedCount}/${stats.totalCount} learned · ${stats.starredCount} starred`;
+    ? stats.starredCount > 0
+      ? `${stats.totalCount} ref · ${stats.starredCount}★`
+      : `${stats.totalCount} ref`
+    : stats.starredCount > 0
+    ? `${stats.learnedCount}/${stats.totalCount} · ${stats.starredCount}★`
+    : `${stats.learnedCount}/${stats.totalCount} learned`;
+
+  const showMarkLearned = !stats.isReferenceOnly && stats.learnedCount < stats.totalCount;
+  const showMarkUnlearned = !stats.isReferenceOnly && stats.learnedCount > 0;
+  const showStarAll = stats.starredCount < stats.totalCount;
+  const showUnstarAll = stats.starredCount > 0;
+  const hasProgressActions =
+    showMarkLearned || showMarkUnlearned || showStarAll || showUnstarAll;
 
   return createPortal(
     <>
@@ -241,122 +252,112 @@ export const TopicContextMenu: React.FC<TopicContextMenuProps> = ({
       >
         <div className="tcm-header">
           <div className="tcm-eyebrow-row">
-            <span className="tcm-course-badge">{courseBadge}</span>
+            <span className="tcm-course-label">{courseBadge}</span>
             <span className="tcm-status">{statusSummary}</span>
           </div>
-          <div className="tcm-title" title={undefined}>
-            {section.title}
-          </div>
+          <div className="tcm-title">{section.title}</div>
         </div>
 
-        <div className="tcm-divider" role="separator" />
+        {/* Group 1: Progress (conditional actionable rows only) */}
+        {hasProgressActions ? (
+          <>
+            <div className="tcm-group" role="group" aria-label="Topic progress actions">
+              {showMarkLearned ? (
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="tcm-item"
+                  onClick={() => runAction(() => onMarkAllLearned(section))}
+                >
+                  <span className="tcm-item-left">
+                    <svg className="tcm-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M3.2 8.4L6.4 11.6L12.8 4.8"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span className="tcm-label">Mark all learned</span>
+                  </span>
+                </button>
+              ) : null}
 
-        {/* Group 1: Progress */}
-        <div className="tcm-group" role="group" aria-label="Topic progress actions">
-          {!stats.isReferenceOnly ? (
-            <>
-              <button
-                type="button"
-                role="menuitem"
-                className="tcm-item"
-                disabled={stats.unlearnedCount === 0}
-                onClick={() => runAction(() => onMarkAllLearned(section))}
-              >
-                <span className="tcm-item-left">
-                  <svg className="tcm-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path
-                      d="M3.2 8.4L6.4 11.6L12.8 4.8"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <span className="tcm-label">Mark all learned</span>
-                </span>
-                <span className="tcm-meta">
-                  {stats.unlearnedCount > 0 ? `+${stats.unlearnedCount}` : 'Done'}
-                </span>
-              </button>
+              {showMarkUnlearned ? (
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="tcm-item"
+                  onClick={() => runAction(() => onMarkAllUnlearned(section))}
+                >
+                  <span className="tcm-item-left">
+                    <svg className="tcm-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8"
+                        stroke="currentColor"
+                        strokeWidth="1.45"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <span className="tcm-label">Mark all unlearned</span>
+                  </span>
+                </button>
+              ) : null}
 
-              <button
-                type="button"
-                role="menuitem"
-                className="tcm-item"
-                disabled={stats.learnedCount === 0}
-                onClick={() => runAction(() => onMarkAllUnlearned(section))}
-              >
-                <span className="tcm-item-left">
-                  <svg className="tcm-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path
-                      d="M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                  <span className="tcm-label">Mark all unlearned</span>
-                </span>
-                <span className="tcm-meta">{stats.learnedCount}</span>
-              </button>
-            </>
-          ) : null}
+              {showStarAll ? (
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="tcm-item"
+                  onClick={() => runAction(() => onStarAll(section))}
+                >
+                  <span className="tcm-item-left">
+                    <svg className="tcm-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M8 2.2L9.75 5.75L13.65 6.32L10.82 9.07L11.49 12.95L8 11.12L4.51 12.95L5.18 9.07L2.35 6.32L6.25 5.75L8 2.2Z"
+                        stroke="currentColor"
+                        strokeWidth="1.35"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span className="tcm-label">Star all cards</span>
+                  </span>
+                </button>
+              ) : null}
 
+              {showUnstarAll ? (
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="tcm-item"
+                  onClick={() => runAction(() => onUnstarAll(section))}
+                >
+                  <span className="tcm-item-left">
+                    <svg className="tcm-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M3 3L13 13M8 2.2L9.75 5.75L13.65 6.32L11.45 8.45M9.55 11.9L8 11.12L4.51 12.95L5.18 9.07L2.35 6.32L5.35 5.88"
+                        stroke="currentColor"
+                        strokeWidth="1.35"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span className="tcm-label">Unstar all cards</span>
+                  </span>
+                </button>
+              ) : null}
+            </div>
+            <div className="tcm-divider" role="separator" />
+          </>
+        ) : null}
+
+        {/* Group 2: Study */}
+        <div className="tcm-group" role="group" aria-label="Study actions">
           <button
             type="button"
             role="menuitem"
             className="tcm-item"
-            disabled={stats.unstarredCount === 0}
-            onClick={() => runAction(() => onStarAll(section))}
-          >
-            <span className="tcm-item-left">
-              <svg className="tcm-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path
-                  d="M8 2.2L9.75 5.75L13.65 6.32L10.82 9.07L11.49 12.95L8 11.12L4.51 12.95L5.18 9.07L2.35 6.32L6.25 5.75L8 2.2Z"
-                  stroke="currentColor"
-                  strokeWidth="1.35"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span className="tcm-label">Star all cards</span>
-            </span>
-            <span className="tcm-meta">
-              {stats.unstarredCount > 0 ? `+${stats.unstarredCount}` : 'All'}
-            </span>
-          </button>
-
-          {stats.starredCount > 0 ? (
-            <button
-              type="button"
-              role="menuitem"
-              className="tcm-item"
-              onClick={() => runAction(() => onUnstarAll(section))}
-            >
-              <span className="tcm-item-left">
-                <svg className="tcm-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path
-                    d="M3 3L13 13M8 2.2L9.75 5.75L13.65 6.32L11.45 8.45M9.55 11.9L8 11.12L4.51 12.95L5.18 9.07L2.35 6.32L5.35 5.88"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span className="tcm-label">Unstar all cards</span>
-              </span>
-              <span className="tcm-meta">{stats.starredCount}</span>
-            </button>
-          ) : null}
-        </div>
-
-        <div className="tcm-divider" role="separator" />
-
-        {/* Group 2: Study & Workspace */}
-        <div className="tcm-group" role="group" aria-label="Study and workspace actions">
-          <button
-            type="button"
-            role="menuitem"
-            className="tcm-item tcm-item-accent"
             disabled={stats.totalCount === 0}
             onClick={() => runAction(() => onQuizTopic(section))}
           >
@@ -399,11 +400,10 @@ export const TopicContextMenu: React.FC<TopicContextMenuProps> = ({
                   strokeWidth="1.35"
                   strokeLinecap="round"
                 />
-                <circle cx="8" cy="8" r="1.6" fill="currentColor" />
+                <circle cx="8" cy="8" r="1.5" fill="currentColor" />
               </svg>
               <span className="tcm-label">Focus only this topic</span>
             </span>
-            <span className="tcm-meta">Solo</span>
           </button>
         </div>
 
@@ -426,9 +426,8 @@ export const TopicContextMenu: React.FC<TopicContextMenuProps> = ({
                   strokeLinecap="round"
                 />
               </svg>
-              <span className="tcm-label">Copy topic link</span>
+              <span className="tcm-label">Copy link</span>
             </span>
-            <span className="tcm-meta">#URL</span>
           </button>
 
           <button
@@ -458,7 +457,6 @@ export const TopicContextMenu: React.FC<TopicContextMenuProps> = ({
               </svg>
               <span className="tcm-label">Copy all formulas</span>
             </span>
-            <span className="tcm-meta">LaTeX</span>
           </button>
 
           <button
@@ -478,9 +476,8 @@ export const TopicContextMenu: React.FC<TopicContextMenuProps> = ({
                   strokeLinejoin="round"
                 />
               </svg>
-              <span className="tcm-label">Print this topic</span>
+              <span className="tcm-label">Print topic sheet</span>
             </span>
-            <span className="tcm-meta">A4</span>
           </button>
         </div>
 

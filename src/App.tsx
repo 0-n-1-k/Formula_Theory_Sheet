@@ -23,6 +23,10 @@ import {
   type TopicSectionRecord,
 } from './utils/contentParser';
 import {
+  getCourseLedgerMeta,
+  groupVisibleSectionsByCourse,
+} from './utils/courseLedger';
+import {
   CURRENT_TERM_CONFIG,
   TERM_REGISTRY,
   buildEffectiveCoursePills,
@@ -1190,6 +1194,7 @@ export interface TopicSectionAccordionProps {
   isContextMenuOpen?: boolean;
   isPrintTarget?: boolean;
   showCourseTag?: boolean;
+  chapterIndex?: number;
   domId: string;
   keyPrefix: string;
   selfTest: boolean;
@@ -1221,7 +1226,8 @@ export const TopicSectionAccordion = memo(function TopicSectionAccordion({
   isIndexSelected,
   isContextMenuOpen = false,
   isPrintTarget = false,
-  showCourseTag = true,
+  showCourseTag = false,
+  chapterIndex,
   domId,
   keyPrefix,
   selfTest,
@@ -1261,7 +1267,12 @@ export const TopicSectionAccordion = memo(function TopicSectionAccordion({
     <details
       id={domId}
       data-c={section.course}
-      style={{ '--topic-pct': `${topicPct}%` } as React.CSSProperties}
+      style={
+        {
+          '--topic-pct': `${topicPct}%`,
+          '--topic-progress-pct': `${topicPct}%`,
+        } as React.CSSProperties
+      }
       className={`fmt${isIndexSelected ? ' index-selected' : ''}${
         isContextMenuOpen ? ' is-context-active' : ''
       }${isPrintTarget ? ' is-print-target' : ''}${sectionHidden ? ' hidden' : ''}${
@@ -1271,6 +1282,7 @@ export const TopicSectionAccordion = memo(function TopicSectionAccordion({
       hidden={sectionHidden}
     >
       <summary
+        className={isContextMenuOpen ? 'context-menu-open' : undefined}
         onClick={(e) => {
           e.preventDefault();
           if (Date.now() < suppressClickUntilRef.current) {
@@ -1336,6 +1348,25 @@ export const TopicSectionAccordion = memo(function TopicSectionAccordion({
         }}
       >
         <span className="fmtt">
+          <svg
+            className="fmt-chevron"
+            width="13"
+            height="13"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 3.75L10.25 8L6 12.25"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          {chapterIndex !== undefined ? (
+            <span className="fmt-idx">{String(chapterIndex).padStart(2, '0')}</span>
+          ) : null}
           {showCourseTag ? (
             <span className="fmt-course-tag">{section.course}</span>
           ) : null}
@@ -1369,14 +1400,13 @@ export const TopicSectionAccordion = memo(function TopicSectionAccordion({
               </span>
               <span className="fmcnt-text">
                 {learnedInTopic}/{totalCards}
-                {learnedInTopic > 0 ? ` (${topicPct}%)` : ''}
               </span>
             </span>
           ) : null}
         </span>
       </summary>
       {isOpen && !sectionHidden ? (
-        <div className="fmgrid">
+        <div className="fmgrid fmt-body">
           {visibleCards.map(({ card, isLearned, isStarred, isWide }, idx) => {
             const effectiveIsWide = isWide || rowLayout.promotedWideIds.has(card.id);
 
@@ -3005,7 +3035,9 @@ export default function App() {
       setTermMenuOpen(false);
       setTopicContextMenu({
         section,
-        courseBadge: courseBadgeByCode.get(section.course) || section.course,
+        courseBadge:
+          courseBadgeByCode.get(section.course) ||
+          getCourseLedgerMeta(section.course).displayCode,
         anchorX,
         anchorY,
         source,
@@ -3552,8 +3584,6 @@ export default function App() {
   const totalMatchedCardsForSearch =
     filterSummary.visibleCards + genMatchedCardsCount;
 
-  const showTopicCourseTag = persisted.course === 'ALL';
-
   const openTopicCount = useMemo(() => {
     const activeSections =
       persisted.tab === 'thm' && !isGenSelected ? computedThmSections : computedFmSections;
@@ -3580,133 +3610,131 @@ export default function App() {
     openTopics,
   ]);
 
-  const renderedFmSections = useMemo(() => {
-    if (computedFmSections.length === 0) return [];
-    const hasActiveSearch = deferredTokens.length > 0;
-    return computedFmSections.map((item, idx) => {
-      const defaultSearchOpen =
-        !item.sectionHidden && (totalMatchedCardsForSearch <= 60 || idx < 6);
-      const isSectionOpen = hasActiveSearch
-        ? !item.sectionHidden &&
-          (searchToggledTopics[item.section.id] ?? defaultSearchOpen)
-        : Boolean(openTopics[item.section.id]);
+  const renderGroupedTopicLedgers = useCallback(
+    (
+      computedList: typeof computedFmSections,
+      keyPrefix: string
+    ) => {
+      if (computedList.length === 0) return [];
+      const groups = groupVisibleSectionsByCourse(computedList);
+      if (groups.length === 0) return [];
+      const showGroupHeaders = groups.length > 1;
+      const hasActiveSearch = deferredTokens.length > 0;
+      let globalVisibleIdx = 0;
 
-      return (
-        <TopicSectionAccordion
-          key={`fm-${item.section.id}`}
-          section={item.section}
-          visibleCards={item.visibleCards}
-          learnedInTopic={item.learnedInTopic}
-          sectionHidden={item.sectionHidden}
-          isOpen={isSectionOpen}
-          isIndexSelected={selectedTopicId === item.section.id}
-          isContextMenuOpen={topicContextMenu?.section.id === item.section.id}
-          isPrintTarget={printOnlyTopicId === item.section.id}
-          showCourseTag={showTopicCourseTag}
-          domId={item.section.id}
-          keyPrefix="fm-"
-          selfTest={Boolean(persisted.selfTest)}
-          notesMap={persisted.notes}
-          deepLinkFlashCardId={deepLinkFlashCardId}
-          activeNavCardId={activeNavCardId}
-          highlightTokens={activeHighlightTokensForTab}
-          onToggleTopic={handleToggleTopic}
-          onOpenTopicContextMenu={handleOpenTopicContextMenu}
-          onToggleStar={handleToggleStar}
-          onToggleLearned={handleToggleLearned}
-          onCopyLatex={handleCopyLatex}
-          onSaveNote={handleSaveNote}
-          onCopyDeepLink={handleCopyDeepLink}
-        />
-      );
-    });
-  }, [
-    computedFmSections,
-    deferredTokens.length,
-    totalMatchedCardsForSearch,
-    searchToggledTopics,
-    openTopics,
-    selectedTopicId,
-    topicContextMenu?.section.id,
-    printOnlyTopicId,
-    showTopicCourseTag,
-    persisted.selfTest,
-    persisted.notes,
-    deepLinkFlashCardId,
-    activeNavCardId,
-    activeHighlightTokensForTab,
-    handleToggleTopic,
-    handleOpenTopicContextMenu,
-    handleToggleStar,
-    handleToggleLearned,
-    handleCopyLatex,
-    handleSaveNote,
-    handleCopyDeepLink,
-  ]);
+      return groups.map((group) => (
+        <section
+          key={`${keyPrefix}group-${group.course}`}
+          className="course-ledger-group"
+          data-c={group.course}
+        >
+          {showGroupHeaders ? (
+            <div className="course-ledger-head">
+              <div className="course-ledger-left">
+                <span className="course-ledger-dot" aria-hidden="true" />
+                <span className="course-ledger-code">{group.meta.displayCode}</span>
+                <span className="course-ledger-title">{group.meta.fullTitle}</span>
+                <span className="course-ledger-count">
+                  {group.topicCount} {group.topicCount === 1 ? 'topic' : 'topics'}
+                </span>
+              </div>
+              <div className="course-ledger-right">
+                {group.meta.isReference ? (
+                  <span className="course-ledger-stat">
+                    {group.totalVisibleCards} ref
+                  </span>
+                ) : (
+                  <>
+                    <span className="course-ledger-stat">
+                      {group.learnedVisibleCards}/{group.totalVisibleCards} · {group.pct}%
+                    </span>
+                    <span className="course-ledger-bar" aria-hidden="true">
+                      <span
+                        className="course-ledger-bar-fill"
+                        style={{ width: `${group.pct}%` }}
+                      />
+                    </span>
+                  </>
+                )}
+              </div>
+            </div>
+          ) : null}
+          <div className="course-ledger-sheet">
+            {group.items.map((item, secIdx) => {
+              const currentVisibleIdx = globalVisibleIdx;
+              globalVisibleIdx += 1;
+              const defaultSearchOpen =
+                totalMatchedCardsForSearch <= 60 || currentVisibleIdx < 6;
+              const isSectionOpen = hasActiveSearch
+                ? (searchToggledTopics[item.section.id] ?? defaultSearchOpen)
+                : Boolean(openTopics[item.section.id]);
 
-  const renderedThmSections = useMemo(() => {
-    if (computedThmSections.length === 0) return [];
-    const hasActiveSearch = deferredTokens.length > 0;
-    return computedThmSections.map((item, idx) => {
-      const defaultSearchOpen =
-        !item.sectionHidden && (totalMatchedCardsForSearch <= 60 || idx < 6);
-      const isSectionOpen = hasActiveSearch
-        ? !item.sectionHidden &&
-          (searchToggledTopics[item.section.id] ?? defaultSearchOpen)
-        : Boolean(openTopics[item.section.id]);
+              return (
+                <TopicSectionAccordion
+                  key={`${keyPrefix}${item.section.id}`}
+                  section={item.section}
+                  visibleCards={item.visibleCards}
+                  learnedInTopic={item.learnedInTopic}
+                  sectionHidden={false}
+                  isOpen={isSectionOpen}
+                  isIndexSelected={selectedTopicId === item.section.id}
+                  isContextMenuOpen={topicContextMenu?.section.id === item.section.id}
+                  isPrintTarget={printOnlyTopicId === item.section.id}
+                  showCourseTag={false}
+                  chapterIndex={secIdx + 1}
+                  domId={item.section.id}
+                  keyPrefix={keyPrefix}
+                  selfTest={Boolean(persisted.selfTest)}
+                  notesMap={persisted.notes}
+                  deepLinkFlashCardId={deepLinkFlashCardId}
+                  activeNavCardId={activeNavCardId}
+                  highlightTokens={activeHighlightTokensForTab}
+                  onToggleTopic={handleToggleTopic}
+                  onOpenTopicContextMenu={handleOpenTopicContextMenu}
+                  onToggleStar={handleToggleStar}
+                  onToggleLearned={handleToggleLearned}
+                  onCopyLatex={handleCopyLatex}
+                  onSaveNote={handleSaveNote}
+                  onCopyDeepLink={handleCopyDeepLink}
+                />
+              );
+            })}
+          </div>
+        </section>
+      ));
+    },
+    [
+      deferredTokens.length,
+      totalMatchedCardsForSearch,
+      searchToggledTopics,
+      openTopics,
+      selectedTopicId,
+      topicContextMenu?.section.id,
+      printOnlyTopicId,
+      persisted.selfTest,
+      persisted.notes,
+      deepLinkFlashCardId,
+      activeNavCardId,
+      activeHighlightTokensForTab,
+      handleToggleTopic,
+      handleOpenTopicContextMenu,
+      handleToggleStar,
+      handleToggleLearned,
+      handleCopyLatex,
+      handleSaveNote,
+      handleCopyDeepLink,
+    ]
+  );
 
-      return (
-        <TopicSectionAccordion
-          key={`thm-${item.section.id}`}
-          section={item.section}
-          visibleCards={item.visibleCards}
-          learnedInTopic={item.learnedInTopic}
-          sectionHidden={item.sectionHidden}
-          isOpen={isSectionOpen}
-          isIndexSelected={selectedTopicId === item.section.id}
-          isContextMenuOpen={topicContextMenu?.section.id === item.section.id}
-          isPrintTarget={printOnlyTopicId === item.section.id}
-          showCourseTag={showTopicCourseTag}
-          domId={item.section.id}
-          keyPrefix="thm-"
-          selfTest={Boolean(persisted.selfTest)}
-          notesMap={persisted.notes}
-          deepLinkFlashCardId={deepLinkFlashCardId}
-          activeNavCardId={activeNavCardId}
-          highlightTokens={activeHighlightTokensForTab}
-          onToggleTopic={handleToggleTopic}
-          onOpenTopicContextMenu={handleOpenTopicContextMenu}
-          onToggleStar={handleToggleStar}
-          onToggleLearned={handleToggleLearned}
-          onCopyLatex={handleCopyLatex}
-          onSaveNote={handleSaveNote}
-          onCopyDeepLink={handleCopyDeepLink}
-        />
-      );
-    });
-  }, [
-    computedThmSections,
-    deferredTokens.length,
-    totalMatchedCardsForSearch,
-    searchToggledTopics,
-    openTopics,
-    selectedTopicId,
-    topicContextMenu?.section.id,
-    printOnlyTopicId,
-    showTopicCourseTag,
-    persisted.selfTest,
-    persisted.notes,
-    deepLinkFlashCardId,
-    activeNavCardId,
-    activeHighlightTokensForTab,
-    handleToggleTopic,
-    handleOpenTopicContextMenu,
-    handleToggleStar,
-    handleToggleLearned,
-    handleCopyLatex,
-    handleSaveNote,
-    handleCopyDeepLink,
-  ]);
+  const renderedFmSections = useMemo(
+    () => renderGroupedTopicLedgers(computedFmSections, 'fm-'),
+    [computedFmSections, renderGroupedTopicLedgers]
+  );
+
+  const renderedThmSections = useMemo(
+    () => renderGroupedTopicLedgers(computedThmSections, 'thm-'),
+    [computedThmSections, renderGroupedTopicLedgers]
+  );
 
   const hudTokens = useMemo(
     () => tokenizeSearchQuery(deferredHudQuery),
@@ -4440,10 +4468,11 @@ export default function App() {
                   type="button"
                   id="termSwitcherBtn"
                   className={`ntype-emblem${termMenuOpen ? ' active' : ''}`}
-                  aria-label="Open BUET EEE Term Archive Switcher"
+                  aria-label="Open BUET EEE Semester Switcher"
                   aria-expanded={termMenuOpen}
                   aria-haspopup="menu"
-                  data-tip="Switch semester"
+                  aria-controls="termSwitcherMenu"
+                  data-tip={termMenuOpen ? undefined : 'Switch semester'}
                   data-tip-tone="course"
                   onClick={() => setTermMenuOpen((open) => !open)}
                 >
@@ -4468,32 +4497,32 @@ export default function App() {
                   </svg>
                 </button>
                 <div
-                  className={`term-archive-dropdown${termMenuOpen ? ' open' : ''}`}
-                  id="termArchiveDropdown"
+                  className={`term-switcher-menu${termMenuOpen ? ' open' : ''}`}
+                  id="termSwitcherMenu"
                   role="menu"
-                  aria-label="BUET EEE Term Archive"
+                  aria-label="Semesters"
                   aria-hidden={!termMenuOpen}
                   inert={!termMenuOpen}
                 >
-                  <div className="term-archive-header">
-                    <span className="sh-label">BUET EEE TERM ARCHIVE</span>
-                    <span className="ntype-badge" style={{ color: 'var(--accent)', fontSize: 'var(--fs-2xs)' }}>
-                      {CURRENT_TERM_CONFIG.shortCode}
+                  <div className="term-switcher-header">
+                    <span className="term-switcher-eyebrow">SEMESTERS</span>
+                    <span className="term-switcher-current">
+                      {formatCompactTermCode(CURRENT_TERM_CONFIG.shortCode)}
                     </span>
                   </div>
                   {Object.values(TERM_REGISTRY).map((termItem) => {
                     const isCurrentTerm = termItem.termId === CURRENT_TERM_CONFIG.termId;
                     const hasDeployedUrl = Boolean(termItem.deployedUrl);
-                    const statusLabel = isCurrentTerm
-                      ? '[ACTIVE]'
+                    const compactCode = formatCompactTermCode(termItem.shortCode);
+                    const summaryText = termItem.archiveLabel.replace(
+                      /\s*\(([^)]+)\)\s*$/,
+                      ' — $1'
+                    );
+                    const rowStateCls = isCurrentTerm
+                      ? ' is-active'
                       : hasDeployedUrl
-                      ? '[OPEN ->]'
-                      : '[SOON]';
-                    const statusCls = isCurrentTerm
-                      ? 'active'
-                      : hasDeployedUrl
-                      ? 'open'
-                      : 'soon';
+                      ? ' is-open'
+                      : ' is-soon';
 
                     return (
                       <button
@@ -4501,27 +4530,32 @@ export default function App() {
                         type="button"
                         role="menuitem"
                         data-term-id={termItem.termId}
-                        className={`term-archive-item${isCurrentTerm ? ' active' : ''}`}
+                        className={`term-switcher-item${rowStateCls}`}
                         onClick={() => {
                           setTermMenuOpen(false);
                           if (isCurrentTerm) {
-                            showToast(`${termItem.shortCode} // ACTIVE WORKSPACE`);
+                            showToast(`${compactCode} is already active`);
                           } else if (termItem.deployedUrl) {
                             window.location.href = termItem.deployedUrl;
                           } else {
-                            showToast(
-                              `${termItem.shortCode} CONFIG PRE-LOADED IN termConfig.ts`
-                            );
+                            showToast(`${compactCode} semester archive coming soon`);
                           }
                         }}
                       >
-                        <div className="term-archive-meta">
-                          <span className="term-archive-code">{termItem.shortCode}</span>
-                          <span className="term-archive-desc">{termItem.archiveLabel}</span>
+                        <div className="term-switcher-meta">
+                          <span className="term-switcher-title">{compactCode}</span>
+                          <span className="term-switcher-summary">{summaryText}</span>
                         </div>
-                        <span className={`term-status-badge ${statusCls}`}>
-                          {statusLabel}
-                        </span>
+                        {isCurrentTerm ? (
+                          <span className="term-switcher-pill is-active">
+                            <span className="term-switcher-dot" aria-hidden="true" />
+                            <span>Active</span>
+                          </span>
+                        ) : hasDeployedUrl ? (
+                          <span className="term-switcher-pill is-open">Open</span>
+                        ) : (
+                          <span className="term-switcher-pill is-soon">Soon</span>
+                        )}
                       </button>
                     );
                   })}
@@ -4633,7 +4667,7 @@ export default function App() {
                 aria-label="Open Settings Menu"
                 aria-expanded={toolsOpen}
                 aria-controls="settingsMenu"
-                data-tip="Settings"
+                data-tip={toolsOpen ? undefined : 'Settings'}
                 data-tip-tone="neutral"
                 onClick={() => setToolsOpen((o) => !o)}
               >
@@ -4832,7 +4866,7 @@ export default function App() {
           <div className="goal-collapse-inner">
             <div className="goal">
               <div className="goal-progress-wrap">
-                <span className="ntype-badge">MASTERY</span>
+                <span className="goal-field-label">Mastery target</span>
                 <div
                   id="pb"
                   role="progressbar"
@@ -4848,7 +4882,9 @@ export default function App() {
                 </span>
               </div>
               <div className="cdrow">
-                <label htmlFor="examDateInput">EXAM DATE</label>
+                <label className="goal-field-label" htmlFor="examDateInput">
+                  Exam date
+                </label>
                 <input
                   id="examDateInput"
                   type="date"
@@ -5140,49 +5176,58 @@ export default function App() {
             </div>
 
             {phoneTermOpen ? (
-              <div className="sb-phone-term-list" role="menu" aria-label="BUET EEE Term Archive">
-                <div className="term-archive-header">
-                  <span className="sh-label">BUET EEE TERM ARCHIVE</span>
-                  <span className="ntype-badge" style={{ color: 'var(--accent)', fontSize: 'var(--fs-2xs)' }}>
+              <div className="sb-phone-term-list" role="menu" aria-label="Semesters">
+                <div className="term-switcher-header">
+                  <span className="term-switcher-eyebrow">SEMESTERS</span>
+                  <span className="term-switcher-current">
                     {formatCompactTermCode(CURRENT_TERM_CONFIG.shortCode)}
                   </span>
                 </div>
                 {Object.values(TERM_REGISTRY).map((termItem) => {
                   const isCurrentTerm = termItem.termId === CURRENT_TERM_CONFIG.termId;
                   const hasDeployedUrl = Boolean(termItem.deployedUrl);
-                  const statusLabel = isCurrentTerm
-                    ? '[ACTIVE]'
+                  const compactCode = formatCompactTermCode(termItem.shortCode);
+                  const summaryText = termItem.archiveLabel.replace(
+                    /\s*\(([^)]+)\)\s*$/,
+                    ' — $1'
+                  );
+                  const rowStateCls = isCurrentTerm
+                    ? ' is-active'
                     : hasDeployedUrl
-                    ? '[OPEN ->]'
-                    : '[SOON]';
-                  const statusCls = isCurrentTerm
-                    ? 'active'
-                    : hasDeployedUrl
-                    ? 'open'
-                    : 'soon';
+                    ? ' is-open'
+                    : ' is-soon';
 
                   return (
                     <button
                       key={termItem.termId}
                       type="button"
                       role="menuitem"
-                      className={`term-archive-item${isCurrentTerm ? ' active' : ''}`}
+                      className={`term-switcher-item${rowStateCls}`}
                       onClick={() => {
                         setPhoneTermOpen(false);
                         if (isCurrentTerm) {
-                          showToast(`${termItem.shortCode} // ACTIVE WORKSPACE`);
+                          showToast(`${compactCode} is already active`);
                         } else if (termItem.deployedUrl) {
                           window.location.href = termItem.deployedUrl;
                         } else {
-                          showToast(`${termItem.shortCode} CONFIG PRE-LOADED IN termConfig.ts`);
+                          showToast(`${compactCode} semester archive coming soon`);
                         }
                       }}
                     >
-                      <div className="term-archive-meta">
-                        <span className="term-archive-code">{termItem.shortCode}</span>
-                        <span className="term-archive-desc">{termItem.archiveLabel}</span>
+                      <div className="term-switcher-meta">
+                        <span className="term-switcher-title">{compactCode}</span>
+                        <span className="term-switcher-summary">{summaryText}</span>
                       </div>
-                      <span className={`term-status-badge ${statusCls}`}>{statusLabel}</span>
+                      {isCurrentTerm ? (
+                        <span className="term-switcher-pill is-active">
+                          <span className="term-switcher-dot" aria-hidden="true" />
+                          <span>Active</span>
+                        </span>
+                      ) : hasDeployedUrl ? (
+                        <span className="term-switcher-pill is-open">Open</span>
+                      ) : (
+                        <span className="term-switcher-pill is-soon">Soon</span>
+                      )}
                     </button>
                   );
                 })}
@@ -5586,7 +5631,7 @@ export default function App() {
                           </button>
                         ))}
                       </div>
-                      <div className="bento-radar-actions">
+                      <div className="bento-radar-actions bento-quick-filters">
                         <button
                           type="button"
                           className={`bento-action-chip high-yield${highYieldOnly ? ' active' : ''}`}
