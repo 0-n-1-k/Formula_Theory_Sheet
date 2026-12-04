@@ -1,0 +1,39 @@
+/* ======================== ACTIVE RECALL, MARGIN NOTES, DEEP-LINKS, PWA & SHORTCUTS ======================== */
+
+/* Card action button: [NOTE] */
+.fm-note-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: var(--radius-ctl);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-dot);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.22s ease;
+}
+
+.fmi .fmb .fm-note-btn:not(.has-note):not(.is-open) {
+  opacity: 0.42;
+}
+
+.fmi:hover .fmb .fm-note-btn,
+.fmi:focus-within .fmb .fm-note-btn {
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.fm-note-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-highlight);
+  background: rgba(41, 151, 255, 0.14);
+}
+

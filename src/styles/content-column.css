@@ -1,0 +1,42 @@
+/* ======================== CONTENT COLUMN & VIEW BANNER ======================== */
+.content-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.view-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-radius: 13px;
+  background: rgba(20, 20, 26, 0.92);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-card);
+}
+
+.view-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mode-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(41, 151, 255, 0.14);
+  border: 1px solid rgba(41, 151, 255, 0.32);
+  color: var(--accent);
+  font-family: var(--font-dot);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+}
+

@@ -1,0 +1,923 @@
+/* ======================== PERSONAL NOTE LED INDICATOR & COLLAPSIBLE DRAWER ======================== */
+.fm-note-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fm-note-btn .note-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+  transition: background 0.28s var(--ease-glide), box-shadow 0.28s var(--ease-glide), transform 0.28s var(--ease-glide);
+}
+
+/* Stay visibly lit like a hardware LED whenever the card has a saved note, even when card is unhovered */
+.fmi .fmb .fm-note-btn.has-note {
+  opacity: 1 !important;
+  color: var(--text-primary);
+  border-color: color-mix(in srgb, var(--course-signal, var(--accent)) 52%, transparent);
+  background: color-mix(in srgb, var(--course-signal, var(--accent)) 14%, transparent);
+  box-shadow: 0 0 12px -2px color-mix(in srgb, var(--course-signal, var(--accent)) 40%, transparent);
+}
+
+.fmi .fmb .fm-note-btn.has-note .note-led {
+  background: var(--course-signal, var(--accent));
+  box-shadow:
+    0 0 6px var(--course-signal, var(--accent)),
+    0 0 12px color-mix(in srgb, var(--course-signal, var(--accent)) 75%, transparent);
+  transform: scale(1.1);
+}
+
+.fmi .fmb .fm-note-btn.is-open {
+  opacity: 1 !important;
+  color: #ffffff;
+  border-color: var(--course-signal, var(--accent));
+  background: color-mix(in srgb, var(--course-signal, var(--accent)) 22%, transparent);
+}
+
+/* Top-right corner icon group: Share Card (left) + Report Problem (right) */
+.fmh-corner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.fmlink-btn,
+.fmtypo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  flex-shrink: 0;
+  align-self: flex-start;
+  border-radius: var(--radius-ctl);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 0.48;
+  transition:
+    opacity 0.18s ease,
+    color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.fmlink-icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  transition: transform 0.24s var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.fmtypo svg {
+  display: block;
+  transition: transform 0.24s var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.fmi:hover .fmlink-btn,
+.fmi:focus-within .fmlink-btn,
+.fmi:hover .fmtypo,
+.fmi:focus-within .fmtypo {
+  opacity: 0.92;
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.fmlink-btn:hover,
+.fmlink-btn:focus-visible {
+  opacity: 1 !important;
+  color: var(--course-signal, var(--accent));
+  border-color: var(--course-signal-border, rgba(41, 151, 255, 0.48));
+  background: var(--course-signal-soft, rgba(41, 151, 255, 0.14));
+  outline: none;
+}
+
+.fmlink-btn:hover .fmlink-icon,
+.fmlink-btn:focus-visible .fmlink-icon {
+  transform: scale(1.1);
+}
+
+.fmlink-btn:active .fmlink-icon {
+  transform: scale(0.94);
+}
+
+.fmtypo:hover,
+.fmtypo:focus-visible {
+  opacity: 1 !important;
+  color: #ff9f0a;
+  border-color: rgba(255, 159, 10, 0.48);
+  background: rgba(255, 159, 10, 0.13);
+  outline: none;
+}
+
+.fmtypo:hover svg,
+.fmtypo:focus-visible svg {
+  transform: scale(1.1);
+  color: #ff9f0a;
+}
+
+.fmtypo:active svg {
+  transform: scale(0.95);
+}
+
+/* Responsive two-row card header on phones & narrow 2-column cards:
+   Row 1: title (left) + Share & Report Problem icons (top-right corner on same line)
+   Row 2: action buttons (.fmb) full-width with flex-wrap so learned never clips */
+@media (min-width: 960px) and (max-width: 1240px) {
+  body:not(.single-col) .fmi:not(.is-wide) > .fmh {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 8px 8px;
+  }
+
+  body:not(.single-col) .fmi:not(.is-wide) > .fmh > .fmn {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  body:not(.single-col) .fmi:not(.is-wide) > .fmh > .fmh-corner-actions {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  body:not(.single-col) .fmi:not(.is-wide) > .fmh > .fmb {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .fmh {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 8px 8px;
+    padding: 9px 10px;
+  }
+
+  .fmh > .fmn {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .fmh > .fmh-corner-actions {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+  }
+
+  .fmh > .fmh-corner-actions .fmlink-btn,
+  .fmh > .fmh-corner-actions .fmtypo {
+    opacity: 0.82;
+  }
+
+  .fmh > .fmb {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .fmi .fmb .fmst:not(.on),
+  .fmi .fmb .fmcp,
+  .fmi .fmb .fm-note-btn:not(.has-note):not(.is-open),
+  .fmi:not(.learned) .fmb .fml {
+    opacity: 0.84;
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.035);
+  }
+}
+
+@media (max-width: 480px) {
+  .fmh > .fmb {
+    gap: 4px;
+  }
+
+  .fmh > .fmb .fmst,
+  .fmh > .fmb .fmcp,
+  .fmh > .fmb .fm-note-btn,
+  .fmh > .fmb .fml {
+    padding: 0 7px;
+  }
+}
+
+/* Smooth bird-landing collapse for personal note drawer (uniform 1px border, no left stripe) */
+.fm-note-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.36s var(--ease-glide),
+    opacity 0.26s var(--ease-glide);
+}
+
+.fm-note-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fm-note-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.fm-note-panel {
+  margin-top: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-ctl);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 10, 16, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fm-note-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.fm-note-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Personal margin note card (used in flashcard modal & legacy references) */
+.fm-personal-note {
+  padding: 8px 11px;
+  border-radius: var(--radius-ctl);
+  background: rgba(41, 151, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fm-personal-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fm-personal-note-label {
+  font-family: var(--font-dot);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #7cc4ff;
+}
+
+.fm-personal-note-body {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.48;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.fm-note-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fm-note-char-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fm-note-textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 64px;
+  padding: 8px 10px;
+  border-radius: var(--radius-badge);
+  border: 1px solid var(--border-crisp);
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  outline: none;
+}
+
+.fm-note-textarea:focus {
+  border-color: var(--accent);
+}
+
+.fm-note-editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.fm-note-action-btn {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-badge);
+  border: 1px solid var(--border-crisp);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-family: var(--font-dot);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.fm-note-action-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-highlight);
+}
+
+.fm-note-action-btn.primary {
+  border-color: var(--accent);
+  background: rgba(41, 151, 255, 0.2);
+  color: #ffffff;
+}
+
+.fm-note-action-btn.danger {
+  border-color: rgba(255, 69, 58, 0.45);
+  color: #ff6961;
+}
+
+/* Deep-link flash highlight & keyboard active card focus */
+@keyframes deepLinkPulse {
+  0% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(41, 151, 255, 0.65), 0 0 28px rgba(41, 151, 255, 0.35);
+  }
+  50% {
+    border-color: #64d2ff;
+    box-shadow: 0 0 0 3px rgba(100, 210, 255, 0.45), 0 0 36px rgba(41, 151, 255, 0.42);
+  }
+  100% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(41, 151, 255, 0.4), 0 8px 28px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.fmi.deep-link-flash {
+  animation: deepLinkPulse 1.05s ease-in-out 3;
+  border-color: var(--accent);
+}
+
+.fmi.kb-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(41, 151, 255, 0.42), var(--shadow-card-hover);
+}
+
+/* Cram Sprint header pill */
+.deck-active-pill.cram-sprint-pill {
+  border-color: rgba(255, 69, 58, 0.55);
+  background: rgba(255, 69, 58, 0.16);
+  color: #ff8a80;
+}
+
+.deck-active-pill.cram-sprint-pill:hover {
+  background: rgba(255, 69, 58, 0.26);
+}
+
+/* Two-sided Active Recall Flashcard Modal & Shared Modal Chrome */
+.modal-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.modal-close-btn:hover,
+.modal-close-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.fc-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fc-modal-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.fc-course-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--course-signal, var(--accent)) 84%, #ffffff);
+  background: var(--course-signal-soft, rgba(41, 151, 255, 0.14));
+  border: 1px solid var(--course-signal-border, rgba(41, 151, 255, 0.36));
+}
+
+.fc-modal-sub {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.fc-queue-stat {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.fc-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.fc-topic-eyebrow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  line-height: 1.4;
+}
+
+.fc-topic-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--course-signal, var(--accent)) 82%, #ffffff);
+}
+
+.fc-topic-sep {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.fc-topic-name {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  word-break: break-word;
+}
+
+.fc-requeue-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(255, 159, 10, 0.14);
+  border: 1px solid rgba(255, 159, 10, 0.36);
+  color: #ffb340;
+}
+
+.fc-card-title {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  line-height: 1.35;
+}
+
+.fc-front {
+  padding: 28px 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(6, 7, 12, 0.76);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.fc-front-prompt {
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  max-width: 44ch;
+}
+
+.fc-front-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.fc-reveal-btn {
+  border: 1px solid var(--course-signal-border, rgba(41, 151, 255, 0.45));
+  background: color-mix(in srgb, var(--course-signal, var(--accent)) 22%, rgba(16, 18, 28, 0.85));
+  color: #ffffff;
+}
+
+.fc-reveal-btn:hover,
+.fc-reveal-btn:focus-visible {
+  border-color: var(--course-signal, var(--accent));
+  background: color-mix(in srgb, var(--course-signal, var(--accent)) 32%, rgba(16, 18, 28, 0.85));
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.fc-skip-btn {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+}
+
+.fc-skip-btn:hover,
+.fc-skip-btn:focus-visible {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.fc-back {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fc-back .fmdet {
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fc-grade-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fc-grade-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 54px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.fc-grade-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fc-grade-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.fc-grade-review {
+  border-color: rgba(255, 159, 10, 0.34);
+  background: rgba(255, 159, 10, 0.09);
+}
+
+.fc-grade-review:hover,
+.fc-grade-review:focus-visible {
+  border-color: rgba(255, 159, 10, 0.65);
+  background: rgba(255, 159, 10, 0.17);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.fc-grade-gotit {
+  border-color: rgba(48, 209, 88, 0.34);
+  background: rgba(48, 209, 88, 0.09);
+}
+
+.fc-grade-gotit:hover,
+.fc-grade-gotit:focus-visible {
+  border-color: rgba(48, 209, 88, 0.65);
+  background: rgba(48, 209, 88, 0.17);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.fc-complete {
+  padding: 28px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.fc-complete-text {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  max-width: 44ch;
+}
+
+.fc-complete-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.fc-json-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fc-json-textarea {
+  width: 100%;
+  min-height: 170px;
+  background: rgba(6, 7, 12, 0.78);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.fc-json-textarea:focus {
+  outline: none;
+  border-color: var(--course-signal-border, rgba(41, 151, 255, 0.45));
+}
+
+.fc-json-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Keyboard Shortcuts Overlay Modal */
+.shortcuts-modal-box {
+  width: min(560px, 94vw);
+}
+
+.shortcuts-modal-head,
+.pwa-guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.shortcuts-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.shortcuts-group-title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.shortcuts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.shortcut-desc {
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+}
+
+.shortcut-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.shortcut-or {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.shortcut-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* PWA Controls, Offline Status & Offline PDF Cache */
+.pwa-guide-card {
+  width: min(460px, 92vw);
+}
+
+.pwa-guide-body {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.pwa-guide-body p {
+  margin: 0 0 10px;
+  color: var(--text-primary);
+}
+
+.pwa-guide-body ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.offline-status-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 9500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 159, 10, 0.55);
+  background: rgba(18, 14, 8, 0.94);
+  color: #ffd180;
+  font-family: var(--font-dot);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.07em;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+}
+
+.offline-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff9f0a;
+}
+
+.pdf-offline-btn.active {
+  border-color: rgba(48, 209, 88, 0.65);
+  background: rgba(48, 209, 88, 0.18);
+  color: #7bf09b;
+}
+
+@media (max-width: 640px) {
+  .fc-grade-bar {
+    grid-template-columns: 1fr;
+  }
+}
+

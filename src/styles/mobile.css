@@ -1,0 +1,512 @@
+/* ======================== MOBILE RESPONSIVE LAYOUT (<= 768px & <= 640px) ======================== */
+/* Desktop (>= 861px) defaults: hide mobile-only label variants & style calendar icon button */
+.brand-title-short,
+.tab-label-short {
+  display: none;
+}
+
+@media (max-width: 1040px) and (min-width: 861px) {
+  .brand-title-full,
+  .tab-label-full {
+    display: none;
+  }
+
+  .brand-title-short,
+  .tab-label-short {
+    display: inline;
+  }
+}
+
+.goal-calendar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.goal-calendar-icon svg {
+  display: block;
+  transition: transform 0.2s var(--ease-out), color 0.2s ease;
+}
+
+#goalToggleBtn.goal-toggle-btn.is-icon-only {
+  width: 48px;
+  min-width: 48px;
+  padding: 0;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+#goalToggleBtn.goal-toggle-btn.is-icon-only:hover {
+  color: var(--text-primary);
+}
+
+#goalToggleBtn.goal-toggle-btn.is-icon-only:hover .goal-calendar-icon svg {
+  transform: scale(1.06);
+}
+
+#goalToggleBtn.goal-toggle-btn.is-icon-only.active,
+#goalToggleBtn.goal-toggle-btn.is-icon-only[aria-expanded="true"] {
+  color: #ffd60a;
+}
+
+@media (max-width: 860px) {
+  #goalToggleBtn.goal-toggle-btn.is-icon-only {
+    width: 38px;
+    min-width: 38px;
+    padding: 0;
+    justify-content: center;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 1. Compress Header from 3 rows down to 2 compact rows (48px top bar + 38px flush tab strip) */
+  .hd {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto auto;
+    grid-template-rows: 48px 38px;
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 0;
+    padding: 0 10px;
+    min-height: 0;
+  }
+
+  .hd-left,
+  .hd-right {
+    display: contents;
+  }
+
+  #sbBtn.sb-btn {
+    grid-column: 1;
+    grid-row: 1;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    justify-self: start;
+    align-self: center;
+  }
+
+  .brand-wrap {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+    gap: 0;
+    align-self: center;
+  }
+
+  .brand-titles {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    padding: 4px 4px;
+  }
+
+  .brand-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .brand-title-full {
+    display: none;
+  }
+
+  .brand-title-short {
+    display: inline;
+  }
+
+  #goalToggleBtn.goal-toggle-btn {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    width: auto;
+    height: 34px;
+    min-height: 34px;
+    padding: 0 9px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--radius-ctl);
+    background: rgba(255, 255, 255, 0.03);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  #goalToggleBtn.goal-toggle-btn.is-icon-only {
+    width: 34px;
+    min-width: 34px;
+    padding: 0;
+  }
+
+  #goalToggleBtn.goal-toggle-btn.is-icon-only .goal-calendar-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  #goalToggleBtn .doomsday-btn-live {
+    gap: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #goalToggleBtn .doomsday-tag,
+  #goalToggleBtn .dd-sep,
+  #goalToggleBtn .dd-seg-sec {
+    display: none;
+  }
+
+  #goalToggleBtn .doomsday-segments {
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #goalToggleBtn .dd-seg {
+    gap: 1px;
+  }
+
+  #goalToggleBtn .dd-val {
+    font-size: 11.5px;
+    line-height: 1;
+  }
+
+  #goalToggleBtn .dd-unit {
+    font-size: 10px;
+    text-transform: lowercase;
+    line-height: 1;
+  }
+
+  .hd-right > .tools-menu-wrap {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #settingsBtn.settings-icon-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--radius-ctl);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .tools-dropdown,
+  .settings-menu {
+    top: calc(100% + 8px);
+    right: 0;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100dvh - 76px);
+  }
+
+  /* Row 2: flush 3-column tab strip (38px height) */
+  .tabs {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: auto;
+    max-width: none;
+    justify-self: stretch;
+    margin: 0 -10px;
+    height: 38px;
+    padding: 0;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.015);
+    overflow: hidden;
+  }
+
+  .tab {
+    height: 38px;
+    min-height: 38px;
+    padding: 0 6px;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    border-radius: 0;
+    border: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .tab:last-child {
+    border-right: none;
+  }
+
+  .tab .tn {
+    font-size: 10px;
+    padding: 1px 5px;
+    flex-shrink: 0;
+  }
+
+  .tab-label-full {
+    display: none;
+  }
+
+  .tab-label-short {
+    display: inline;
+  }
+
+  /* Exam date drawer spacing on mobile */
+  .goal {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .goal-progress-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .cdrow {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* 2. Compact Search Bar on Mobile */
+  #fmbar {
+    margin: 0;
+    padding: 0;
+  }
+
+  .fmbar-inner {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .controls-utility-row {
+    padding: 0;
+    min-height: 0;
+    gap: 6px;
+  }
+
+  #fmq {
+    height: 38px;
+    font-size: 13px;
+    padding: 0 92px 0 12px;
+  }
+
+  #thmTypeGroup {
+    width: 100%;
+    height: 34px;
+    justify-content: center;
+  }
+
+  /* 3. Fix Collapsed Dashboard Bar Overlap (2-row flex-wrap layout, zero absolute centering) */
+  .app-layout {
+    padding: 8px 10px 64px;
+  }
+
+  .command-deck {
+    margin: 4px 0 12px;
+  }
+
+  .command-deck-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 8px;
+    height: auto;
+    padding: 10px 12px;
+  }
+
+  .command-deck-title-group {
+    order: 1;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .command-deck-Telemetry-right {
+    order: 2;
+    margin-left: auto;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  .command-deck-center {
+    position: static;
+    left: auto;
+    transform: none;
+    order: 3;
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    margin-top: 6px;
+    min-width: 0;
+  }
+
+  .command-deck-scope,
+  .deck-active-pill {
+    white-space: nowrap;
+    height: 22px;
+    font-size: 10px;
+    padding: 0 9px;
+  }
+
+  .search-empty-state .sb-btn {
+    width: auto;
+    height: 34px;
+    padding: 0 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Hide minutes on small phones so countdown stays super compact: e.g. 16d 13h */
+  #goalToggleBtn.goal-toggle-btn:not(.is-icon-only) {
+    padding: 0 8px;
+  }
+
+  #goalToggleBtn .dd-seg-min {
+    display: none;
+  }
+
+  #goalToggleBtn .doomsday-segments {
+    gap: 4px;
+  }
+
+  /* Clean 2-row ledger summary on mobile */
+  .course-ledger-group {
+    margin-bottom: 16px;
+  }
+
+  .course-ledger-head {
+    gap: 8px;
+    padding: 0 2px 7px;
+  }
+
+  .course-ledger-title {
+    display: none;
+  }
+
+  .course-ledger-sheet {
+    border-radius: 10px;
+  }
+
+  details.fmt > summary {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    padding: 11px 12px;
+    min-height: 0;
+  }
+
+  details.fmt > summary .fmtt {
+    width: 100%;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    line-height: 1.35;
+    min-width: 0;
+  }
+
+  details.fmt > summary .fmt-chevron {
+    margin-top: 3px;
+  }
+
+  details.fmt > summary .fmt-idx {
+    margin-top: 2px;
+  }
+
+  details.fmt > summary .fmt-title-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  details.fmt > summary .fmmeta {
+    width: 100%;
+    padding-left: 21px;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Tighter card & grid padding on phones for wider formula viewport */
+  .fmgrid,
+  details.fmt[open] > .fmgrid,
+  details.fmt[open] > .fmt-body {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .fmbody {
+    padding: 10px 11px 0;
+    gap: 10px;
+  }
+
+  .fmbody > :last-child:not(.fmdet) {
+    margin-bottom: 11px;
+  }
+
+  .fmdet {
+    grid-template-columns: 1fr;
+    margin: auto -11px 0;
+  }
+
+  .fm-spec-pod {
+    padding: 9px 11px 10px;
+    border-right: none;
+  }
+
+  .fmm {
+    padding: 8px 9px;
+  }
+
+  /* Practice tab mobile polish */
+  .practice-course-bar,
+  .practice-module-bar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .practice-slot-card {
+    padding: 12px;
+  }
+
+  .practice-topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #toast {
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    padding: 9px 14px;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 1.35;
+  }
+}
+
+
+
+
+
+
