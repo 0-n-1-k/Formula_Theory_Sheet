@@ -24,6 +24,7 @@ import { SecondaryMathText } from './math/SecondaryMathText';
 export interface PracticeWorkspaceProps {
   hidden: boolean;
   persisted: PersistedAppState;
+  practiceCourse: Exclude<CourseCode, 'ALL' | 'GEN'>;
   practiceModules: ReadonlyArray<PracticeSubModule>;
   activePracticeModule: PracticeSubModule | undefined;
   fmSections: ReadonlyArray<TopicSectionRecord>;
@@ -59,7 +60,7 @@ export interface PracticeWorkspaceProps {
   fsTopicStripRef: React.RefObject<HTMLDivElement | null>;
   fsHudResultsRef: React.RefObject<HTMLDivElement | null>;
   pinnedCardDomRefs: React.MutableRefObject<Record<string, HTMLDivElement | null>>;
-  onSelectCourse: (course: CourseCode) => void;
+  onSelectCourse: (course: Exclude<CourseCode, 'ALL' | 'GEN'>) => void;
   onSelectPracticeModule: (modId: string) => void;
   onOpenCourseFormulas: (course: CourseCode) => void;
   onEnterPdfFullscreen: () => void;
@@ -98,6 +99,7 @@ export interface PracticeWorkspaceProps {
 export const PracticeWorkspace = memo(function PracticeWorkspace({
   hidden,
   persisted,
+  practiceCourse,
   practiceModules,
   activePracticeModule,
   fmSections,
@@ -170,38 +172,28 @@ export const PracticeWorkspace = memo(function PracticeWorkspace({
         className="practice-workspace"
         hidden={hidden}
       >
-        <div className="practice-toolbar">
+        <div className="practice-toolbar" data-c={practiceCourse}>
           <div
             className="practice-course-bar"
             id="practiceCourseBar"
-            role="group"
-            aria-label="Practice Course Filter"
+            role="tablist"
+            aria-label="Practice Course Tabs"
           >
-            <span className="practice-course-label">COURSE</span>
-            <button
-              type="button"
-              data-c="ALL"
-              aria-pressed={persisted.course === 'ALL'}
-              className={`practice-course-btn${persisted.course === 'ALL' ? ' active' : ''}`}
-              onClick={() => onSelectCourse('ALL')}
-            >
-              <span>ALL COURSES</span>
-              <span className="practice-course-count">
-                {PRACTICE_CATALOG.reduce((sum, g) => sum + g.modules.length, 0)}
-              </span>
-            </button>
-            {PRACTICE_CATALOG.map((group) => {
-              const isCourseActive = persisted.course === group.course;
+            {(['EEE', 'M157', 'M159', 'PHY', 'CSE'] as const).map((courseCode) => {
+              const group = PRACTICE_CATALOG.find((g) => g.course === courseCode);
+              if (!group) return null;
+              const isCourseActive = practiceCourse === group.course;
               return (
                 <button
                   key={group.course}
                   type="button"
+                  role="tab"
                   data-c={group.course}
-                  aria-pressed={isCourseActive}
+                  aria-selected={isCourseActive}
                   className={`practice-course-btn${isCourseActive ? ' active' : ''}`}
                   onClick={() => onSelectCourse(group.course)}
                 >
-                  <span>{group.badge}</span>
+                  <span className="practice-course-badge">{group.badge}</span>
                   <span className="practice-course-count">{group.modules.length}</span>
                 </button>
               );
@@ -211,6 +203,7 @@ export const PracticeWorkspace = memo(function PracticeWorkspace({
             <div
               className="practice-module-bar"
               id="practiceModuleBar"
+              data-c={practiceCourse}
               role="tablist"
               aria-label="Course Practice Modules"
             >
@@ -226,11 +219,6 @@ export const PracticeWorkspace = memo(function PracticeWorkspace({
                     className={`practice-mod-btn${isModActive ? ' active' : ''}`}
                     onClick={() => onSelectPracticeModule(mod.id)}
                   >
-                    {persisted.course === 'ALL' ? (
-                      <span className="practice-mod-course-tag">
-                        {mod.courseBadge}
-                      </span>
-                    ) : null}
                     <span>{mod.title}</span>
                   </button>
                 );

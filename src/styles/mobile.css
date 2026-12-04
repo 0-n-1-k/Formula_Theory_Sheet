@@ -481,7 +481,11 @@
   }
 
   /* Practice tab mobile polish */
-  .practice-course-bar,
+  .practice-course-btn {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
   .practice-module-bar {
     padding: 8px 10px;
     gap: 6px;

@@ -27,14 +27,17 @@ test('advanceTileGlowPhysics increases dwell intensity and radius while stationa
 
   let lastCore = 0;
   let lastRadius = 0;
+  let lastDiffuse = 0;
   let stopped = false;
 
   for (let t = 16; t <= 4000; t += 16) {
     const res = advanceTileGlowPhysics(st, t);
     assert.ok(res.corePct >= lastCore, 'core alpha should build monotonically during stationary dwell');
     assert.ok(res.coreRadiusPx >= lastRadius, 'core radius should expand monotonically during stationary dwell');
+    assert.ok(res.diffuseRadiusPx >= lastDiffuse, 'diffuse radius should expand monotonically during stationary dwell');
     lastCore = res.corePct;
     lastRadius = res.coreRadiusPx;
+    lastDiffuse = res.diffuseRadiusPx;
     if (res.shouldStop) {
       stopped = true;
       break;
@@ -44,6 +47,7 @@ test('advanceTileGlowPhysics increases dwell intensity and radius while stationa
   assert.equal(stopped, true, 'Loop must stop automatically once presence & dwell hit steady max');
   assert.equal(lastCore, 42);
   assert.equal(lastRadius, 290);
+  assert.equal(lastDiffuse, 265);
 });
 
 test('advanceTileGlowPhysics decays smoothly to settled rest and stops rAF after mouseleave', () => {

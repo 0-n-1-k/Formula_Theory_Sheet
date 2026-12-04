@@ -177,7 +177,9 @@
     border-bottom: 0.5pt solid #666666 !important;
   }
 
-  .fmn {
+  .fmn,
+  .fmh-title {
+    margin: 2pt 0 0 !important;
     font-size: 8.5pt !important;
     font-weight: 700 !important;
   }

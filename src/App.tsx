@@ -399,9 +399,25 @@ export default function App() {
     [courseOptions, persisted.course]
   );
 
+  const practiceCourse = useMemo<Exclude<CourseCode, 'ALL' | 'GEN'>>(() => {
+    if (
+      persisted.course === 'EEE' ||
+      persisted.course === 'M157' ||
+      persisted.course === 'M159' ||
+      persisted.course === 'PHY' ||
+      persisted.course === 'CSE'
+    ) {
+      return persisted.course;
+    }
+    const selectedMod = PRACTICE_CATALOG.flatMap((g) => g.modules).find(
+      (m) => m.id === selectedPracticeModuleId
+    );
+    return selectedMod?.course ?? 'EEE';
+  }, [persisted.course, selectedPracticeModuleId]);
+
   const practiceModules = useMemo(
-    () => getPracticeModulesForCourse(persisted.course),
-    [persisted.course]
+    () => getPracticeModulesForCourse(practiceCourse),
+    [practiceCourse]
   );
 
   const activePracticeModule = useMemo(
@@ -412,6 +428,11 @@ export default function App() {
   );
 
   useEffect(() => {
+    document.body.dataset.course =
+      persisted.tab === 'prac' ? practiceCourse : persisted.course;
+  }, [persisted.tab, persisted.course, practiceCourse]);
+
+  useEffect(() => {
     if (
       practiceModules.length > 0 &&
       !practiceModules.some((m) => m.id === selectedPracticeModuleId)
@@ -419,6 +440,32 @@ export default function App() {
       setSelectedPracticeModuleId(practiceModules[0].id);
     }
   }, [practiceModules, selectedPracticeModuleId]);
+
+  const handleSelectPracticeCourse = useCallback(
+    (course: Exclude<CourseCode, 'ALL' | 'GEN'>) => {
+      setPersisted((prev) => ({ ...prev, course }));
+      const nextModules = getPracticeModulesForCourse(course);
+      if (nextModules.length > 0) {
+        setSelectedPracticeModuleId(nextModules[0].id);
+      }
+    },
+    [setPersisted]
+  );
+
+  const handleSelectPracticeModule = useCallback(
+    (modId: string) => {
+      setSelectedPracticeModuleId(modId);
+      const targetMod = PRACTICE_CATALOG.flatMap((g) => g.modules).find(
+        (m) => m.id === modId
+      );
+      if (targetMod) {
+        setPersisted((prev) =>
+          prev.course === targetMod.course ? prev : { ...prev, course: targetMod.course }
+        );
+      }
+    },
+    [setPersisted]
+  );
 
   const {
     isPdfFullscreen,
@@ -2003,7 +2050,7 @@ export default function App() {
           onShowToast={showToast}
           onSelectTopic={handleSelectTopicFromNav}
           onOpenTopicContextMenu={handleOpenTopicContextMenu}
-          onSelectPracticeModule={setSelectedPracticeModuleId}
+          onSelectPracticeModule={handleSelectPracticeModule}
         />
 
         <div className="content-col">
@@ -2126,6 +2173,7 @@ export default function App() {
           <PracticeWorkspace
             hidden={persisted.tab !== 'prac' || isGenSelected}
             persisted={persisted}
+            practiceCourse={practiceCourse}
             practiceModules={practiceModules}
             activePracticeModule={activePracticeModule}
             fmSections={fmSections}
@@ -2161,8 +2209,8 @@ export default function App() {
             fsTopicStripRef={fsTopicStripRef}
             fsHudResultsRef={fsHudResultsRef}
             pinnedCardDomRefs={pinnedCardDomRefs}
-            onSelectCourse={(course) => setPersisted((prev) => ({ ...prev, course }))}
-            onSelectPracticeModule={setSelectedPracticeModuleId}
+            onSelectCourse={handleSelectPracticeCourse}
+            onSelectPracticeModule={handleSelectPracticeModule}
             onOpenCourseFormulas={handleOpenCourseFormulas}
             onEnterPdfFullscreen={enterPdfFullscreen}
             onExitPdfFullscreen={exitPdfFullscreen}

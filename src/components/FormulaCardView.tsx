@@ -239,219 +239,219 @@ export const FormulaCardView = memo(function FormulaCardView({
       onClick={handleCardClick}
     >
       <div className="fmh">
-        <span className="fmn">
-          {cardIndex !== undefined || card.badge || (showTopicTag && topicTitle) ? (
-            <span className="fmn-eyebrow">
-              {cardIndex !== undefined ? (
-                <span className="fm-idx-badge">
-                  #{String(cardIndex).padStart(2, '0')}
-                </span>
-              ) : null}
-              {card.badge ? <span className="thty">{card.badge}</span> : null}
-              {showTopicTag && topicTitle ? (
-                <span className="fm-card-topic-tag">{topicTitle}</span>
-              ) : null}
-            </span>
-          ) : null}
+        <div className="fmh-top">
+          <span className="fmn-eyebrow">
+            {cardIndex !== undefined ? (
+              <span className="fm-idx-badge">
+                #{String(cardIndex).padStart(2, '0')}
+              </span>
+            ) : null}
+            {card.badge ? <span className="thty">{card.badge}</span> : null}
+            {showTopicTag && topicTitle ? (
+              <span className="fm-card-topic-tag">{topicTitle}</span>
+            ) : null}
+          </span>
+          <span className="fmb">
+            {onPeekTopic ? (
+              <button
+                type="button"
+                className="fm-hud-btn fm-topic-btn"
+                aria-label={`View all cards in topic for ${card.title}`}
+                data-tip="View all cards in this topic"
+                data-tip-tone="course"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onPeekTopic(card.topicId);
+                }}
+              >
+                Topic
+              </button>
+            ) : null}
+            {onPinCard ? (
+              <button
+                type="button"
+                className={`fm-hud-btn fm-pin-btn${isPinned ? ' on' : ''}`}
+                aria-label={
+                  isPinned
+                    ? `Unpin ${card.title} from PDF`
+                    : `Pin ${card.title} onto PDF`
+                }
+                aria-pressed={isPinned}
+                data-tip={isPinned ? 'Unpin card' : 'Pin onto PDF'}
+                data-tip-tone="course"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onPinCard(card);
+                }}
+              >
+                <svg
+                  className="fm-pin-icon"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9.8 2.2L13.8 6.2L12.1 7.9L10.9 7.5L8.2 10.2L8.7 12.1L7.3 13.5L4.9 11.1L2.2 13.8" />
+                  <path d="M4.9 11.1L2.5 8.7L3.9 7.3L5.8 7.8L8.5 5.1L8.1 3.9L9.8 2.2" />
+                </svg>
+                <span>{isPinned ? 'Pinned' : 'Pin'}</span>
+              </button>
+            ) : null}
+            {onSaveNote ? (
+              <button
+                type="button"
+                className={`fm-note-btn${hasNote ? ' has-note' : ''}${noteOpen ? ' is-open' : ''}`}
+                aria-expanded={noteOpen}
+                aria-label={
+                  noteOpen
+                    ? `Hide personal note for ${card.title}`
+                    : hasNote
+                    ? `Show personal note for ${card.title}`
+                    : `Add personal note for ${card.title}`
+                }
+                data-tip={noteOpen ? 'Hide note' : hasNote ? 'View your note' : 'Add a personal note'}
+                data-tip-tone="course"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (noteOpen) {
+                    setNoteOpen(false);
+                    setNoteEditing(false);
+                  } else if (hasNote) {
+                    setNoteOpen(true);
+                    setNoteEditing(false);
+                  } else {
+                    setNoteDraft('');
+                    setNoteOpen(true);
+                    setNoteEditing(true);
+                  }
+                }}
+              >
+                <span className="note-led" aria-hidden="true" />
+                <span>NOTE</span>
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className={`fmst${isStarred ? ' on' : ''}`}
+              aria-label={isStarred ? `Remove star from ${card.title}` : `Star ${card.title}`}
+              aria-pressed={isStarred}
+              data-tip={isStarred ? 'Remove star' : 'Star for later'}
+              data-tip-tone="course"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleStar(card.id);
+              }}
+            >
+              {isStarred ? 'STARRED' : 'Star'}
+            </button>
+            {card.course !== 'GEN' ? (
+              <label
+                className="fml"
+                aria-label={`Mark ${card.title} as learned`}
+                data-tip={isLearned ? 'Mark as not learned yet' : 'Mark as learned'}
+                data-tip-tone="course"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <input
+                  type="checkbox"
+                  className="fmck"
+                  checked={isLearned}
+                  aria-label={`Learned status for ${card.title}`}
+                  onChange={(e) => onToggleLearned(card.id, e.target.checked)}
+                />{' '}
+                learned
+              </label>
+            ) : null}
+            <span className="fmb-divider" aria-hidden="true" />
+            <button
+              type="button"
+              className="fmcp"
+              aria-label={`Copy LaTeX for ${card.title}`}
+              data-tip="Copy to clipboard"
+              data-tip-tone="neutral"
+              data-t={copyPayload}
+              onClick={(e) => {
+                e.stopPropagation();
+                onCopyLatex(copyPayload);
+              }}
+            >
+              Copy
+            </button>
+            {!isHudMode ? (
+              <span className="fmh-corner-actions">
+                {onCopyDeepLink ? (
+                  <button
+                    type="button"
+                    className="fmlink-btn"
+                    aria-label="Copy direct link"
+                    data-tip="Copy direct link"
+                    data-tip-tone="neutral"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onCopyDeepLink(card);
+                    }}
+                  >
+                    <svg
+                      className="fmlink-icon"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.9"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M10 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-3" />
+                      <path d="M16 3l5 5-5 5" />
+                      <path d="M21 8h-6.5a6.5 6.5 0 0 0-6.5 6.5V16" />
+                    </svg>
+                  </button>
+                ) : null}
+                <a
+                  href={reportTypoHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="fmtypo"
+                  aria-label="Report Problem"
+                  data-tip="Report Problem"
+                  data-tip-tone="warn"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13.2" />
+                    <circle cx="12" cy="17" r="0.85" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+              </span>
+            ) : null}
+          </span>
+        </div>
+        <h3 className="fmh-title">
           <SecondaryMathText
             className="fmn-title-text"
             as="span"
             content={mainTitle}
             highlightTokens={activeHighlightTokens}
           />
-        </span>
-        <span className="fmb">
-          {onPeekTopic ? (
-            <button
-              type="button"
-              className="fm-hud-btn fm-topic-btn"
-              aria-label={`View all cards in topic for ${card.title}`}
-              data-tip="View all cards in this topic"
-              data-tip-tone="course"
-              onClick={(e) => {
-                e.stopPropagation();
-                onPeekTopic(card.topicId);
-              }}
-            >
-              Topic
-            </button>
-          ) : null}
-          {onPinCard ? (
-            <button
-              type="button"
-              className={`fm-hud-btn fm-pin-btn${isPinned ? ' on' : ''}`}
-              aria-label={
-                isPinned
-                  ? `Unpin ${card.title} from PDF`
-                  : `Pin ${card.title} onto PDF`
-              }
-              aria-pressed={isPinned}
-              data-tip={isPinned ? 'Unpin card' : 'Pin onto PDF'}
-              data-tip-tone="course"
-              onClick={(e) => {
-                e.stopPropagation();
-                onPinCard(card);
-              }}
-            >
-              <svg
-                className="fm-pin-icon"
-                width="12"
-                height="12"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M9.8 2.2L13.8 6.2L12.1 7.9L10.9 7.5L8.2 10.2L8.7 12.1L7.3 13.5L4.9 11.1L2.2 13.8" />
-                <path d="M4.9 11.1L2.5 8.7L3.9 7.3L5.8 7.8L8.5 5.1L8.1 3.9L9.8 2.2" />
-              </svg>
-              <span>{isPinned ? 'Pinned' : 'Pin'}</span>
-            </button>
-          ) : null}
-          {onSaveNote ? (
-            <button
-              type="button"
-              className={`fm-note-btn${hasNote ? ' has-note' : ''}${noteOpen ? ' is-open' : ''}`}
-              aria-expanded={noteOpen}
-              aria-label={
-                noteOpen
-                  ? `Hide personal note for ${card.title}`
-                  : hasNote
-                  ? `Show personal note for ${card.title}`
-                  : `Add personal note for ${card.title}`
-              }
-              data-tip={noteOpen ? 'Hide note' : hasNote ? 'View your note' : 'Add a personal note'}
-              data-tip-tone="course"
-              onClick={(e) => {
-                e.stopPropagation();
-                if (noteOpen) {
-                  setNoteOpen(false);
-                  setNoteEditing(false);
-                } else if (hasNote) {
-                  setNoteOpen(true);
-                  setNoteEditing(false);
-                } else {
-                  setNoteDraft('');
-                  setNoteOpen(true);
-                  setNoteEditing(true);
-                }
-              }}
-            >
-              <span className="note-led" aria-hidden="true" />
-              <span>NOTE</span>
-            </button>
-          ) : null}
-          <button
-            type="button"
-            className={`fmst${isStarred ? ' on' : ''}`}
-            aria-label={isStarred ? `Remove star from ${card.title}` : `Star ${card.title}`}
-            aria-pressed={isStarred}
-            data-tip={isStarred ? 'Remove star' : 'Star for later'}
-            data-tip-tone="course"
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleStar(card.id);
-            }}
-          >
-            {isStarred ? 'STARRED' : 'Star'}
-          </button>
-          {card.course !== 'GEN' ? (
-            <label
-              className="fml"
-              aria-label={`Mark ${card.title} as learned`}
-              data-tip={isLearned ? 'Mark as not learned yet' : 'Mark as learned'}
-              data-tip-tone="course"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <input
-                type="checkbox"
-                className="fmck"
-                checked={isLearned}
-                aria-label={`Learned status for ${card.title}`}
-                onChange={(e) => onToggleLearned(card.id, e.target.checked)}
-              />{' '}
-              learned
-            </label>
-          ) : null}
-          <span className="fmb-divider" aria-hidden="true" />
-          <button
-            type="button"
-            className="fmcp"
-            aria-label={`Copy LaTeX for ${card.title}`}
-            data-tip="Copy to clipboard"
-            data-tip-tone="neutral"
-            data-t={copyPayload}
-            onClick={(e) => {
-              e.stopPropagation();
-              onCopyLatex(copyPayload);
-            }}
-          >
-            Copy
-          </button>
-        </span>
-        {!isHudMode ? (
-          <span className="fmh-corner-actions">
-            {onCopyDeepLink ? (
-              <button
-                type="button"
-                className="fmlink-btn"
-                aria-label="Copy direct link"
-                data-tip="Copy direct link"
-                data-tip-tone="neutral"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCopyDeepLink(card);
-                }}
-              >
-                <svg
-                  className="fmlink-icon"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M10 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-3" />
-                  <path d="M16 3l5 5-5 5" />
-                  <path d="M21 8h-6.5a6.5 6.5 0 0 0-6.5 6.5V16" />
-                </svg>
-              </button>
-            ) : null}
-            <a
-              href={reportTypoHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="fmtypo"
-              aria-label="Report Problem"
-              data-tip="Report Problem"
-              data-tip-tone="warn"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                <line x1="12" y1="9" x2="12" y2="13.2" />
-                <circle cx="12" cy="17" r="0.85" fill="currentColor" stroke="none" />
-              </svg>
-            </a>
-          </span>
-        ) : null}
+        </h3>
       </div>
       <div className="fmbody">
         {card.htmlContent ? (

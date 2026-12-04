@@ -3,8 +3,8 @@
 details.fmt[open] > .fmgrid,
 details.fmt[open] > .fmt-body {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   gap: 14px;
   padding: 14px 16px 18px;
   background: rgba(6, 7, 11, 0.78);
@@ -13,8 +13,19 @@ details.fmt[open] > .fmt-body {
   animation: cardReveal var(--dur-med) var(--ease-out);
 }
 
-body.single-col .fmgrid {
+body.single-col .fmgrid,
+body.single-col details.fmt[open] > .fmgrid,
+body.single-col details.fmt[open] > .fmt-body,
+.fmgrid.single-col {
   grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 960px) {
+  .fmgrid,
+  details.fmt[open] > .fmgrid,
+  details.fmt[open] > .fmt-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .fmi {
@@ -62,12 +73,12 @@ body.single-col .fmgrid {
   position: relative;
   z-index: 2;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px 10px;
-  padding: 10px 14px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 10px 14px 11px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .fmh:hover,
@@ -75,15 +86,12 @@ body.single-col .fmgrid {
   z-index: 6;
 }
 
-.fmn {
-  font-size: var(--fs-base);
-  font-weight: 600;
-  color: var(--text-primary);
+.fmh-top {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   min-width: 0;
 }
 
@@ -92,9 +100,30 @@ body.single-col .fmgrid {
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
-  min-height: 18px;
+  min-height: 22px;
+  min-width: 0;
   font-size: 11px;
   line-height: 1.2;
+}
+
+.fmh-title {
+  margin: 6px 0 0;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fmh-title .fmn-title-text {
+  display: block;
+  width: 100%;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
 }
 
 .thty {

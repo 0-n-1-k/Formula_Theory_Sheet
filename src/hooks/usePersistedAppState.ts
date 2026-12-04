@@ -83,10 +83,6 @@ export function usePersistedAppState({
     return () => window.removeEventListener('storage', handleStorageSync);
   }, [allowedCourseCodes]);
 
-  useEffect(() => {
-    document.body.dataset.course = persisted.course;
-  }, [persisted.course]);
-
   // Sync body classes for Self-Test, Hide Details, and Single-Column Layout
   useEffect(() => {
     if (typeof document === 'undefined') return;

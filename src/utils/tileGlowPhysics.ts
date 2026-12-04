@@ -108,7 +108,7 @@ export function advanceTileGlowPhysics(
   const corePct = Math.round((18 + easedDwell * 24) * st.presence); // 18% -> 42% color-mix
   const ambientPct = Math.round((8 + easedDwell * 16) * st.presence); // 8% -> 24% color-mix
   const coreRadiusPx = Math.round(135 + easedDwell * 155); // 135px -> 290px
-  const diffuseRadiusPx = Math.round(240 + easedDwell * 260); // 240px -> 500px
+  const diffuseRadiusPx = Math.round(115 + easedDwell * 150); // 115px -> 265px
 
   const isSettled = !st.hovered && st.presence <= 0.002 && st.dwell <= 0.002;
   const isHoverFullyIdle =
@@ -170,13 +170,10 @@ export function handleDeckTileEnter(e: React.MouseEvent<HTMLElement>): void {
 
   if (prefersReducedMotion()) {
     st.hovered = true;
-    el.style.setProperty('--tile-mx', `${x.toFixed(2)}%`);
-    el.style.setProperty('--tile-my', `${y.toFixed(2)}%`);
-    el.style.setProperty('--tile-core-alpha', '22%');
-    el.style.setProperty('--tile-ambient-alpha', '10%');
-    el.style.setProperty('--tile-core-r', '180px');
-    el.style.setProperty('--tile-diffuse-r', '310px');
-    el.style.setProperty('--tile-glow-op', '1');
+    el.style.setProperty('--tile-mx', '50%');
+    el.style.setProperty('--tile-my', '50%');
+    el.style.setProperty('--tile-diffuse-r', '160px');
+    el.style.setProperty('--tile-glow-op', '0.45');
     return;
   }
 
@@ -197,8 +194,6 @@ export function handleDeckTileMove(e: React.MouseEvent<HTMLElement>): void {
   const { x, y } = getRelativePointerPct(el, e.clientX, e.clientY);
 
   if (prefersReducedMotion()) {
-    el.style.setProperty('--tile-mx', `${x.toFixed(2)}%`);
-    el.style.setProperty('--tile-my', `${y.toFixed(2)}%`);
     return;
   }
 

@@ -11,71 +11,77 @@
 }
 
 .practice-toolbar {
-  border-radius: var(--radius-card);
-  background: rgba(16, 16, 22, 0.9);
-  border: 1px solid var(--border-crisp);
-  box-shadow: var(--shadow-card);
+  border-radius: 12px;
+  background: rgba(12, 14, 21, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
   overflow: hidden;
 }
 
 .practice-course-bar {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding: 10px 14px;
-  border-radius: 0;
+  align-items: stretch;
+  gap: 0;
+  flex-wrap: nowrap;
+  padding: 0;
   background: transparent;
   border: none;
-  box-shadow: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-.practice-course-label {
-  font-family: var(--font-dot);
-  font-size: var(--fs-2xs);
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  margin-right: 4px;
+.practice-course-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .practice-course-btn {
+  flex: 1 1 0;
+  min-width: max-content;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: var(--radius-ctl);
-  border: 1px solid var(--border-crisp);
-  background: rgba(24, 24, 34, 0.68);
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 14px;
+  border-radius: 0;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.065);
+  background: transparent;
   color: var(--text-secondary);
-  font-family: var(--font-dot);
-  font-size: var(--fs-2xs);
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
   cursor: pointer;
   transition:
-    border-color var(--dur-fast) var(--ease-out),
     background var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
     box-shadow var(--dur-fast) var(--ease-out);
 }
 
+.practice-course-btn:last-child {
+  border-right: none;
+}
+
 .practice-course-btn:hover {
-  border-color: var(--course-signal, var(--accent));
   color: var(--text-primary);
-  background: rgba(34, 34, 46, 0.88);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .practice-course-btn.active {
-  border-color: var(--course-signal, var(--accent));
-  background: var(--course-signal-soft, rgba(41, 151, 255, 0.16));
+  background: color-mix(in srgb, var(--course-signal, var(--accent)) 11%, transparent);
   color: #ffffff;
-  box-shadow:
-    inset 0 0 0 1px var(--course-signal-border, rgba(41, 151, 255, 0.35)),
-    0 0 12px var(--course-signal-soft, rgba(41, 151, 255, 0.18));
+  box-shadow: inset 0 -2px 0 var(--course-signal, var(--accent));
 }
 
 .practice-course-count {
-  color: var(--text-muted);
-  font-size: 10px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .practice-course-btn.active .practice-course-count {
@@ -86,54 +92,51 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   padding: 10px 14px;
-  border-radius: 0;
   background: rgba(255, 255, 255, 0.015);
   border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.practice-module-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .practice-mod-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
+  gap: 7px;
+  padding: 6px 13px;
   border-radius: var(--radius-ctl);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(24, 24, 34, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  background: rgba(255, 255, 255, 0.028);
   color: var(--text-secondary);
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
-  transition: all var(--dur-fast) var(--ease-out);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
 .practice-mod-btn:hover {
-  border-color: var(--course-signal-border, rgba(41, 151, 255, 0.45));
+  border-color: var(--course-signal-border, rgba(41, 151, 255, 0.42));
   color: var(--text-primary);
-  background: rgba(36, 36, 48, 0.85);
+  background: rgba(255, 255, 255, 0.055);
 }
 
 .practice-mod-btn.active {
-  background: var(--course-signal-soft, rgba(41, 151, 255, 0.18));
+  background: var(--course-signal-soft, rgba(41, 151, 255, 0.16));
   border-color: var(--course-signal, var(--accent));
   color: #ffffff;
   font-weight: 600;
-}
-
-.practice-mod-course-tag {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  color: var(--course-signal, var(--accent));
-  opacity: 0.9;
-}
-
-.practice-mod-btn.active .practice-mod-course-tag {
-  color: #ffffff;
 }
 
 .practice-slot-card {
@@ -835,10 +838,22 @@
 }
 
 #fsSearchHud .fs-hud-results .fmgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 8px 2px 14px;
   border-top: none;
   align-content: start;
-  align-items: start;
+  align-items: stretch;
+}
+
+body.single-col #fsSearchHud .fs-hud-results .fmgrid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 960px) {
+  #fsSearchHud .fs-hud-results .fmgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .fs-search-hud .fmi {

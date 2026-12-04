@@ -1,17 +1,11 @@
-/* ======================== UNIFIED FULL-DASHBOARD COURSE DIFFUSION ======================== */
+/* ======================== CALM MATTE DASHBOARD SHELL ======================== */
 .command-deck {
   position: relative;
   margin: 14px 0 22px;
-  border-radius: var(--radius-card);
-  background:
-    radial-gradient(95% 130% at 14% 12%, var(--course-signal-soft, rgba(41, 151, 255, 0.13)) 0%, transparent 62%),
-    radial-gradient(85% 120% at 52% 88%, var(--course-signal-soft, rgba(41, 151, 255, 0.1)) 0%, transparent 66%),
-    radial-gradient(80% 115% at 88% 24%, var(--course-signal-soft, rgba(41, 151, 255, 0.09)) 0%, transparent 64%),
-    rgba(10, 11, 17, 0.9);
-  border: 1px solid var(--course-signal-border, rgba(255, 255, 255, 0.11));
-  box-shadow:
-    0 18px 42px -12px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(12, 14, 21, 0.84) !important;
+  border: 1px solid rgba(255, 255, 255, 0.085) !important;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55) !important;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   overflow: visible;
@@ -21,22 +15,10 @@
     box-shadow 0.28s var(--ease-glide);
 }
 
-.command-deck::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 10%;
-  right: 10%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--course-signal, rgba(41, 151, 255, 0.75)) 50%,
-    transparent 100%
-  );
-  opacity: 0.78;
-  pointer-events: none;
-  transition: background 0.25s ease;
+.command-deck::before,
+.command-deck::after {
+  display: none !important;
+  content: none !important;
 }
 
 .command-deck-header {
@@ -47,12 +29,16 @@
   padding: 10px 16px;
   cursor: pointer;
   user-select: none;
-  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  border-radius: 12px 12px 0 0;
   transition: background 0.2s ease;
 }
 
+.command-deck.is-open .command-deck-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+
 .command-deck.is-collapsed .command-deck-header {
-  border-radius: var(--radius-card);
+  border-radius: 12px;
 }
 
 .command-deck-header:hover {
