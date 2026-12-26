@@ -7,7 +7,6 @@ import {
 } from '../termConfig';
 import type { TopicSectionRecord } from '../utils/contentParser';
 import { getPracticeCatalogForTerm, type PracticeSubModule } from '../utils/practiceCatalog';
-import buetAsciiLogo from '../assets/buet-ascii-logo.svg';
 import type { CourseCode, TabMode } from '../utils/storageSafety';
 
 export interface SidebarNavGroup {
@@ -209,23 +208,6 @@ export const AppSidebar = memo(function AppSidebar({
 
       <div className="sidebar-phone-controls" aria-label="Mobile Term Archive Controls">
         <div className="sb-phone-brand-row">
-          <a
-            href="https://www.buet.ac.bd/web/#/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="buet-ascii-link sb-phone-logo"
-            aria-label="Official BUET Website (buet.ac.bd)"
-            data-tip="Visit BUET's official website"
-            data-tip-tone="danger"
-          >
-            <img
-              src={buetAsciiLogo}
-              alt="BUET Emblem"
-              className="buet-ascii-logo"
-              width={40}
-              height={40}
-            />
-          </a>
           <button
             type="button"
             className={`ntype-emblem sb-phone-term-btn${phoneTermOpen ? ' active' : ''}`}

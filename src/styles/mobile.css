@@ -99,8 +99,25 @@
     min-width: 0;
     width: 100%;
     overflow: hidden;
-    gap: 0;
+    gap: 6px;
     align-self: center;
+  }
+
+  .brand-wrap > .buet-ascii-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 2px;
+    margin: 0;
+    border-radius: 7px;
+    flex-shrink: 0;
+  }
+
+  .brand-wrap > .buet-ascii-link .buet-ascii-logo {
+    width: 30px;
+    height: 30px;
   }
 
   .brand-titles {

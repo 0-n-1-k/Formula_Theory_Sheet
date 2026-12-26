@@ -950,7 +950,6 @@
 
 @media (max-width: 768px) {
   .brand-wrap > .term-switcher-wrap,
-  .brand-wrap > .buet-ascii-link,
   #fmbar .course-selector-row.course-bar {
     display: none !important;
   }
@@ -974,20 +973,6 @@
     min-height: 48px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     background: rgba(255, 255, 255, 0.015);
-  }
-
-  .sb-phone-logo {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 10px;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .sb-phone-logo .buet-ascii-logo {
-    width: 40px;
-    height: 40px;
   }
 
   .sb-phone-term-btn.ntype-emblem {
