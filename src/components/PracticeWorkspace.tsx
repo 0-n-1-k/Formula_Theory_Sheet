@@ -4,8 +4,7 @@ import type { TopicSectionRecord } from '../utils/contentParser';
 import type { FormulaCardRecord } from '../utils/formulaSearch';
 import { highlightCppCodeToHtml } from '../utils/mathParser';
 import {
-  PRACTICE_CATALOG,
-  getPracticeCourseCodes,
+  getPracticeCatalogForTerm,
   type PracticeSubModule,
 } from '../utils/practiceCatalog';
 import {
@@ -169,6 +168,39 @@ export const PracticeWorkspace = memo(function PracticeWorkspace({
   onStartDragPin,
   onStartResizePin,
 }: PracticeWorkspaceProps) {
+  const termPracticeCatalog = getPracticeCatalogForTerm(activeTermConfig);
+
+  if (termPracticeCatalog.length === 0) {
+    return (
+      <WorkspaceErrorBoundary fallbackLabel="Practice Workspace (#pracroot)">
+        <main
+          id="pracroot"
+          className="practice-workspace"
+          hidden={hidden}
+        >
+          <div className="search-empty-state" role="status">
+            <div className="ntype-badge">
+              [:: {activeTermConfig.compactCode} // PRACTICE MODULES PENDING ::]
+            </div>
+            <p style={{ margin: 0, color: 'var(--text-primary)', fontSize: 'var(--fs-md)', fontWeight: 600 }}>
+              Practice problem sets for {activeTermConfig.compactCode} have not been added yet.
+            </p>
+            <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--fs-base)', maxWidth: 480 }}>
+              Use the Formulas and Theorems &amp; Definitions tabs to review available {activeTermConfig.compactCode} courses while practice sets are being compiled.
+            </p>
+            <button
+              type="button"
+              className="sb-btn"
+              onClick={() => onOpenCourseFormulas('ALL')}
+            >
+              [RETURN TO FORMULAS]
+            </button>
+          </div>
+        </main>
+      </WorkspaceErrorBoundary>
+    );
+  }
+
   return (
     <WorkspaceErrorBoundary fallbackLabel="Practice Workspace (#pracroot)">
       <main
@@ -183,9 +215,7 @@ export const PracticeWorkspace = memo(function PracticeWorkspace({
             role="tablist"
             aria-label="Practice Course Tabs"
           >
-            {getPracticeCourseCodes(activeTermConfig).map((courseCode) => {
-              const group = PRACTICE_CATALOG.find((g) => g.course === courseCode);
-              if (!group) return null;
+            {termPracticeCatalog.map((group) => {
               const isCourseActive = practiceCourse === group.course;
               return (
                 <button

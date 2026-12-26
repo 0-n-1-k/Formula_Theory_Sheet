@@ -224,34 +224,69 @@ export const PRACTICE_CATALOG: readonly CoursePracticeGroup[] = [
   },
 ];
 
-export function getPracticeModulesForCourse(course: CourseCode): PracticeSubModule[] {
-  if (course === 'ALL' || course === 'GEN') {
-    return PRACTICE_CATALOG.flatMap((group) => group.modules);
-  }
-  const found = PRACTICE_CATALOG.find((group) => group.course === course);
-  return found ? found.modules : PRACTICE_CATALOG.flatMap((group) => group.modules);
-}
-
 type PracticeCourseCode = Exclude<CourseCode, 'ALL' | 'GEN'>;
 
 /**
+ * Returns only the practice catalog groups whose course code belongs to `termConfig`.
+ * Never falls back to another semester's courses.
+ */
+export function getPracticeCatalogForTerm(
+  termConfig: TermConfig = CURRENT_TERM_CONFIG
+): CoursePracticeGroup[] {
+  const termCourseCodes = new Set(
+    termConfig.courses.map((c) => c.code).filter((code) => code !== 'GEN')
+  );
+  const byCourse = new Map<string, CoursePracticeGroup>();
+  for (const group of PRACTICE_CATALOG) {
+    if (termCourseCodes.has(group.course)) {
+      byCourse.set(group.course, group);
+    }
+  }
+  const ordered: CoursePracticeGroup[] = [];
+  for (const c of termConfig.courses) {
+    const match = byCourse.get(c.code);
+    if (match) ordered.push(match);
+  }
+  return ordered;
+}
+
+export function getPracticeModulesForCourse(
+  course: CourseCode,
+  termConfig: TermConfig = CURRENT_TERM_CONFIG
+): PracticeSubModule[] {
+  const termCatalog = getPracticeCatalogForTerm(termConfig);
+  if (termCatalog.length === 0) return [];
+  if (course === 'ALL' || course === 'GEN') {
+    return termCatalog.flatMap((group) => group.modules);
+  }
+  const found = termCatalog.find((group) => group.course === course);
+  return found ? found.modules : termCatalog.flatMap((group) => group.modules);
+}
+
+export function getPracticeModuleCountForTerm(
+  termConfig: TermConfig = CURRENT_TERM_CONFIG
+): number {
+  return getPracticeCatalogForTerm(termConfig).reduce(
+    (acc, group) => acc + group.modules.length,
+    0
+  );
+}
+
+/**
  * Practice course codes that apply to the active term, in term-config order.
- * Falls back to every catalog group when the term has no practice modules yet.
+ * Returns an empty array when the term has no practice modules yet.
  */
 export function getPracticeCourseCodes(
   termConfig: TermConfig = CURRENT_TERM_CONFIG
 ): PracticeCourseCode[] {
-  const catalogCodes = new Set<string>(PRACTICE_CATALOG.map((group) => group.course));
-  const fromTerm = termConfig.courses
-    .map((c) => c.code)
-    .filter((code): code is PracticeCourseCode => code !== 'GEN' && catalogCodes.has(code));
-  return fromTerm.length > 0 ? fromTerm : PRACTICE_CATALOG.map((group) => group.course);
+  return getPracticeCatalogForTerm(termConfig).map((group) => group.course);
 }
 
 export function getDefaultPracticeCourse(
   termConfig: TermConfig = CURRENT_TERM_CONFIG
 ): PracticeCourseCode {
   const codes = getPracticeCourseCodes(termConfig);
+  if (codes.length === 0) return '';
   const preferred = codes.find((code) => code === termConfig.defaultPracticeCourse);
-  return preferred ?? codes[0] ?? 'EEE';
+  return preferred ?? codes[0];
 }

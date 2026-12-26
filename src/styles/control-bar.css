@@ -505,6 +505,13 @@ mark.search-hl {
   display: none !important;
 }
 
+.search-empty-state .sb-btn {
+  width: auto;
+  height: 36px;
+  padding: 0 16px;
+  margin-top: 4px;
+}
+
 .utility-pods {
   display: flex;
   align-items: center;

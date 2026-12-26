@@ -36,6 +36,10 @@ export interface TermConfig {
   corpus?: TermCorpusConfig;
   /** Practice course tab selected first; defaults to the first course with practice modules. */
   defaultPracticeCourse?: string;
+  /** Default quick search shortcuts tailored to this term's syllabus. */
+  quickShortcuts?: ReadonlyArray<string>;
+  /** Default finals date (`YYYY-MM-DD`) or `''` if unset for this term. */
+  defaultExamDate?: string;
 }
 
 export const ACTIVE_TERM_ID: TermId = 'l1t1';
@@ -51,6 +55,8 @@ export const TERM_REGISTRY: Readonly<Record<TermId, TermConfig>> = {
     archiveLabel: 'Level 1 · Term 1 (EEE 101, MATH 157/159, PHY 121, CSE 109)',
     isAvailable: true,
     defaultPracticeCourse: 'M159',
+    quickShortcuts: ['cif', 'divergence theorem', 'thevenin', 'mvt', 'shm', 'leibnitz'],
+    defaultExamDate: '2026-11-15',
     courses: [
       { code: 'EEE', badge: 'EEE 101', label: 'Circuits I' },
       { code: 'M157', badge: 'MATH 157', label: 'Calculus I & II' },
@@ -69,6 +75,8 @@ export const TERM_REGISTRY: Readonly<Record<TermId, TermConfig>> = {
     brandSubtitle: 'EEE 105 · MATH 257 · PHY 165 · CHEM 101 · HUM 277',
     archiveLabel: 'Level 1 · Term 2 (EEE 105, MATH 257, PHY 165, CHEM 101, HUM 277)',
     isAvailable: true,
+    quickShortcuts: ['phasor', 'resonance', 'three-phase', 'laplace', 'gibbs', 'nernst'],
+    defaultExamDate: '',
     courses: [
       { code: 'EEE105', badge: 'EEE 105', label: 'Electrical Circuits II' },
       { code: 'M257', badge: 'MATH 257', label: 'ODE & Linear Algebra' },

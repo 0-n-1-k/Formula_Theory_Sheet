@@ -6,7 +6,7 @@ import {
   type TermId,
 } from '../termConfig';
 import type { TopicSectionRecord } from '../utils/contentParser';
-import { PRACTICE_CATALOG, type PracticeSubModule } from '../utils/practiceCatalog';
+import { getPracticeCatalogForTerm, type PracticeSubModule } from '../utils/practiceCatalog';
 import { BUET_LOGO_ASCII_ART, type CourseCode, type TabMode } from '../utils/storageSafety';
 
 export interface SidebarNavGroup {
@@ -302,45 +302,58 @@ export const AppSidebar = memo(function AppSidebar({
         aria-label="Practice Modules Index"
         hidden={tab !== 'prac' || isGenSelected}
       >
-        {PRACTICE_CATALOG.map((group) => {
-          const rowHidden = course !== 'ALL' && group.course !== course;
-          return (
-            <div
-              key={group.course}
-              className={`fmnavrow${rowHidden ? ' hidden' : ''}`}
-              data-c={group.course}
-              hidden={rowHidden}
-            >
-              <b>{group.badge}</b>
-              {group.modules.map((mod, idx) => (
-                <a
-                  key={mod.id}
-                  href={`#prac-${mod.id}`}
-                  data-mod-id={mod.id}
-                  className={`fmlink${activePracticeModule?.id === mod.id ? ' active' : ''}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onSelectPracticeModule(mod.id);
-                    if (typeof window !== 'undefined' && window.innerWidth <= 1024) {
-                      onCloseSidebar();
-                    }
-                  }}
-                >
-                  <span className="fmlink-idx">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="fmlink-title">{mod.title}</span>
-                  {mod.pdfUrl ? (
-                    <span className="fmlink-meta fmlink-meta-pdf">
-                      <span className="fmlink-pdf-dot" aria-hidden="true" />
-                      PDF
+        {(() => {
+          const termPracticeGroups = getPracticeCatalogForTerm(activeTermConfig);
+          if (termPracticeGroups.length === 0) {
+            return (
+              <div className="fmnavrow">
+                <b>{activeTermConfig.compactCode} PRACTICE</b>
+                <p style={{ margin: '6px 0 0', fontSize: 'var(--fs-sm)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                  No practice modules compiled for {activeTermConfig.compactCode} yet.
+                </p>
+              </div>
+            );
+          }
+          return termPracticeGroups.map((group) => {
+            const rowHidden = course !== 'ALL' && group.course !== course;
+            return (
+              <div
+                key={group.course}
+                className={`fmnavrow${rowHidden ? ' hidden' : ''}`}
+                data-c={group.course}
+                hidden={rowHidden}
+              >
+                <b>{group.badge}</b>
+                {group.modules.map((mod, idx) => (
+                  <a
+                    key={mod.id}
+                    href={`#prac-${mod.id}`}
+                    data-mod-id={mod.id}
+                    className={`fmlink${activePracticeModule?.id === mod.id ? ' active' : ''}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectPracticeModule(mod.id);
+                      if (typeof window !== 'undefined' && window.innerWidth <= 1024) {
+                        onCloseSidebar();
+                      }
+                    }}
+                  >
+                    <span className="fmlink-idx">
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
-                  ) : null}
-                </a>
-              ))}
-            </div>
-          );
-        })}
+                    <span className="fmlink-title">{mod.title}</span>
+                    {mod.pdfUrl ? (
+                      <span className="fmlink-meta fmlink-meta-pdf">
+                        <span className="fmlink-pdf-dot" aria-hidden="true" />
+                        PDF
+                      </span>
+                    ) : null}
+                  </a>
+                ))}
+              </div>
+            );
+          });
+        })()}
       </nav>
     </aside>
   );

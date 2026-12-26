@@ -2,7 +2,8 @@ import React, { Component, type ErrorInfo, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import 'katex/dist/katex.min.css';
 import App from './App.tsx';
-import { ACTIVE_STORAGE_KEY, copyTextToClipboard } from './utils/storageSafety';
+import { ACTIVE_TERM_STORAGE_KEY, TERM_REGISTRY } from './termConfig';
+import { copyTextToClipboard, getTermStorageKey } from './utils/storageSafety';
 import './index.css';
 import './theme.css';
 
@@ -85,7 +86,10 @@ class RootErrorBoundary extends Component<RootErrorBoundaryProps, RootErrorBound
 
   private handleResetCacheAndReload = (): void => {
     try {
-      window.localStorage.removeItem(ACTIVE_STORAGE_KEY);
+      for (const termId of Object.keys(TERM_REGISTRY)) {
+        window.localStorage.removeItem(getTermStorageKey(termId));
+      }
+      window.localStorage.removeItem(ACTIVE_TERM_STORAGE_KEY);
       window.sessionStorage.removeItem(VITE_PRELOAD_RELOAD_KEY);
     } catch {
       // Ignore storage access failures in private/restricted browsers

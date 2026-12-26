@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { clearOnboardingTourSeen } from '../components/OnboardingTour';
-import type { TermId } from '../termConfig';
+import type { TermConfig } from '../termConfig';
 import {
-  DEFAULT_APP_STATE,
   MAX_CARD_NOTE_LENGTH,
+  getDefaultAppStateForTerm,
   getTermStorageKey,
   safeReadStorage,
   safeWriteStorage,
@@ -15,24 +15,26 @@ import {
 } from '../utils/storageSafety';
 
 export interface UsePersistedAppStateOptions {
-  termId: TermId;
+  termConfig: TermConfig;
   allowedCourseCodes: ReadonlyArray<string>;
   showToast: (msg: string) => void;
 }
 
 export function usePersistedAppState({
-  termId,
+  termConfig,
   allowedCourseCodes,
   showToast,
 }: UsePersistedAppStateOptions) {
-  const storageKey = getTermStorageKey(termId);
+  const storageKey = getTermStorageKey(termConfig.termId);
+  const termDefaults = useMemo(() => getDefaultAppStateForTerm(termConfig), [termConfig]);
 
   const [persisted, setPersisted] = useState<PersistedAppState>(() =>
     safeReadStorage(
       storageKey,
-      DEFAULT_APP_STATE,
+      termDefaults,
       undefined,
-      allowedCourseCodes
+      allowedCourseCodes,
+      termConfig
     )
   );
 
@@ -40,6 +42,8 @@ export function usePersistedAppState({
   persistedRef.current = persisted;
   const loadedStorageKeyRef = useRef<string>(storageKey);
   const loadedAllowedCoursesRef = useRef<ReadonlyArray<string>>(allowedCourseCodes);
+  const loadedTermConfigRef = useRef<TermConfig>(termConfig);
+  const loadedTermDefaultsRef = useRef<PersistedAppState>(termDefaults);
   const writeTimerRef = useRef<number | null>(null);
   const storageWarnedRef = useRef<boolean>(false);
   const suppressNextStorageWriteRef = useRef<boolean>(false);
@@ -49,6 +53,8 @@ export function usePersistedAppState({
   useEffect(() => {
     if (loadedStorageKeyRef.current === storageKey) {
       loadedAllowedCoursesRef.current = allowedCourseCodes;
+      loadedTermConfigRef.current = termConfig;
+      loadedTermDefaultsRef.current = termDefaults;
       return;
     }
     if (writeTimerRef.current !== null) {
@@ -58,21 +64,26 @@ export function usePersistedAppState({
         loadedStorageKeyRef.current,
         persistedRef.current,
         undefined,
-        loadedAllowedCoursesRef.current
+        loadedAllowedCoursesRef.current,
+        loadedTermConfigRef.current,
+        loadedTermDefaultsRef.current
       );
     }
     loadedStorageKeyRef.current = storageKey;
     loadedAllowedCoursesRef.current = allowedCourseCodes;
+    loadedTermConfigRef.current = termConfig;
+    loadedTermDefaultsRef.current = termDefaults;
     suppressNextStorageWriteRef.current = true;
     setPersisted(
       safeReadStorage(
         storageKey,
-        DEFAULT_APP_STATE,
+        termDefaults,
         undefined,
-        allowedCourseCodes
+        allowedCourseCodes,
+        termConfig
       )
     );
-  }, [storageKey, allowedCourseCodes]);
+  }, [storageKey, allowedCourseCodes, termConfig, termDefaults]);
 
   useEffect(() => {
     if (loadedStorageKeyRef.current !== storageKey) {
@@ -88,7 +99,9 @@ export function usePersistedAppState({
         storageKey,
         persisted,
         undefined,
-        allowedCourseCodes
+        allowedCourseCodes,
+        termConfig,
+        termDefaults
       );
       if (!saved && !storageWarnedRef.current) {
         storageWarnedRef.current = true;
@@ -102,7 +115,7 @@ export function usePersistedAppState({
         writeTimerRef.current = null;
       }
     };
-  }, [storageKey, persisted, allowedCourseCodes, showToast]);
+  }, [storageKey, persisted, allowedCourseCodes, termConfig, termDefaults, showToast]);
 
   // Multi-tab progress sync via storage event
   useEffect(() => {
@@ -113,8 +126,9 @@ export function usePersistedAppState({
         const parsed = JSON.parse(e.newValue);
         const incoming = sanitizePersistedState(
           parsed,
-          DEFAULT_APP_STATE,
-          allowedCourseCodes
+          termDefaults,
+          allowedCourseCodes,
+          termConfig
         );
         suppressNextStorageWriteRef.current = true;
         setPersisted((prev) => ({
@@ -131,7 +145,7 @@ export function usePersistedAppState({
     };
     window.addEventListener('storage', handleStorageSync);
     return () => window.removeEventListener('storage', handleStorageSync);
-  }, [storageKey, allowedCourseCodes]);
+  }, [storageKey, allowedCourseCodes, termConfig, termDefaults]);
 
   // Sync body classes for Self-Test, Hide Details, and Single-Column Layout
   useEffect(() => {

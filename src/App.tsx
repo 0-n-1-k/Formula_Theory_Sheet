@@ -64,9 +64,10 @@ import {
   type LoadedTermCorpus,
 } from './utils/courseCorpus';
 import {
-  PRACTICE_CATALOG,
   getDefaultPracticeCourse,
+  getPracticeCatalogForTerm,
   getPracticeCourseCodes,
+  getPracticeModuleCountForTerm,
   getPracticeModulesForCourse,
 } from './utils/practiceCatalog';
 import { GlobalTooltip } from './components/GlobalTooltip';
@@ -103,8 +104,14 @@ import { useFlashcardQueue } from './hooks/useFlashcardQueue';
 import { useTopicContextMenu } from './hooks/useTopicContextMenu';
 import { useOnboardingTour } from './hooks/useOnboardingTour';
 
-const QUICK_SHORTCUTS = ['cif', 'divergence theorem', 'thevenin', 'mvt', 'shm', 'leibnitz'] as const;
-const TOTAL_PRACTICE_MODULES = PRACTICE_CATALOG.reduce((acc, g) => acc + g.modules.length, 0);
+const DEFAULT_QUICK_SHORTCUTS = [
+  'cif',
+  'divergence theorem',
+  'thevenin',
+  'mvt',
+  'shm',
+  'leibnitz',
+] as const;
 
 export default function App() {
   const [activeTermId, setActiveTermId] = useState<TermId>(() => resolveInitialTermId());
@@ -460,7 +467,7 @@ export default function App() {
     resetProgress,
     applyImportedJson,
   } = usePersistedAppState({
-    termId: activeTermId,
+    termConfig: activeTermConfig,
     allowedCourseCodes,
     showToast,
   });
@@ -494,7 +501,11 @@ export default function App() {
   const selectedTopicTimerRef = useRef<number | null>(null);
   const deepLinkFlashTimerRef = useRef<number | null>(null);
   const [selectedPracticeModuleId, setSelectedPracticeModuleId] = useState<string>(
-    () => getPracticeModulesForCourse(getDefaultPracticeCourse(activeTermConfig))[0]?.id ?? ''
+    () =>
+      getPracticeModulesForCourse(
+        getDefaultPracticeCourse(activeTermConfig),
+        activeTermConfig
+      )[0]?.id ?? ''
   );
   const [resetNonce, setResetNonce] = useState<number>(0);
 
@@ -531,23 +542,40 @@ export default function App() {
   );
   const activeCourseBadge = activeCourseOption?.badge || persisted.course;
 
+  const termPracticeCatalog = useMemo(
+    () => getPracticeCatalogForTerm(activeTermConfig),
+    [activeTermConfig]
+  );
+
+  const termPracticeModuleCount = useMemo(
+    () => getPracticeModuleCountForTerm(activeTermConfig),
+    [activeTermConfig]
+  );
+
+  const activeQuickShortcuts = activeTermConfig.quickShortcuts ?? DEFAULT_QUICK_SHORTCUTS;
+
   const practiceCourse = useMemo<Exclude<CourseCode, 'ALL' | 'GEN'>>(() => {
+    const termPracticeCodes = getPracticeCourseCodes(activeTermConfig);
+    if (termPracticeCodes.length === 0) return '';
     if (
       persisted.course !== 'ALL' &&
       persisted.course !== 'GEN' &&
-      getPracticeCourseCodes(activeTermConfig).includes(persisted.course)
+      termPracticeCodes.includes(persisted.course)
     ) {
       return persisted.course;
     }
-    const selectedMod = PRACTICE_CATALOG.flatMap((g) => g.modules).find(
-      (m) => m.id === selectedPracticeModuleId
-    );
+    const selectedMod = termPracticeCatalog
+      .flatMap((g) => g.modules)
+      .find((m) => m.id === selectedPracticeModuleId);
     return selectedMod?.course ?? getDefaultPracticeCourse(activeTermConfig);
-  }, [activeTermConfig, persisted.course, selectedPracticeModuleId]);
+  }, [activeTermConfig, termPracticeCatalog, persisted.course, selectedPracticeModuleId]);
 
   const practiceModules = useMemo(
-    () => getPracticeModulesForCourse(practiceCourse),
-    [practiceCourse]
+    () =>
+      practiceCourse
+        ? getPracticeModulesForCourse(practiceCourse, activeTermConfig)
+        : [],
+    [practiceCourse, activeTermConfig]
   );
 
   const activePracticeModule = useMemo(
@@ -559,42 +587,47 @@ export default function App() {
 
   useEffect(() => {
     document.body.dataset.course =
-      persisted.tab === 'prac' ? practiceCourse : persisted.course;
+      persisted.tab === 'prac' && practiceCourse ? practiceCourse : persisted.course;
   }, [persisted.tab, persisted.course, practiceCourse]);
 
   useEffect(() => {
-    if (
-      practiceModules.length > 0 &&
-      !practiceModules.some((m) => m.id === selectedPracticeModuleId)
-    ) {
+    if (practiceModules.length === 0) {
+      if (selectedPracticeModuleId !== '') {
+        setSelectedPracticeModuleId('');
+      }
+      return;
+    }
+    if (!practiceModules.some((m) => m.id === selectedPracticeModuleId)) {
       setSelectedPracticeModuleId(practiceModules[0].id);
     }
   }, [practiceModules, selectedPracticeModuleId]);
 
   const handleSelectPracticeCourse = useCallback(
     (course: Exclude<CourseCode, 'ALL' | 'GEN'>) => {
+      if (!allowedCourseCodes.includes(course)) return;
       setPersisted((prev) => ({ ...prev, course }));
-      const nextModules = getPracticeModulesForCourse(course);
+      const nextModules = getPracticeModulesForCourse(course, activeTermConfig);
       if (nextModules.length > 0) {
         setSelectedPracticeModuleId(nextModules[0].id);
       }
     },
-    [setPersisted]
+    [allowedCourseCodes, activeTermConfig, setPersisted]
   );
 
   const handleSelectPracticeModule = useCallback(
     (modId: string) => {
+      const targetMod = termPracticeCatalog
+        .flatMap((g) => g.modules)
+        .find((m) => m.id === modId);
+      if (!targetMod) return;
       setSelectedPracticeModuleId(modId);
-      const targetMod = PRACTICE_CATALOG.flatMap((g) => g.modules).find(
-        (m) => m.id === modId
-      );
-      if (targetMod) {
+      if (allowedCourseCodes.includes(targetMod.course)) {
         setPersisted((prev) =>
           prev.course === targetMod.course ? prev : { ...prev, course: targetMod.course }
         );
       }
     },
-    [setPersisted]
+    [termPracticeCatalog, allowedCourseCodes, setPersisted]
   );
 
   const {
@@ -993,8 +1026,9 @@ export default function App() {
     genCardsWithIndex,
   ]);
 
+  // Precomputed card-embeddings.json covers L1-T1 only; disable semantic lookup on lazy JSON terms.
   const semanticScores = useSemanticSearchState(
-    deferredQuery,
+    lazyTerm ? '' : deferredQuery,
     bestTabLexicalConfidence,
     searchDebugMode
   );
@@ -1370,14 +1404,21 @@ export default function App() {
 
   const handleTabChange = useCallback(
     (tab: TabMode) => {
-      setPersisted((prev) => ({
-        ...prev,
-        tab,
-        course: prev.course === 'GEN' && tab !== 'fm' ? 'ALL' : prev.course,
-      }));
+      setPersisted((prev) => {
+        const invalidForTerm = !allowedCourseCodes.includes(prev.course);
+        const nextCourse =
+          invalidForTerm || (prev.course === 'GEN' && tab !== 'fm')
+            ? 'ALL'
+            : prev.course;
+        return {
+          ...prev,
+          tab,
+          course: nextCourse,
+        };
+      });
       setSelectedTopicId('');
     },
-    [setPersisted]
+    [allowedCourseCodes, setPersisted]
   );
 
   const handleCourseChange = useCallback(
@@ -1738,6 +1779,9 @@ export default function App() {
       setPhoneTermOpen(false);
       setModalOpen(false);
       setSidebarOpen(false);
+      handleUnpinAll();
+      setHudQuery('');
+      setPeekTopicId(null);
       exitPdfFullscreen();
       if (typeof window !== 'undefined') {
         try {
@@ -1764,7 +1808,10 @@ export default function App() {
     [
       activeTermId,
       exitPdfFullscreen,
+      handleUnpinAll,
+      setHudQuery,
       setModalOpen,
+      setPeekTopicId,
       setSearchInput,
       setSearchToggledTopics,
       setSidebarOpen,
@@ -2182,7 +2229,7 @@ export default function App() {
         persisted={persisted}
         fmCount={fmCardsWithIndex.length}
         thmCount={thmCardsWithIndex.length}
-        pracCount={TOTAL_PRACTICE_MODULES}
+        pracCount={termPracticeModuleCount}
         masteryStats={masteryStats}
         onToggleSidebar={toggleNavDrawer}
         onToggleTermMenu={() => setTermMenuOpen((open) => !open)}
@@ -2225,7 +2272,7 @@ export default function App() {
         genMatchedCardsCount={genMatchedCardsCount}
         genTotalCount={genCardsWithIndex.length}
         searchHistory={persisted.searchHistory}
-        quickShortcuts={QUICK_SHORTCUTS}
+        quickShortcuts={activeQuickShortcuts}
         thmFilter={thmFilter}
         onSearchChange={handleSearchChange}
         onSearchFocus={() => setSearchFocused(true)}
@@ -2430,7 +2477,7 @@ export default function App() {
             practiceModules={practiceModules}
             activePracticeModule={activePracticeModule}
             fmSections={fmSections}
-            quickShortcuts={QUICK_SHORTCUTS}
+            quickShortcuts={activeQuickShortcuts}
             isPdfFullscreen={isPdfFullscreen}
             fsHudPointerTop={fsHudPointerTop}
             fsHudHovered={fsHudHovered}

@@ -1,4 +1,4 @@
-import { CURRENT_TERM_CONFIG } from '../termConfig';
+import { CURRENT_TERM_CONFIG, type TermConfig } from '../termConfig';
 
 export type TabMode = 'fm' | 'thm' | 'prac';
 export type CourseCode = string;
@@ -37,10 +37,11 @@ export const VALID_TABS: readonly TabMode[] = ['fm', 'thm', 'prac'];
 export const VALID_STATUSES: readonly StatusFilter[] = ['all', 'starred', 'unlearned'];
 
 export function getValidCoursesForTerm(
-  extraCourseCodes: Iterable<string> = []
+  extraCourseCodes: Iterable<string> = [],
+  termConfig: TermConfig = CURRENT_TERM_CONFIG
 ): ReadonlySet<string> {
   const set = new Set<string>(['ALL', 'GEN']);
-  for (const c of CURRENT_TERM_CONFIG.courses) {
+  for (const c of termConfig.courses) {
     set.add(c.code);
   }
   for (const extra of extraCourseCodes) {
@@ -49,6 +50,22 @@ export function getValidCoursesForTerm(
     }
   }
   return set;
+}
+
+export function getDefaultAppStateForTerm(
+  termConfig: TermConfig = CURRENT_TERM_CONFIG
+): PersistedAppState {
+  return {
+    ...DEFAULT_APP_STATE,
+    examDate:
+      termConfig.defaultExamDate !== undefined
+        ? termConfig.defaultExamDate
+        : DEFAULT_APP_STATE.examDate,
+    learned: {},
+    starred: {},
+    notes: {},
+    searchHistory: [],
+  };
 }
 
 export const DEFAULT_APP_STATE: PersistedAppState = {
@@ -182,7 +199,8 @@ export function sanitizeExamDate(input: unknown, fallback = DEFAULT_APP_STATE.ex
 export function sanitizePersistedState(
   raw: unknown,
   defaults: PersistedAppState = DEFAULT_APP_STATE,
-  extraCourseCodes: Iterable<string> = []
+  extraCourseCodes: Iterable<string> = [],
+  termConfig: TermConfig = CURRENT_TERM_CONFIG
 ): PersistedAppState {
   if (!isPlainRecord(raw)) {
     return {
@@ -195,7 +213,7 @@ export function sanitizePersistedState(
     };
   }
 
-  const validCourseSet = getValidCoursesForTerm(extraCourseCodes);
+  const validCourseSet = getValidCoursesForTerm(extraCourseCodes, termConfig);
   const tab = VALID_TABS.includes(raw.tab as TabMode) ? (raw.tab as TabMode) : defaults.tab;
   const course =
     typeof raw.course === 'string' && validCourseSet.has(raw.course)
@@ -232,21 +250,22 @@ export function safeReadStorage(
   storageKey: string,
   defaults: PersistedAppState = DEFAULT_APP_STATE,
   storage?: Pick<Storage, 'getItem'> | null,
-  extraCourseCodes: Iterable<string> = []
+  extraCourseCodes: Iterable<string> = [],
+  termConfig: TermConfig = CURRENT_TERM_CONFIG
 ): PersistedAppState {
   try {
     const store = storage !== undefined ? storage : typeof localStorage !== 'undefined' ? localStorage : null;
     if (!store) {
-      return sanitizePersistedState(null, defaults, extraCourseCodes);
+      return sanitizePersistedState(null, defaults, extraCourseCodes, termConfig);
     }
     const rawText = store.getItem(storageKey);
     if (!rawText) {
-      return sanitizePersistedState(null, defaults, extraCourseCodes);
+      return sanitizePersistedState(null, defaults, extraCourseCodes, termConfig);
     }
     const parsed = JSON.parse(rawText);
-    return sanitizePersistedState(parsed, defaults, extraCourseCodes);
+    return sanitizePersistedState(parsed, defaults, extraCourseCodes, termConfig);
   } catch {
-    return sanitizePersistedState(null, defaults, extraCourseCodes);
+    return sanitizePersistedState(null, defaults, extraCourseCodes, termConfig);
   }
 }
 
@@ -254,12 +273,14 @@ export function safeWriteStorage(
   storageKey: string,
   state: PersistedAppState,
   storage?: Pick<Storage, 'setItem'> | null,
-  extraCourseCodes: Iterable<string> = []
+  extraCourseCodes: Iterable<string> = [],
+  termConfig: TermConfig = CURRENT_TERM_CONFIG,
+  defaults: PersistedAppState = DEFAULT_APP_STATE
 ): boolean {
   try {
     const store = storage !== undefined ? storage : typeof localStorage !== 'undefined' ? localStorage : null;
     if (!store) return false;
-    const clean = sanitizePersistedState(state, DEFAULT_APP_STATE, extraCourseCodes);
+    const clean = sanitizePersistedState(state, defaults, extraCourseCodes, termConfig);
     store.setItem(storageKey, JSON.stringify(clean));
     return true;
   } catch {
