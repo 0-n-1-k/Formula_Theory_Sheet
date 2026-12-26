@@ -1556,7 +1556,7 @@ export default function App() {
     if (isCramSprintActive) {
       setHighYieldOnly(false);
       setPersisted((prev) => ({ ...prev, status: 'all' }));
-      showToast('EXAM SPRINT ENDED — SHOWING ALL CARDS');
+      showToast('PRIORITY UNLEARNED CLEARED: SHOWING ALL CARDS');
       return;
     }
     setHighYieldOnly(true);
@@ -1565,7 +1565,7 @@ export default function App() {
       status: 'unlearned',
       tab: prev.tab === 'prac' ? 'fm' : prev.tab,
     }));
-    showToast('EXAM SPRINT ACTIVE // 5/5 HIGH-YIELD UNLEARNED');
+    showToast('PRIORITY UNLEARNED ACTIVE: IMPORTANT UNLEARNED CARDS');
   }, [isCramSprintActive, setPersisted, showToast]);
 
   const handlePrintSheet = useCallback(
@@ -1744,7 +1744,7 @@ export default function App() {
     setHighYieldOnly(next);
     showToast(
       next
-        ? 'SHOWING 5/5 HIGH-YIELD EXAM TOPICS ONLY'
+        ? 'SHOWING IMPORTANT TOPICS ONLY'
         : 'SHOWING ALL SYLLABUS TOPICS'
     );
   }, [highYieldOnly, showToast]);
@@ -2353,7 +2353,7 @@ export default function App() {
               onToggleSelfTest={handleToggleSelfTest}
               onPickRandomFlashcard={pickRandomFlashcard}
               onToggleHideDetails={handleToggleHideDetails}
-              onCollapseAllTopics={() => handleExpandCollapseAll(false)}
+              onToggleAllTopics={() => handleExpandCollapseAll(openTopicCount === 0)}
             />
           ) : null}
 

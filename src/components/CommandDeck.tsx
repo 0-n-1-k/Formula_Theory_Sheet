@@ -41,7 +41,7 @@ export interface CommandDeckProps {
   onToggleSelfTest: () => void;
   onPickRandomFlashcard: () => void;
   onToggleHideDetails: () => void;
-  onCollapseAllTopics: () => void;
+  onToggleAllTopics: () => void;
 }
 
 export const CommandDeck = memo(function CommandDeck({
@@ -66,7 +66,7 @@ export const CommandDeck = memo(function CommandDeck({
   onToggleSelfTest,
   onPickRandomFlashcard,
   onToggleHideDetails,
-  onCollapseAllTopics,
+  onToggleAllTopics,
 }: CommandDeckProps) {
   const deckRef = useRef<HTMLElement | null>(null);
 
@@ -110,10 +110,10 @@ export const CommandDeck = memo(function CommandDeck({
                 e.stopPropagation();
                 onToggleCramSprint();
               }}
-              data-tip="Exit last-night sprint"
+              data-tip="Clear priority unlearned filter"
               data-tip-tone="course"
             >
-              EXAM SPRINT: {filterSummary.cramSprintRemainingCount} LEFT ×
+              PRIORITY UNLEARNED: {filterSummary.cramSprintRemainingCount} LEFT ×
             </button>
           ) : (
             <>
@@ -128,7 +128,7 @@ export const CommandDeck = memo(function CommandDeck({
                   data-tip="Show all topics again"
                   data-tip-tone="course"
                 >
-                  5/5 HIGH-YIELD ×
+                  IMPORTANT ONES ×
                 </button>
               ) : null}
               {status !== 'all' ? (
@@ -270,13 +270,13 @@ export const CommandDeck = memo(function CommandDeck({
                   data-tip={
                     highYieldOnly
                       ? 'Show all syllabus topics'
-                      : 'Filter to 5/5 high-yield finals topics'
+                      : 'Filter to 5/5 priority topics'
                   }
                   data-tip-tone="course"
                   onClick={onToggleHighYield}
                 >
                   <span className="bento-chip-label">
-                    {highYieldOnly ? '● 5/5 HIGH-YIELD' : '○ 5/5 HIGH-YIELD'}
+                    {highYieldOnly ? '● Important Ones' : '○ Important Ones'}
                   </span>
                   <span className="bento-chip-count">
                     {filterSummary.highYieldCountInScope}
@@ -287,12 +287,12 @@ export const CommandDeck = memo(function CommandDeck({
                   id="cramSprintBtn"
                   className={`bento-action-chip cram-sprint${isCramSprintActive ? ' active' : ''}`}
                   aria-pressed={isCramSprintActive}
-                  data-tip="Focus on high-yield unlearned cards"
+                  data-tip="Filter to unlearned cards in important topics"
                   data-tip-tone="course"
                   onClick={onToggleCramSprint}
                 >
                   <span className="bento-chip-label">
-                    {isCramSprintActive ? '● EXAM SPRINT' : '○ EXAM SPRINT'}
+                    {isCramSprintActive ? '● Priority Unlearned' : '○ Priority Unlearned'}
                   </span>
                   <span className="bento-chip-count">
                     {filterSummary.cramSprintRemainingCount} LEFT
@@ -353,13 +353,18 @@ export const CommandDeck = memo(function CommandDeck({
                 </button>
                 <button
                   type="button"
-                  className={`bento-launch-btn${openTopicCount === 0 ? ' is-idle' : ''}`}
-                  disabled={openTopicCount === 0}
-                  data-tip="Collapse all open topics"
+                  className="bento-launch-btn"
+                  data-tip={
+                    openTopicCount > 0
+                      ? 'Collapse all open topics'
+                      : 'Expand all visible topics'
+                  }
                   data-tip-tone="course"
-                  onClick={onCollapseAllTopics}
+                  onClick={onToggleAllTopics}
                 >
-                  <span className="bento-launch-title">Fold All Topics</span>
+                  <span className="bento-launch-title">
+                    {openTopicCount > 0 ? 'Fold All Topics' : 'Open All Topics'}
+                  </span>
                   <span className="bento-launch-meta">
                     {openTopicCount > 0 ? `${openTopicCount} OPEN` : 'ALL FOLDED'}
                   </span>

@@ -741,20 +741,13 @@ table.mini,
     align-self: center;
     margin-left: 14px;
     margin-right: 4px;
-  }
-
-  .hd-left .buet-ascii-art {
-    background: transparent;
-    border-color: transparent;
-    box-shadow: none;
-    padding: 4px 6px;
+    padding: 3px;
     border-radius: 8px;
   }
 
-  .hd-left .buet-ascii-link:hover .buet-ascii-art {
-    background: rgba(172, 31, 36, 0.16);
-    border-color: rgba(255, 105, 97, 0.36);
-    box-shadow: 0 0 14px rgba(255, 105, 97, 0.25);
+  .hd-left .buet-ascii-link:hover {
+    background: rgba(212, 56, 68, 0.12);
+    border-color: rgba(212, 56, 68, 0.38);
   }
 
   .brand-titles {

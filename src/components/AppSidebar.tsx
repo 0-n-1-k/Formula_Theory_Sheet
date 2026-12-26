@@ -7,7 +7,8 @@ import {
 } from '../termConfig';
 import type { TopicSectionRecord } from '../utils/contentParser';
 import { getPracticeCatalogForTerm, type PracticeSubModule } from '../utils/practiceCatalog';
-import { BUET_LOGO_ASCII_ART, type CourseCode, type TabMode } from '../utils/storageSafety';
+import buetAsciiLogo from '../assets/buet-ascii-logo.svg';
+import type { CourseCode, TabMode } from '../utils/storageSafety';
 
 export interface SidebarNavGroup {
   course: string;
@@ -217,9 +218,13 @@ export const AppSidebar = memo(function AppSidebar({
             data-tip="Visit BUET's official website"
             data-tip-tone="danger"
           >
-            <pre className="buet-ascii-art" aria-hidden="true">
-              {BUET_LOGO_ASCII_ART}
-            </pre>
+            <img
+              src={buetAsciiLogo}
+              alt="BUET Emblem"
+              className="buet-ascii-logo"
+              width={40}
+              height={40}
+            />
           </a>
           <button
             type="button"

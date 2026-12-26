@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   ACTIVE_STORAGE_KEY,
-  BUET_LOGO_ASCII_ART,
   DEFAULT_APP_STATE,
   MAX_IMPORT_JSON_BYTES,
   MAX_IMPORT_PAYLOAD_BYTES,
@@ -38,14 +37,6 @@ import {
   buildEffectiveCoursePills,
 } from '../termConfig.ts';
 import { PRACTICE_CATALOG, getPracticeModulesForCourse } from './practiceCatalog.ts';
-
-test('BUET_LOGO_ASCII_ART has 9 balanced lines of 19 characters with zero emojis', () => {
-  const lines = BUET_LOGO_ASCII_ART.split('\n');
-  assert.equal(lines.length, 9);
-  for (const line of lines) {
-    assert.equal(line.length, 19);
-  }
-});
 
 test('TERM_REGISTRY pre-loads l1t1, l1t2, l2t1, and l2t2 and buildEffectiveCoursePills auto-discovers extra courses', () => {
   assert.equal(ACTIVE_TERM_ID, 'l1t1');

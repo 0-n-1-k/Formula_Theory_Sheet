@@ -84,18 +84,6 @@ export const DEFAULT_APP_STATE: PersistedAppState = {
   courseBarCollapsed: false,
 };
 
-export const BUET_LOGO_ASCII_ART = [
-  '    .:=**#**=:.    ',
-  '  .+%%##++**#%%+.  ',
-  ' -%@#--#*+-===+@%- ',
-  ':%@@#*+%@*======%%:',
-  '=@**+*+*#======-+@=',
-  ':%%---=-===++==-%%:',
-  ' -@@%%%#@*-===+%@- ',
-  '  .*@@@@@#+*#%%*.  ',
-  '    .-+#*%*#+-.    ',
-].join('\n');
-
 export function resetToHomeFormulasState(prev: PersistedAppState): PersistedAppState {
   return {
     ...prev,

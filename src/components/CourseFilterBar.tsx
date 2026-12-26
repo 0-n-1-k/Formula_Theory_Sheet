@@ -6,7 +6,8 @@ import {
   type TermId,
 } from '../termConfig';
 import { buildReportTypoUrl } from '../utils/activeRecall';
-import { BUET_LOGO_ASCII_ART, type PersistedAppState, type TabMode } from '../utils/storageSafety';
+import buetAsciiLogo from '../assets/buet-ascii-logo.svg';
+import type { PersistedAppState, TabMode } from '../utils/storageSafety';
 import {
   DoomsdayDrawerClock,
   DoomsdayToggleButton,
@@ -228,13 +229,14 @@ export const CourseFilterBar = memo(function CourseFilterBar({
               data-tip="Visit BUET's official website"
               data-tip-tone="danger"
             >
-              <pre
-                className="buet-ascii-art"
+              <img
+                src={buetAsciiLogo}
+                alt="BUET Emblem"
+                className="buet-ascii-logo"
                 id="buetAsciiArt"
-                aria-hidden="true"
-              >
-                {BUET_LOGO_ASCII_ART}
-              </pre>
+                width={48}
+                height={48}
+              />
             </a>
             <div
               className="brand-titles"
