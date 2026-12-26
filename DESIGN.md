@@ -12,7 +12,7 @@ Engineering datasheet and laboratory instrument UI. Matte dark surfaces, crisp 1
 ## Color & Accent System
 - **Base:** Matte dark surfaces with neutral low-glare contrast and 1px hairline borders (no stark `#000`/`#fff` harshness).
 - **Course Signals:** Strictly scoped per course via `[data-c="..."]` CSS variables (`--course-signal`, `--course-signal-soft`, `--course-signal-border`) in `src/styles/responsive-drawer.css`.
-  - L1-T2 course codes: `EEE105`, `M257`, `PHY165`, `CHEM101`, `HUM277`, plus `GEN`.
+  - L1-T2 course codes: `EEE105`, `MATH257`, `PHY165`, `CHEM101`, `HUM277`, plus `GEN`.
 - **Interactive Surface:** Keep the restrained dot-matrix / electric-field pointer diffusion (`DashboardElectricField`, `dashboard-diffusion.css`, `pointer-glow.css`) flat and matte—never turn it into neon glow rims.
 
 ## Layout & Component Invariants
@@ -24,6 +24,7 @@ Engineering datasheet and laboratory instrument UI. Matte dark surfaces, crisp 1
 - **Tooltips:** Use `data-tip="..."` wired to `GlobalTooltip`. Never use native HTML `title="..."` attributes.
 - **Navigation Hygiene:** Keep the mobile course selector **removed** from `#sidebar`.
 - **Empty States:** Render clean, matte datasheet placeholders for unpopulated courses/sections (never parser error banners or `NaN%` mastery readouts).
+- **Scrollbars:** Unified matte dark hairline scrollbars live in `src/styles/scrollbars.css` (`6px` vertical / `5px` horizontal, transparent track, `2px` radius inset thumb, `--course-signal` active accent, hidden arrows). Keep standard `scrollbar-width`/`scrollbar-color` guarded inside `@supports not selector(::-webkit-scrollbar)` for Chromium 121+ compatibility, never set `scrollbar-gutter: stable` globally on `*`, and only override locally to hide horizontal pill strips (`scrollbar-width: none`).
 
 ## Strictly Forbidden (Anti-Slop Rules)
 - **Zero emojis** anywhere in UI labels, empty states, tooltips, badges, or code.

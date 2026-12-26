@@ -512,6 +512,29 @@ mark.search-hl {
   margin-top: 4px;
 }
 
+.corpus-loading-state {
+  padding: 24px 20px;
+  border-style: solid;
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+  gap: 8px;
+}
+
+.corpus-loading-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.corpus-loading-sub {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
 .utility-pods {
   display: flex;
   align-items: center;
@@ -634,8 +657,6 @@ mark.search-hl {
   max-height: calc(100vh - 80px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
   padding: 6px;
   border-radius: 12px;
   background: #0d0f16 !important;

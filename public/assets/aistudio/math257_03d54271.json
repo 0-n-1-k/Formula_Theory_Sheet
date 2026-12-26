@@ -1,0 +1,1838 @@
+
+{
+  "course": "M257",
+  "fm": [
+    {
+      "id": "m257-fm-01",
+      "course": "M257",
+      "title": "Formation of ODEs & Geometric Curve Problems",
+      "freqBadge": "5/5",
+      "isOpenByDefault": true,
+      "cards": [
+        {
+          "id": "m257-fm-01-01",
+          "course": "M257",
+          "topicId": "m257-fm-01",
+          "topicTitle": "Formation of ODEs & Geometric Curve Problems",
+          "title": "Eliminating Arbitrary Constants to Form an ODE",
+          "fullTitle": "Formation of an Ordinary Differential Equation by Eliminating Arbitrary Constants",
+          "examTag": "2024-25 Q1a · 2023-24 Q1a · 2020-21 Q1a · 2018-19 Q1a",
+          "copyText": "\\begin{aligned} y &= f(x, c_1, c_2, \\dots, c_n) \\\\ \\text{Differentiate } n \\text{ times:} &\\quad y',\\; y'',\\; \\dots,\\; y^{(n)} \\\\ \\text{Eliminate } c_1,\\dots,c_n \\implies &\\quad F\\!\\left(x, y, y', \\dots, y^{(n)}\\right) = 0 \\end{aligned}",
+          "keywords": "form ODE eliminate arbitrary constants order degree determinant Wronskian family of curves",
+          "rawLatex": "\\begin{aligned} y &= f(x, c_1, c_2, \\dots, c_n) \\\\ \\text{Differentiate } n \\text{ times:} &\\quad y',\\; y'',\\; \\dots,\\; y^{(n)} \\\\ \\text{Eliminate } c_1,\\dots,c_n \\implies &\\quad F\\!\\left(x, y, y', \\dots, y^{(n)}\\right) = 0 \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "A family of curves containing $n$ independent arbitrary constants $c_1, c_2, \\dots, c_n$ generates an ODE of order $n$. For a linear combination $y = c_1 y_1(x) + c_2 y_2(x) + g(x)$, the homogeneous part annihilator $L(D)$ applied to $y$ directly eliminates $c_1, c_2$ via $L(D)y = L(D)g(x)$.",
+          "useText": "Use whenever asked to form the differential equation of least order from a given general relation. For $y = e^{ax}(c_1\\cos bx + c_2\\sin bx)$, the roots $a \\pm ib$ immediately verify the target operator $(D - a)^2 + b^2 = D^2 - 2aD + (a^2 + b^2)$.",
+          "stepsSummary": "Constant Elimination Algorithm",
+          "steps": [
+            "Count the number of genuinely independent arbitrary constants $n$ (combine redundant constants like $c_1 + c_2$ or $c_1 e^{c_2}$ first).",
+            "Differentiate the given relation $n$ times with respect to $x$ to build $n + 1$ equations in $n$ constants.",
+            "Eliminate all $c_1, \\dots, c_n$ algebraically (or via an $(n+1)\\times(n+1)$ determinant for linear combinations).",
+            "Simplify the final ODE to polynomial form in derivatives if asked to state its order and degree."
+          ],
+          "note": "Check 2023-24 Q1a: for $y = A\\sin 2x + B\\cos 2x + x\\sin 2x$, apply $(D^2 + 4)$ to get $y'' + 4y = (D^2 + 4)(x\\sin 2x) = 4\\cos 2x$, giving a 2nd-order, 1st-degree ODE.",
+          "seeAlso": "m257-thm-01-01, m257-fm-01-02"
+        },
+        {
+          "id": "m257-fm-01-02",
+          "course": "M257",
+          "topicId": "m257-fm-01",
+          "topicTitle": "Formation of ODEs & Geometric Curve Problems",
+          "title": "Geometric Families & Slope/Tangent Curve Problems",
+          "fullTitle": "Forming ODEs of Geometric Families and Solving Tangent/Slope Boundary Problems",
+          "examTag": "2022-23 Q1b, Q1c · 2021-22 Q1a · 2019-20 Q1b",
+          "copyText": "\\begin{aligned} \\text{Parabola (vertex } (h,0),\\; \\text{axis } \\parallel y\\text{-axis):} &\\quad (x - h)^2 = 4ay \\implies a(y')^2 = y \\\\ \\text{Tangent line } y = mx + c \\text{ at } x = x_0: &\\quad y(x_0) = mx_0 + c,\\quad y'(x_0) = m \\end{aligned}",
+          "keywords": "geometric family parabola vertex focus tangent line slope curve boundary condition direct integration",
+          "rawLatex": "\\begin{aligned} \\text{Parabola (vertex } (h,0),\\; \\text{axis } \\parallel y\\text{-axis):} &\\quad (x - h)^2 = 4ay \\implies a(y')^2 = y \\\\ \\text{Tangent line } y = mx + c \\text{ at } x = x_0: &\\quad y(x_0) = mx_0 + c,\\quad y'(x_0) = m \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Geometric curve problems either translate a verbal description of a conic family into an algebraic equation with fixed parameters (not eliminated) and arbitrary constants (eliminated), or use tangency to supply Cauchy data $y(x_0)$ and $y'(x_0)$ for integrating $y'' = f(x)$.",
+          "useText": "Use for geometric ODE formation (such as 2021-22 Q1a where $a$ is fixed and only $h$ is arbitrary) and for curve-finding problems specifying a tangent line at a point (2022-23 Q1c: $y'' = 6x$, tangent to $y = 5 - 3x$ at $x = 1$).",
+          "stepsSummary": "Geometric Family & Tangency Workflow",
+          "steps": [
+            "For a curve family: write its Cartesian equation, clearly separating fixed constants (like fixed focal distance $a$) from arbitrary parameters (like vertex coordinate $h$).",
+            "Differentiate once per arbitrary parameter and eliminate only the arbitrary parameters.",
+            "For a tangent-line curve problem: evaluate the tangent line at $x_0$ to get $y(x_0) = mx_0 + c$, and match slopes to get $y'(x_0) = m$.",
+            "Integrate $y'' = f(x)$ twice and determine $C_1, C_2$ from $y'(x_0)$ and $y(x_0)$."
+          ],
+          "note": "In $(x - h)^2 = 4ay$, differentiating gives $2(x - h) = 4ay' \\implies x - h = 2ay'$. Substituting back yields $4a^2(y')^2 = 4ay \\implies a(y')^2 = y$ (order 1, degree 2; do not eliminate the fixed constant $a$).",
+          "seeAlso": "m257-fm-01-01, m257-fm-04-01"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-02",
+      "course": "M257",
+      "title": "Separable, Homogeneous & Reducible-to-Homogeneous First-Order ODEs",
+      "freqBadge": "4/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-02-01",
+          "course": "M257",
+          "topicId": "m257-fm-02",
+          "topicTitle": "Separable, Homogeneous & Reducible-to-Homogeneous First-Order ODEs",
+          "title": "Variable-Separable First-Order ODEs",
+          "fullTitle": "Separation of Variables for First-Order ODEs (Including Asymptotic Limit ICs)",
+          "examTag": "2024-25 Q1b · 2021-22 Q1b",
+          "copyText": "f(x)\\,dx + g(y)\\,dy = 0 \\implies \\int f(x)\\,dx + \\int g(y)\\,dy = C",
+          "keywords": "separable variables first order ODE partial fractions integration by parts limit condition infinity",
+          "rawLatex": "f(x)\\,dx + g(y)\\,dy = 0 \\implies \\int f(x)\\,dx + \\int g(y)\\,dy = C",
+          "fmmDisplayMode": true,
+          "bodyText": "A first-order ODE is separable if all $x$-factors can be grouped strictly with $dx$ and all $y$-factors with $dy$. After integrating both sides, apply either a finite initial condition $y(x_0) = y_0$ or a limiting condition $\\lim_{x\\to\\infty} y(x) = L$ to fix $C$.",
+          "useText": "Always test for algebraic factorization into $f_1(x)g_1(y)\\,dx + f_2(x)g_2(y)\\,dy = 0$ first. For 2024-25 Q1b, collect $y'$ terms to obtain $y(1 - ay) = (x + a)y'$, then separate via partial fractions.",
+          "stepsSummary": "Separable ODE Procedure",
+          "steps": [
+            "Collect all $dy/dx$ terms on one side and factor both sides into pure functions of $x$ and pure functions of $y$.",
+            "Divide to isolate $\\frac{dy}{g(y)} = f(x)\\,dx$ (check whether excluded roots $g(y) = 0$ are singular/constant solutions).",
+            "Integrate both sides (using partial fractions for rational $y$-terms or integration by parts for $xe^{-x}$).",
+            "Substitute the initial or limiting condition (e.g., $\\lim_{x\\to\\infty} (x+1)e^{-x} = 0$) to evaluate $C$."
+          ],
+          "note": "In 2021-22 Q1b ($xy^2\\,dx + e^x\\,dy = 0$), separating gives $xe^{-x}\\,dx + y^{-2}\\,dy = 0 \\implies -(x+1)e^{-x} - y^{-1} = C$. Taking $x \\to \\infty, y \\to 1/2$ gives $C = -2$.",
+          "seeAlso": "m257-fm-02-02, m257-fm-02-03"
+        },
+        {
+          "id": "m257-fm-02-02",
+          "course": "M257",
+          "topicId": "m257-fm-02",
+          "topicTitle": "Separable, Homogeneous & Reducible-to-Homogeneous First-Order ODEs",
+          "title": "Homogeneous First-Order ODEs ($y = vx$)",
+          "fullTitle": "Homogeneous First-Order ODEs via $y = vx$ Substitution",
+          "examTag": "2023-24 Q1b",
+          "copyText": "\\frac{dy}{dx} = f\\!\\left(\\frac{y}{x}\\right), \\qquad y = vx \\implies \\frac{dy}{dx} = v + x\\frac{dv}{dx} \\implies \\int \\frac{dv}{f(v) - v} = \\ln|x| + C",
+          "keywords": "homogeneous first order ODE degree substitution y=vx separable",
+          "rawLatex": "\\frac{dy}{dx} = f\\!\\left(\\frac{y}{x}\\right), \\qquad y = vx \\implies \\frac{dy}{dx} = v + x\\frac{dv}{dx} \\implies \\int \\frac{dv}{f(v) - v} = \\ln|x| + C",
+          "fmmDisplayMode": true,
+          "bodyText": "An ODE $M(x,y)\\,dx + N(x,y)\\,dy = 0$ is homogeneous of degree $n$ if $M(tx, ty) = t^n M(x,y)$ and $N(tx, ty) = t^n N(x,y)$, allowing $\\frac{dy}{dx}$ to be written solely in terms of $v = y/x$.",
+          "useText": "Use when every term in both $M(x,y)$ and $N(x,y)$ has the exact same total degree in $x$ and $y$ (e.g., 2023-24 Q1b: $(2x - 5y)dx + (4x - y)dy = 0$).",
+          "stepsSummary": "Homogeneous Substitution Steps",
+          "steps": [
+            "Verify that $M(x,y)$ and $N(x,y)$ are homogeneous of the same degree and rewrite as $\\frac{dy}{dx} = f(y/x)$.",
+            "Substitute $y = vx$ and $\\frac{dy}{dx} = v + x\\frac{dv}{dx}$.",
+            "Separate variables into $\\frac{dv}{f(v) - v} = \\frac{dx}{x}$ and integrate (often using partial fractions or completing the square).",
+            "Replace $v = y/x$ back and apply any initial condition $y(x_0) = y_0$."
+          ],
+          "note": "If $N(x,y)$ is simpler than $M(x,y)$, the dual substitution $x = uy$ with $dx/dy = u + y\\,du/dy$ can simplify the resulting integral.",
+          "seeAlso": "m257-fm-02-01, m257-fm-02-03, m257-fm-03-03"
+        },
+        {
+          "id": "m257-fm-02-03",
+          "course": "M257",
+          "topicId": "m257-fm-02",
+          "topicTitle": "Separable, Homogeneous & Reducible-to-Homogeneous First-Order ODEs",
+          "title": "Equations Reducible to Homogeneous Form",
+          "fullTitle": "Linear-Fractional ODEs Reducible to Homogeneous or Separable Form",
+          "examTag": "2020-21 Q1b",
+          "copyText": "\\begin{aligned} \\frac{dy}{dx} = \\frac{a_1 x + b_1 y + c_1}{a_2 x + b_2 y + c_2}: &\\quad \\begin{cases} a_1 b_2 - a_2 b_1 \\neq 0: & x = X + h,\\; y = Y + k \\implies \\dfrac{dY}{dX} = \\dfrac{a_1 X + b_1 Y}{a_2 X + b_2 Y} \\\\[6pt] \\dfrac{a_1}{a_2} = \\dfrac{b_1}{b_2} = \\lambda: & z = a_2 x + b_2 y \\implies \\dfrac{dz}{dx} = a_2 + b_2\\dfrac{\\lambda z + c_1}{z + c_2} \\end{cases} \\end{aligned}",
+          "keywords": "reducible to homogeneous linear fractional intersecting lines parallel lines shift origin x=X+h y=Y+k",
+          "rawLatex": "\\begin{aligned} \\frac{dy}{dx} = \\frac{a_1 x + b_1 y + c_1}{a_2 x + b_2 y + c_2}: &\\quad \\begin{cases} a_1 b_2 - a_2 b_1 \\neq 0: & x = X + h,\\; y = Y + k \\implies \\dfrac{dY}{dX} = \\dfrac{a_1 X + b_1 Y}{a_2 X + b_2 Y} \\\\[6pt] \\dfrac{a_1}{a_2} = \\dfrac{b_1}{b_2} = \\lambda: & z = a_2 x + b_2 y \\implies \\dfrac{dz}{dx} = a_2 + b_2\\dfrac{\\lambda z + c_1}{z + c_2} \\end{cases} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "A non-homogeneous linear-fractional ODE is reduced either by shifting the origin to the intersection $(h, k)$ of the two lines (when $a_1 b_2 \\neq a_2 b_1$) or by setting $z = a_2 x + b_2 y$ when the lines are parallel ($a_1 b_2 = a_2 b_1$).",
+          "useText": "Always check the determinant $a_1 b_2 - a_2 b_1$ first. In 2020-21 Q1b, $\\frac{dy}{dx} = \\frac{2x - y + 1}{6x - 5y + 4}$ has $a_1 b_2 - a_2 b_1 = 2(-5) - 6(-1) = -4 \\neq 0$, so Case 1 applies.",
+          "stepsSummary": "Reduction Algorithm",
+          "steps": [
+            "Evaluate $\\Delta = a_1 b_2 - a_2 b_1$.",
+            "If $\\Delta \\neq 0$, solve $a_1 h + b_1 k + c_1 = 0$ and $a_2 h + b_2 k + c_2 = 0$ for $(h, k)$, substitute $x = X + h, y = Y + k$, and solve the homogeneous ODE via $Y = vX$.",
+            "If $\\Delta = 0$, substitute $z = a_2 x + b_2 y$ (with $y' = (z' - a_2)/b_2$) to obtain a separable ODE in $z$ and $x$.",
+            "Back-substitute $X = x - h, Y = y - k$ (or $z = a_2 x + b_2 y$) into the final answer."
+          ],
+          "note": "Quick check before shifting: if $b_1 = -a_2$ in $(a_1 x + b_1 y + c_1)dx - (a_2 x + b_2 y + c_2)dy = 0$, the ODE is already exact and can be integrated directly without shifting!",
+          "seeAlso": "m257-fm-02-02, m257-fm-03-01"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-03",
+      "course": "M257",
+      "title": "Exact First-Order ODEs & Integrating Factors",
+      "freqBadge": "4/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-03-01",
+          "course": "M257",
+          "topicId": "m257-fm-03",
+          "topicTitle": "Exact First-Order ODEs & Integrating Factors",
+          "title": "Exact First-Order ODEs — Test & Direct Integration",
+          "fullTitle": "Exactness Criterion and General Solution Formula for Exact ODEs",
+          "examTag": "2024-25 Q2a · 2020-21 Q2a",
+          "copyText": "M(x,y)\\,dx + N(x,y)\\,dy = 0 \\text{ is exact} \\iff \\frac{\\partial M}{\\partial y} = \\frac{\\partial N}{\\partial x} \\implies \\int_{y\\text{ const}} M\\,dx + \\int (\\text{terms of } N \\text{ free of } x)\\,dy = C",
+          "keywords": "exact differential equation partial derivative potential function direct integration Mdx + Ndy = 0",
+          "rawLatex": "M(x,y)\\,dx + N(x,y)\\,dy = 0 \\text{ is exact} \\iff \\frac{\\partial M}{\\partial y} = \\frac{\\partial N}{\\partial x} \\implies \\int_{y\\text{ const}} M\\,dx + \\int (\\text{terms of } N \\text{ free of } x)\\,dy = C",
+          "fmmDisplayMode": true,
+          "bodyText": "When $\\frac{\\partial M}{\\partial y} = \\frac{\\partial N}{\\partial x}$ on a simply connected region, there exists a potential function $u(x,y)$ such that $du = M\\,dx + N\\,dy = 0$, giving the implicit solution $u(x,y) = C$.",
+          "useText": "Always write the ODE with a PLUS sign between $M\\,dx$ and $N\\,dy$ before identifying $M$ and $N$. Watch minus signs carefully (e.g., 2020-21 Q2a has $-(\\dots)dy$).",
+          "stepsSummary": "Exact ODE Solution Steps",
+          "steps": [
+            "Rewrite in standard form $M(x,y)\\,dx + N(x,y)\\,dy = 0$, absorbing any minus sign into $N(x,y)$.",
+            "Compute $\\frac{\\partial M}{\\partial y}$ and $\\frac{\\partial N}{\\partial x}$ and confirm equality.",
+            "Integrate $M(x,y)$ with respect to $x$ treating $y$ as constant.",
+            "Add the integral of ONLY those terms in $N(x,y)$ that do not contain $x$, and equate the sum to $C$."
+          ],
+          "note": "Alternative check: after computing $u = \\int M\\,dx + g(y)$, verify $u_y = N$ to find $g'(y)$ — this prevents accidentally dropping or double-counting mixed terms.",
+          "seeAlso": "m257-thm-02-01, m257-fm-03-02, m257-fm-03-03"
+        },
+        {
+          "id": "m257-fm-03-02",
+          "course": "M257",
+          "topicId": "m257-fm-03",
+          "topicTitle": "Exact First-Order ODEs & Integrating Factors",
+          "title": "Integrating Factors Depending on $x$ or $y$ Alone (Rules I & II)",
+          "fullTitle": "Single-Variable Integrating Factors $\\mu(x)$ and $\\mu(y)$ for Non-Exact ODEs",
+          "examTag": "2023-24 Q2b · 2019-20 Q1a",
+          "copyText": "\\begin{aligned} \\text{Rule I:} &\\quad \\frac{1}{N}\\!\\left(\\frac{\\partial M}{\\partial y} - \\frac{\\partial N}{\\partial x}\\right) = f(x) \\implies \\mu(x) = e^{\\int f(x)\\,dx} \\\\ \\text{Rule II:} &\\quad \\frac{1}{M}\\!\\left(\\frac{\\partial N}{\\partial x} - \\frac{\\partial M}{\\partial y}\\right) = g(y) \\implies \\mu(y) = e^{\\int g(y)\\,dy} \\end{aligned}",
+          "keywords": "integrating factor non-exact ODE mu(x) mu(y) Rule 1 Rule 2 exactness",
+          "rawLatex": "\\begin{aligned} \\text{Rule I:} &\\quad \\frac{1}{N}\\!\\left(\\frac{\\partial M}{\\partial y} - \\frac{\\partial N}{\\partial x}\\right) = f(x) \\implies \\mu(x) = e^{\\int f(x)\\,dx} \\\\ \\text{Rule II:} &\\quad \\frac{1}{M}\\!\\left(\\frac{\\partial N}{\\partial x} - \\frac{\\partial M}{\\partial y}\\right) = g(y) \\implies \\mu(y) = e^{\\int g(y)\\,dy} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "If $M\\,dx + N\\,dy = 0$ is not exact, an integrating factor $\\mu$ makes $\\mu M\\,dx + \\mu N\\,dy = 0$ exact. Rule I yields $\\mu(x)$ when $(M_y - N_x)/N$ depends solely on $x$; Rule II yields $\\mu(y)$ when $(N_x - M_y)/M$ depends solely on $y$.",
+          "useText": "Test both ratios right after confirming $M_y \\neq N_x$. Notice the opposite numerator sign in Rule II: $(N_x - M_y)/M$, NOT $(M_y - N_x)/M$.",
+          "stepsSummary": "Finding & Applying $\\mu(x)$ or $\\mu(y)$",
+          "steps": [
+            "Compute $M_y - N_x \\neq 0$.",
+            "Divide by $N$: if the simplified result is a function of $x$ alone (or a constant), set $\\mu(x) = e^{\\int f(x)\\,dx}$.",
+            "Otherwise compute $(N_x - M_y)/M$: if it is a function of $y$ alone (or a constant), set $\\mu(y) = e^{\\int g(y)\\,dy}$.",
+            "Multiply the entire ODE by $\\mu$, re-verify exactness $(\\mu M)_y = (\\mu N)_x$, and solve by exact integration."
+          ],
+          "note": "Exam check: in 2023-24 Q2b, $(N_x - M_y)/M = -3/y \\implies \\mu(y) = y^{-3}$. In 2019-20 Q1a, $(N_x - M_y)/M = 6 \\implies \\mu(y) = e^{6y}$. Flipping the sign in Rule II produces the reciprocal $y^3$ or $e^{-6y}$, which fails exactness.",
+          "seeAlso": "m257-fm-03-01, m257-fm-03-03, m257-thm-02-02"
+        },
+        {
+          "id": "m257-fm-03-03",
+          "course": "M257",
+          "topicId": "m257-fm-03",
+          "topicTitle": "Exact First-Order ODEs & Integrating Factors",
+          "title": "Integrating Factors for Homogeneous & $yf(xy)dx + xg(xy)dy=0$ (Rules III & IV)",
+          "fullTitle": "Integrating Factors $\\frac{1}{Mx + Ny}$ and $\\frac{1}{Mx - Ny}$",
+          "examTag": "2024-25 Q2a · 2021-22 Q2a",
+          "copyText": "\\begin{aligned} \\text{Rule III (Homogeneous } M, N\\text{):} &\\quad \\mu(x,y) = \\frac{1}{Mx + Ny} \\quad (Mx + Ny \\neq 0) \\\\ \\text{Rule IV (} y f_1(xy)\\,dx + x f_2(xy)\\,dy = 0\\text{):} &\\quad \\mu(x,y) = \\frac{1}{Mx - Ny} \\quad (Mx - Ny \\neq 0) \\end{aligned}",
+          "keywords": "integrating factor homogeneous 1/(Mx+Ny) 1/(Mx-Ny) yf(xy)dx + xg(xy)dy Rule 3 Rule 4",
+          "rawLatex": "\\begin{aligned} \\text{Rule III (Homogeneous } M, N\\text{):} &\\quad \\mu(x,y) = \\frac{1}{Mx + Ny} \\quad (Mx + Ny \\neq 0) \\\\ \\text{Rule IV (} y f_1(xy)\\,dx + x f_2(xy)\\,dy = 0\\text{):} &\\quad \\mu(x,y) = \\frac{1}{Mx - Ny} \\quad (Mx - Ny \\neq 0) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Rule III converts any non-exact homogeneous ODE (with $Mx + Ny \\neq 0$) to exact form via $\\mu = \\frac{1}{Mx + Ny}$. Rule IV converts any non-exact equation of the form $y f_1(xy)\\,dx + x f_2(xy)\\,dy = 0$ (with $Mx - Ny \\neq 0$) to exact form via $\\mu = \\frac{1}{Mx - Ny}$.",
+          "useText": "Use Rule III when $M$ and $N$ are homogeneous polynomials of the same degree and an integrating factor is explicitly requested (2024-25 Q2a). Use Rule IV when $xy$ appears inside transcendental functions like $\\sin(xy)$ or $\\cos(xy)$ (2021-22 Q2a).",
+          "stepsSummary": "Applying Rules III & IV",
+          "steps": [
+            "Confirm $M_y \\neq N_x$ and identify whether the ODE is homogeneous (Rule III) or of $y f_1(xy)\\,dx + x f_2(xy)\\,dy = 0$ form (Rule IV).",
+            "Compute $Mx + Ny$ (Rule III) or $Mx - Ny$ (Rule IV) and verify it is non-zero.",
+            "Multiply the ODE by $\\mu$ and simplify each fraction.",
+            "Integrate the resulting exact equation directly."
+          ],
+          "note": "In 2021-22 Q2a, $M = y(xy\\sin xy + \\cos xy)$ and $N = x(xy\\sin xy - \\cos xy)$ give $Mx - Ny = 2xy\\cos(xy)$, so $\\mu = \\frac{1}{2xy\\cos(xy)}$ immediately turns the equation into exact form with $\\tan(xy)$ and $1/x, 1/y$ terms.",
+          "seeAlso": "m257-fm-03-01, m257-fm-03-02, m257-thm-02-02"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-04",
+      "course": "M257",
+      "title": "First-Order Linear & Bernoulli Differential Equations",
+      "freqBadge": "4/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-04-01",
+          "course": "M257",
+          "topicId": "m257-fm-04",
+          "topicTitle": "First-Order Linear & Bernoulli Differential Equations",
+          "title": "First-Order Linear ODEs (in $y$ and in $x$)",
+          "fullTitle": "Standard First-Order Linear Differential Equations in $y(x)$ and $x(y)$",
+          "examTag": "2023-24 Q1c · 2022-23 Q1b · 2021-22 Q1c · 2018-19 Q1b",
+          "copyText": "\\begin{aligned} \\frac{dy}{dx} + P(x)y = Q(x) &\\implies \\text{IF} = e^{\\int P(x)\\,dx},\\quad y \\cdot \\text{IF} = \\int Q(x)\\cdot \\text{IF}\\,dx + C \\\\ \\frac{dx}{dy} + P(y)x = Q(y) &\\implies \\text{IF} = e^{\\int P(y)\\,dy},\\quad x \\cdot \\text{IF} = \\int Q(y)\\cdot \\text{IF}\\,dy + C \\end{aligned}",
+          "keywords": "first order linear ODE integrating factor standard form linear in x linear in y Leibniz",
+          "rawLatex": "\\begin{aligned} \\frac{dy}{dx} + P(x)y = Q(x) &\\implies \\text{IF} = e^{\\int P(x)\\,dx},\\quad y \\cdot \\text{IF} = \\int Q(x)\\cdot \\text{IF}\\,dx + C \\\\ \\frac{dx}{dy} + P(y)x = Q(y) &\\implies \\text{IF} = e^{\\int P(y)\\,dy},\\quad x \\cdot \\text{IF} = \\int Q(y)\\cdot \\text{IF}\\,dy + C \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "A first-order ODE is linear in $y$ if it can be written as $y' + P(x)y = Q(x)$ with coefficient $1$ on $y'$. If nonlinear in $y$ but linear in $x$ (such as $y^2 dx + (3xy - 1)dy = 0$), invert to $\\frac{dx}{dy} + P(y)x = Q(y)$.",
+          "useText": "Always divide out the leading coefficient of $y'$ (or $x'$) before identifying $P$ and $Q$. Remember $e^{\\ln u} = u$ and $e^{-\\ln u} = 1/u$ simplify almost every exam integrating factor.",
+          "stepsSummary": "Linear ODE Solution Steps",
+          "steps": [
+            "Divide by the coefficient of $\\frac{dy}{dx}$ (or $\\frac{dx}{dy}$) to put the equation in standard normalized form.",
+            "Compute $\\text{IF} = e^{\\int P(x)\\,dx}$ (omit the arbitrary constant in $\\int P\\,dx$).",
+            "Write $\\frac{d}{dx}(y \\cdot \\text{IF}) = Q(x) \\cdot \\text{IF}$ and integrate both sides, adding $+ C$ on the right.",
+            "Divide by $\\text{IF}$ to isolate $y(x)$ and apply any initial condition."
+          ],
+          "note": "Watch 2023-24 Q1c: dividing $x(x^2-1)y' + (2x^2-1)y = ax$ by $x(x^2-1)$ gives $P(x) = \\frac{2x^2-1}{x(x^2-1)} = \\frac{1}{x} + \\frac{x}{x^2-1}$, whose IF is $x\\sqrt{x^2-1}$.",
+          "seeAlso": "m257-fm-04-02, m257-thm-02-03, m257-fm-06-01"
+        },
+        {
+          "id": "m257-fm-04-02",
+          "course": "M257",
+          "topicId": "m257-fm-04",
+          "topicTitle": "First-Order Linear & Bernoulli Differential Equations",
+          "title": "Bernoulli's Equation & Generalized Substitution",
+          "fullTitle": "Bernoulli Differential Equation and Generalized $f(y)$ Reducible Form",
+          "examTag": "2024-25 Q2b · 2022-23 Q2b · 2021-22 Q1c · 2019-20 Q2a",
+          "copyText": "\\begin{aligned} \\frac{dy}{dx} + P(x)y &= Q(x)y^n \\quad (n \\neq 0, 1) \\\\ v = y^{1-n} &\\implies \\frac{dv}{dx} + (1 - n)P(x)v = (1 - n)Q(x) \\\\ \\text{Generalized:} &\\quad f'(y)\\frac{dy}{dx} + P(x)f(y) = Q(x)[f(y)]^n \\xrightarrow{u = f(y)} \\frac{du}{dx} + P(x)u = Q(x)u^n \\end{aligned}",
+          "keywords": "Bernoulli equation nonlinear first order substitution v=y^(1-n) generalized ln(y) reducible linear",
+          "rawLatex": "\\begin{aligned} \\frac{dy}{dx} + P(x)y &= Q(x)y^n \\quad (n \\neq 0, 1) \\\\ v = y^{1-n} &\\implies \\frac{dv}{dx} + (1 - n)P(x)v = (1 - n)Q(x) \\\\ \\text{Generalized:} &\\quad f'(y)\\frac{dy}{dx} + P(x)f(y) = Q(x)[f(y)]^n \\xrightarrow{u = f(y)} \\frac{du}{dx} + P(x)u = Q(x)u^n \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Dividing Bernoulli's equation by $y^n$ and setting $v = y^{1-n}$ transforms it into a first-order linear ODE in $v$. If $y$ appears inside a composite function like $\\ln y$ alongside $\\frac{1}{y}\\frac{dy}{dx}$, set $u = f(y)$ first to expose standard Bernoulli form.",
+          "useText": "Apply directly to $x^2 y' - 2xy = 3y^4$ (2022-23 Q2b: $n=4, v = y^{-3}$) and in generalized form to $y' + \\frac{y}{x}\\ln y = \\frac{y}{x^2}(\\ln y)^2$ (2024-25 Q2b: divide by $y$, set $u = \\ln y$, then $v = u^{-1} = 1/\\ln y$).",
+          "stepsSummary": "Bernoulli Solution Steps",
+          "steps": [
+            "Divide by the leading coefficient of $y'$ (and by $f'(y)^{-1}$ if in generalized form) to isolate $y' + P(x)y = Q(x)y^n$.",
+            "Divide the entire equation by $y^n$ to get $y^{-n}y' + P(x)y^{1-n} = Q(x)$.",
+            "Substitute $v = y^{1-n}$ so $y^{-n}y' = \\frac{1}{1-n}\\frac{dv}{dx}$, producing the linear ODE $v' + (1-n)P(x)v = (1-n)Q(x)$.",
+            "Solve the linear ODE for $v(x)$ via $\\text{IF} = e^{\\int (1-n)P(x)\\,dx}$ and substitute back $v = y^{1-n}$."
+          ],
+          "note": "Do not forget the factor $(1 - n)$ multiplying BOTH $P(x)$ and $Q(x)$ — dropping it on $Q(x)$ is the single most common exam error.",
+          "seeAlso": "m257-fm-04-01, m257-thm-02-03"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-05",
+      "course": "M257",
+      "title": "First-Order, Higher-Degree ODEs (Clairaut & Solvable for x, y)",
+      "freqBadge": "2/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-05-01",
+          "course": "M257",
+          "topicId": "m257-fm-05",
+          "topicTitle": "First-Order, Higher-Degree ODEs (Clairaut & Solvable for x, y)",
+          "title": "Higher-Degree ODEs Solvable for $x$ or $y$",
+          "fullTitle": "First-Order Higher-Degree ODEs Solvable for $x$ or $y$ ($p = dy/dx$)",
+          "examTag": "2020-21 Q2b",
+          "copyText": "\\begin{aligned} \\text{Solvable for } x: &\\quad x = g(y, p) \\xrightarrow{d/dy} \\frac{1}{p} = \\frac{\\partial g}{\\partial y} + \\frac{\\partial g}{\\partial p}\\frac{dp}{dy} \\\\ \\text{Solvable for } y: &\\quad y = f(x, p) \\xrightarrow{d/dx} p = \\frac{\\partial f}{\\partial x} + \\frac{\\partial f}{\\partial p}\\frac{dp}{dx} \\end{aligned}",
+          "keywords": "higher degree first order ODE solvable for x solvable for y p=dy/dx parametric solution",
+          "rawLatex": "\\begin{aligned} \\text{Solvable for } x: &\\quad x = g(y, p) \\xrightarrow{d/dy} \\frac{1}{p} = \\frac{\\partial g}{\\partial y} + \\frac{\\partial g}{\\partial p}\\frac{dp}{dy} \\\\ \\text{Solvable for } y: &\\quad y = f(x, p) \\xrightarrow{d/dx} p = \\frac{\\partial f}{\\partial x} + \\frac{\\partial f}{\\partial p}\\frac{dp}{dx} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Let $p = \\frac{dy}{dx}$. If $x$ appears only to the first power, isolate $x = g(y,p)$ and differentiate with respect to $y$ using $\\frac{dx}{dy} = \\frac{1}{p}$. If $y$ appears only to the first power, isolate $y = f(x,p)$ and differentiate with respect to $x$.",
+          "useText": "Use directly on equations like $x = yp + ap^2$ (2020-21 Q2b). Differentiating w.r.t. $y$ yields a first-order linear ODE in $y$ as a function of $p$!",
+          "stepsSummary": "Solvable-for-$x$ Workflow",
+          "steps": [
+            "Isolate $x = g(y, p)$ and differentiate both sides with respect to $y$, replacing $\\frac{dx}{dy}$ by $\\frac{1}{p}$.",
+            "Solve the resulting first-order ODE relating $y$ and $p$ to obtain $y = \\phi(p, C)$ (or $\\psi(y, p, C) = 0$).",
+            "Eliminate $p$ between the original equation $x = g(y, p)$ and $\\psi(y, p, C) = 0$; if elimination is algebraic mess, leave the answer in parametric form $x = g(\\phi(p,C), p),\\; y = \\phi(p,C)$."
+          ],
+          "note": "In 2020-21 Q2b ($x = yp + ap^2$), differentiating w.r.t. $y$ gives $\\frac{1}{p} = p + (y + 2ap)\\frac{dp}{dy} \\implies \\frac{dy}{dp} - \\frac{p}{1 - p^2}y = \\frac{2ap^2}{1 - p^2}$, which is linear in $y(p)$ with $\\text{IF} = \\sqrt{1 - p^2}$.",
+          "seeAlso": "m257-fm-05-02"
+        },
+        {
+          "id": "m257-fm-05-02",
+          "course": "M257",
+          "topicId": "m257-fm-05",
+          "topicTitle": "First-Order, Higher-Degree ODEs (Clairaut & Solvable for x, y)",
+          "title": "Clairaut's Equation — General & Singular Solutions",
+          "fullTitle": "Clairaut's First-Order Higher-Degree ODE and Envelope Singular Solution",
+          "examTag": "2021-22 Q2c",
+          "copyText": "\\begin{aligned} y &= px + f(p), \\qquad p = \\frac{dy}{dx} \\\\ \\text{General Solution:} &\\quad y = cx + f(c) \\\\ \\text{Singular Solution:} &\\quad \\text{Eliminate } p \\text{ from } y = px + f(p) \\text{ and } x + f'(p) = 0 \\end{aligned}",
+          "keywords": "Clairaut equation singular solution envelope general solution y=px+f(p)",
+          "rawLatex": "\\begin{aligned} y &= px + f(p), \\qquad p = \\frac{dy}{dx} \\\\ \\text{General Solution:} &\\quad y = cx + f(c) \\\\ \\text{Singular Solution:} &\\quad \\text{Eliminate } p \\text{ from } y = px + f(p) \\text{ and } x + f'(p) = 0 \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Differentiating Clairaut's form $y = px + f(p)$ with respect to $x$ cancels $p$ on both sides, leaving $[x + f'(p)]\\frac{dp}{dx} = 0$. Setting $\\frac{dp}{dx} = 0$ gives the family of tangent lines $y = cx + f(c)$; setting $x + f'(p) = 0$ gives the envelope (singular solution).",
+          "useText": "Always write BOTH the general solution and the singular solution on BUET exams when solving a Clairaut equation (e.g., 2021-22 Q2c: $y = p(x - b) + a/p = px + (-bp + a/p)$).",
+          "stepsSummary": "Solving Clairaut's Equation",
+          "steps": [
+            "Rearrange into the exact form $y = px + f(p)$ so the coefficient of $px$ is $+1$.",
+            "Differentiate with respect to $x$ to show $[x + f'(p)]\\frac{dp}{dx} = 0$.",
+            "From $\\frac{dp}{dx} = 0 \\implies p = c$, write the general solution $y = cx + f(c)$.",
+            "From $x + f'(p) = 0$, solve for $p$ in terms of $x$ and substitute into $y = px + f(p)$ to obtain the singular solution."
+          ],
+          "note": "For 2021-22 Q2c, $f(p) = -bp + a/p$, so $x - b - a/p^2 = 0 \\implies p = \\pm\\sqrt{a/(x-b)}$, giving the singular parabola $y^2 = 4a(x - b)$.",
+          "seeAlso": "m257-fm-05-01, m257-fm-15-02"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-06",
+      "course": "M257",
+      "title": "Physical Applications of ODEs",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-06-01",
+          "course": "M257",
+          "topicId": "m257-fm-06",
+          "topicTitle": "Physical Applications of ODEs",
+          "title": "Series RL and RC Circuits (Sinusoidal & Piecewise Forcing)",
+          "fullTitle": "First-Order Series RL and RC Electric Circuit ODEs",
+          "examTag": "2023-24 Q4c · 2022-23 Q2c · 2021-22 Q2b · 2020-21 Q1c · 2019-20 Q2b · 2018-19 Q4b",
+          "copyText": "\\begin{aligned} \\text{RL Circuit:} &\\quad L\\frac{di}{dt} + Ri = E(t), \\qquad \\text{IF} = e^{(R/L)t} \\\\ \\text{RC Circuit:} &\\quad R\\frac{dq}{dt} + \\frac{1}{C}q = E(t), \\qquad i(t) = \\frac{dq}{dt}, \\qquad \\text{IF} = e^{t/(RC)} \\\\ \\text{Useful Integral:} &\\quad \\int e^{at}\\sin(bt)\\,dt = \\frac{e^{at}}{a^2 + b^2}(a\\sin bt - b\\cos bt) \\end{aligned}",
+          "keywords": "RL circuit RC circuit inductance resistance capacitance emf current charge steady state transient piecewise",
+          "rawLatex": "\\begin{aligned} \\text{RL Circuit:} &\\quad L\\frac{di}{dt} + Ri = E(t), \\qquad \\text{IF} = e^{(R/L)t} \\\\ \\text{RC Circuit:} &\\quad R\\frac{dq}{dt} + \\frac{1}{C}q = E(t), \\qquad i(t) = \\frac{dq}{dt}, \\qquad \\text{IF} = e^{t/(RC)} \\\\ \\text{Useful Integral:} &\\quad \\int e^{at}\\sin(bt)\\,dt = \\frac{e^{at}}{a^2 + b^2}(a\\sin bt - b\\cos bt) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Here $L$ is inductance (H), $R$ is resistance ($\\Omega$), $C$ is capacitance (F), $E(t)$ is applied emf (V), $i(t)$ is current (A), and $q(t)$ is capacitor charge (C). Both circuits yield first-order linear ODEs with constant coefficients.",
+          "useText": "For sinusoidal $E(t) = E_0 \\sin\\omega t$, as $t \\to \\infty$ the exponential transient decays to zero leaving the steady-state sinusoidal response. For piecewise $E(t)$ (2022-23 Q2c), solve on each time interval sequentially and enforce continuity $i(t_1^+) = i(t_1^-)$.",
+          "stepsSummary": "RL/RC Circuit Solving Protocol",
+          "steps": [
+            "Write KVL: $L i' + Ri = E(t)$ for RL, or $R q' + q/C = E(t)$ for RC; normalize leading coefficient to $1$.",
+            "Multiply by $\\text{IF} = e^{(R/L)t}$ (or $e^{t/(RC)}$) and integrate using the $e^{at}\\sin bt$ formula or D-operator.",
+            "Apply the initial condition $i(0) = i_0$ or $q(0) = q_0$ to find $C_1$.",
+            "For piecewise $E(t)$ changing at $t = t_1$, compute $i(t_1)$ from the first branch and use it as the initial condition for $t > t_1$."
+          ],
+          "note": "Check whether the question asks for charge $q(t)$, current $i(t) = q'(t)$, or both! Also note in 2021-22 Q2b, as $t \\to \\infty$, $i(t) \\to \\frac{E_0}{\\sqrt{R^2 + \\omega^2 L^2}}\\sin(\\omega t - \\phi)$ with $\\tan\\phi = \\omega L / R$.",
+          "seeAlso": "m257-fm-06-02, m257-thm-04-01, m257-fm-04-01"
+        },
+        {
+          "id": "m257-fm-06-02",
+          "course": "M257",
+          "topicId": "m257-fm-06",
+          "topicTitle": "Physical Applications of ODEs",
+          "title": "Series RLC Circuits — Total, Transient & Steady-State Response",
+          "fullTitle": "Second-Order Series RLC Circuit ODE for Charge and Current",
+          "examTag": "2024-25 Q2c · 2022-23 Q4c",
+          "copyText": "\\begin{aligned} L\\frac{d^2 q}{dt^2} + R\\frac{dq}{dt} + \\frac{1}{C}q &= E(t), \\qquad i(t) = \\frac{dq}{dt} \\\\ q(t) = q_c(t) + q_p(t): &\\quad q_c(t) \\text{ (transient)},\\quad q_p(t) \\text{ (steady-state/forced)} \\end{aligned}",
+          "keywords": "RLC LRC series circuit second order ODE charge current transient steady state impedance",
+          "rawLatex": "\\begin{aligned} L\\frac{d^2 q}{dt^2} + R\\frac{dq}{dt} + \\frac{1}{C}q &= E(t), \\qquad i(t) = \\frac{dq}{dt} \\\\ q(t) = q_c(t) + q_p(t): &\\quad q_c(t) \\text{ (transient)},\\quad q_p(t) \\text{ (steady-state/forced)} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "A series RLC loop satisfies the second-order linear constant-coefficient ODE $Lq'' + Rq' + \\frac{1}{C}q = E(t)$. Since $R, L, C > 0$, all auxiliary roots have strictly negative real parts, so $q_c(t) \\to 0$ as $t \\to \\infty$.",
+          "useText": "For sinusoidal $E(t) = E_0 \\cos\\omega t$ (2022-23 Q4c), the steady-state charge is strictly the particular integral $q_p(t)$ and steady-state current is $i_p(t) = q_p'(t)$. For exponentially decaying $E(t) = 200e^{-2t}$ with $q(0)=i(0)=0$ (2024-25 Q2c), compute both the forced response $q_p(t)$ and the full IVP solution $q(t) = q_c + q_p$, noting that $q(t) \\to 0$ as $t \\to \\infty$.",
+          "stepsSummary": "RLC Circuit Workflow",
+          "steps": [
+            "Substitute $L, R, 1/C, E(t)$ into $Lq'' + Rq' + \\frac{1}{C}q = E(t)$.",
+            "Find the particular integral $q_p(t)$ using D-operator or undetermined coefficients ($A\\cos\\omega t + B\\sin\\omega t$ or $A e^{-at}$).",
+            "Differentiate $q_p(t)$ to obtain the forced/steady-state current $i_p(t) = q_p'(t)$.",
+            "If initial conditions $q(0), i(0)=q'(0)$ are given, find $q_c(t)$ from $Lm^2 + Rm + 1/C = 0$ and solve for $c_1, c_2$."
+          ],
+          "note": "Double-check $1/C$! For $C = 0.01\\,\\text{F}$ (2024-25 Q2c), $1/C = 100$ (not $0.01$). For $C = 0.25\\,\\text{F}$ (2022-23 Q4c), $1/C = 4$.",
+          "seeAlso": "m257-fm-06-01, m257-thm-04-01, m257-fm-07-03"
+        },
+        {
+          "id": "m257-fm-06-03",
+          "course": "M257",
+          "topicId": "m257-fm-06",
+          "topicTitle": "Physical Applications of ODEs",
+          "title": "Damped & Forced Spring-Mass Harmonic Oscillator",
+          "fullTitle": "Damped Forced Spring-Mass Mechanical System Initial Value Problem",
+          "examTag": "2020-21 Q2c",
+          "copyText": "m\\frac{d^2 x}{dt^2} + c\\frac{dx}{dt} + kx = F(t), \\qquad x(0) = x_0,\\; x'(0) = v_0",
+          "keywords": "spring mass model damped forced oscillator underdamped critically damped overdamped equilibrium",
+          "rawLatex": "m\\frac{d^2 x}{dt^2} + c\\frac{dx}{dt} + kx = F(t), \\qquad x(0) = x_0,\\; x'(0) = v_0",
+          "fmmDisplayMode": true,
+          "bodyText": "Here $x(t)$ is displacement from equilibrium, $m$ is mass, $c$ is the viscous damping coefficient, $k$ is the spring stiffness constant, and $F(t)$ is the external driving force. Damping regime depends on $c^2 - 4mk$: underdamped ($<0$), critically damped ($=0$), or overdamped ($>0$).",
+          "useText": "Use when asked to both interpret and solve a mechanical IVP such as $0.5x'' + 2.5x' + 5x = 3\\cos 2t$ with $x(0) = 1, x'(0) = -1$ (2020-21 Q2c).",
+          "stepsSummary": "Spring-Mass IVP Steps",
+          "steps": [
+            "Identify physical parameters ($m, c, k, F(t), x_0, v_0$) and classify the damping ($c^2 - 4mk$).",
+            "Divide by $m$ and solve the auxiliary equation for $x_c(t)$ (transient response).",
+            "Find the particular integral $x_p(t)$ for $F(t)/m$ (steady-state forced response).",
+            "Apply $x(0) = x_0$ and $x'(0) = v_0$ to the FULL solution $x(t) = x_c(t) + x_p(t)$ to determine $c_1, c_2$."
+          ],
+          "note": "Never apply initial conditions to $x_c(t)$ alone — always apply $x(0)$ and $x'(0)$ to the complete sum $x_c(t) + x_p(t)$.",
+          "seeAlso": "m257-thm-04-02, m257-fm-07-01, m257-fm-07-03"
+        },
+        {
+          "id": "m257-fm-06-04",
+          "course": "M257",
+          "topicId": "m257-fm-06",
+          "topicTitle": "Physical Applications of ODEs",
+          "title": "Newton's Law of Cooling & Radioactive Decay",
+          "fullTitle": "Newton's Law of Cooling and First-Order Radioactive Decay (Half-Life)",
+          "examTag": "2020-21 Q4c · 2018-19 Q2a",
+          "copyText": "\\begin{aligned} \\text{Cooling:} &\\quad \\frac{dT}{dt} = -k(T - T_m) \\implies T(t) = T_m + (T_0 - T_m)e^{-kt} \\\\ \\text{Decay:} &\\quad \\frac{dN}{dt} = -kN \\implies N(t) = N_0 e^{-kt}, \\qquad t_{1/2} = \\frac{\\ln 2}{k} \\end{aligned}",
+          "keywords": "Newton law of cooling temperature ambient cake radioactive decay radium half life exponential",
+          "rawLatex": "\\begin{aligned} \\text{Cooling:} &\\quad \\frac{dT}{dt} = -k(T - T_m) \\implies T(t) = T_m + (T_0 - T_m)e^{-kt} \\\\ \\text{Decay:} &\\quad \\frac{dN}{dt} = -kN \\implies N(t) = N_0 e^{-kt}, \\qquad t_{1/2} = \\frac{\\ln 2}{k} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "In Newton's cooling law, $T(t)$ is object temperature, $T_m$ is constant ambient temperature, $T_0 = T(0)$, and $k > 0$ is the cooling constant. In radioactive decay, $N(t)$ is remaining mass/amount, $N_0 = N(0)$, and $t_{1/2}$ is the half-life.",
+          "useText": "Use two known data points $(0, T_0)$ and $(t_1, T_1)$ to solve for $k = -\\frac{1}{t_1}\\ln\\left(\\frac{T_1 - T_m}{T_0 - T_m}\\right)$. Ensure all times share the same units (e.g., convert 7200 months $= 600$ years in 2018-19 Q2a).",
+          "stepsSummary": "Cooling / Decay Calculation Steps",
+          "steps": [
+            "Set up $\\frac{dT}{dt} = -k(T - T_m)$ (or $\\frac{dN}{dt} = -kN$) and separate variables to derive the exponential solution.",
+            "Apply $t = 0$ to fix the prefactor $T_0 - T_m$ (or $N_0$).",
+            "Use the second measurement (or half-life $t_{1/2}$) to evaluate $k$.",
+            "Solve for the target temperature/amount or target time $t$."
+          ],
+          "note": "Famous exam trap (2020-21 Q4c): for $T(t) = 70 + 300e^{-kt}$, setting $T = 70$ gives $e^{-kt} = 0$, which has NO finite solution — mathematically $T(t) \\to 70^\\circ\\text{F}$ only as $t \\to \\infty$ (practically one can also quote the time to reach $70.5^\\circ\\text{F}$ or $71^\\circ\\text{F}$ after stating the exact asymptotic conclusion).",
+          "seeAlso": "m257-thm-04-02, m257-fm-06-05"
+        },
+        {
+          "id": "m257-fm-06-05",
+          "course": "M257",
+          "topicId": "m257-fm-06",
+          "topicTitle": "Physical Applications of ODEs",
+          "title": "Brine Tank Mixing & Population Growth with Harvesting",
+          "fullTitle": "First-Order Mixing Tank and Linear Population Harvesting/Migration Models",
+          "examTag": "2024-25 Q1c · 2023-24 Q2a",
+          "copyText": "\\begin{aligned} \\text{Mixing:} &\\quad \\frac{dA}{dt} = c_{\\text{in}} r_{\\text{in}} - \\frac{A(t)}{V_0 + (r_{\\text{in}} - r_{\\text{out}})t}\\, r_{\\text{out}} \\\\ \\text{Population:} &\\quad \\frac{dP}{dt} = kP - H \\implies P(t) = \\frac{H}{k} + \\left(P_0 - \\frac{H}{k}\\right)e^{kt} \\\\ \\text{Extinction (if } H > kP_0\\text{):} &\\quad t_{\\text{ext}} = \\frac{1}{k}\\ln\\!\\left(\\frac{H}{H - kP_0}\\right) \\end{aligned}",
+          "keywords": "brine tank mixture salt concentration population fish harvesting migration extinction linear ODE",
+          "rawLatex": "\\begin{aligned} \\text{Mixing:} &\\quad \\frac{dA}{dt} = c_{\\text{in}} r_{\\text{in}} - \\frac{A(t)}{V_0 + (r_{\\text{in}} - r_{\\text{out}})t}\\, r_{\\text{out}} \\\\ \\text{Population:} &\\quad \\frac{dP}{dt} = kP - H \\implies P(t) = \\frac{H}{k} + \\left(P_0 - \\frac{H}{k}\\right)e^{kt} \\\\ \\text{Extinction (if } H > kP_0\\text{):} &\\quad t_{\\text{ext}} = \\frac{1}{k}\\ln\\!\\left(\\frac{H}{H - kP_0}\\right) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "For a well-stirred tank, $A(t)$ is solute mass (lb), $V_0$ is initial volume (gal), $c_{\\text{in}}$ is inflow concentration (lb/gal), and $r_{\\text{in}}, r_{\\text{out}}$ are flow rates (gal/min). For population with net constant removal rate $H = \\text{outflow} - \\text{inflow}$ and natural growth rate $k = \\frac{\\ln 2}{t_{\\text{double}}}$, the population survives iff $P_0 \\ge H/k$.",
+          "useText": "Use for brine mixing problems (2023-24 Q2a: $r_{\\text{in}} = r_{\\text{out}} = 5$, constant volume $V = 60$) and fish population survival/extinction problems (2024-25 Q1c: $k = \\frac{\\ln 2}{10}, H = 16 + 7 - 5 = 18, P_0 = 200$).",
+          "stepsSummary": "Mixing & Harvesting Solution Steps",
+          "steps": [
+            "Write Rate In minus Rate Out for the conserved quantity ($A(t)$ or $P(t)$).",
+            "For population, determine $k$ first from the unharvested doubling condition $e^{k t_d} = 2 \\implies k = \\frac{\\ln 2}{t_d}$, then compute net removal $H$.",
+            "Solve the resulting first-order linear ODE via integrating factor (or separation of variables).",
+            "For extinction analysis, compare $P_0$ against the unstable equilibrium $H/k$: if $P_0 < H/k$, set $P(t_{\\text{ext}}) = 0$ and solve for $t_{\\text{ext}}$."
+          ],
+          "note": "In 2024-25 Q1c, $kP_0 = 20\\ln 2 \\approx 13.863 < 18 = H$, so the population declines and goes extinct at $t = \\frac{10}{\\ln 2}\\ln\\left(\\frac{18}{18 - 20\\ln 2}\\right) \\approx 21.23$ days.",
+          "seeAlso": "m257-fm-04-01, m257-thm-04-02, m257-fm-06-04"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-07",
+      "course": "M257",
+      "title": "Higher-Order Linear Constant-Coefficient ODEs (CF & D-Operator PI)",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-07-01",
+          "course": "M257",
+          "topicId": "m257-fm-07",
+          "topicTitle": "Higher-Order Linear Constant-Coefficient ODEs (CF & D-Operator PI)",
+          "title": "Auxiliary Equation & Complementary Function (CF)",
+          "fullTitle": "Complementary Function Rules for Linear Constant-Coefficient ODEs",
+          "examTag": "2024-25 Q3a · 2023-24 Q3a, Q3b · 2021-22 Q3b · 2020-21 Q3a, Q3c",
+          "copyText": "\\begin{aligned} f(D)y = 0 \\implies f(m) = 0: &\\quad \\begin{cases} \\text{Real distinct } m_1, m_2: & y_c = c_1 e^{m_1 x} + c_2 e^{m_2 x} \\\\ \\text{Repeated } m \\text{ (mult. } r\\text{):} & y_c = (c_1 + c_2 x + \\dots + c_r x^{r-1})e^{mx} \\\\ \\text{Complex } \\alpha \\pm i\\beta: & y_c = e^{\\alpha x}(c_1 \\cos\\beta x + c_2 \\sin\\beta x) \\end{cases} \\end{aligned}",
+          "keywords": "complementary function CF auxiliary equation characteristic roots distinct repeated complex constant coefficients",
+          "rawLatex": "\\begin{aligned} f(D)y = 0 \\implies f(m) = 0: &\\quad \\begin{cases} \\text{Real distinct } m_1, m_2: & y_c = c_1 e^{m_1 x} + c_2 e^{m_2 x} \\\\ \\text{Repeated } m \\text{ (mult. } r\\text{):} & y_c = (c_1 + c_2 x + \\dots + c_r x^{r-1})e^{mx} \\\\ \\text{Complex } \\alpha \\pm i\\beta: & y_c = e^{\\alpha x}(c_1 \\cos\\beta x + c_2 \\sin\\beta x) \\end{cases} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "For an $n$-th order linear constant-coefficient ODE $f(D)y = R(x)$, the general solution is $y = y_c + y_p$, where $y_c$ solves the homogeneous equation $f(D)y = 0$ and contains $n$ arbitrary constants.",
+          "useText": "For cubic auxiliary equations (e.g., $m^3 - 3m^2 + 4 = 0$ in 2021-22 Q3b or $m^3 - 7m - 6 = 0$ in 2020-21 Q3a), test integer divisors of the constant term ($m = \\pm 1, \\pm 2, \\pm 3$) using the Factor Theorem to reduce to a quadratic.",
+          "stepsSummary": "Constructing $y_c(x)$",
+          "steps": [
+            "Replace $D^k$ by $m^k$ in $f(D) = 0$ to write the auxiliary polynomial $f(m) = 0$.",
+            "Factor $f(m)$ completely over $\\mathbb{C}$ (using rational root test for degree $\\ge 3$).",
+            "Assign the corresponding basis functions for each real, repeated, or complex-conjugate root pair.",
+            "Sum all terms with $n$ distinct arbitrary constants $c_1, \\dots, c_n$."
+          ],
+          "note": "If complex roots $\\alpha \\pm i\\beta$ are repeated with multiplicity 2, the CF contribution is $e^{\\alpha x}[(c_1 + c_2 x)\\cos\\beta x + (c_3 + c_4 x)\\sin\\beta x]$.",
+          "seeAlso": "m257-fm-07-02, m257-fm-07-03, m257-thm-01-02"
+        },
+        {
+          "id": "m257-fm-07-02",
+          "course": "M257",
+          "topicId": "m257-fm-07",
+          "topicTitle": "Higher-Order Linear Constant-Coefficient ODEs (CF & D-Operator PI)",
+          "title": "PI for Exponentials ($e^{ax}$) & Hyperbolic Functions",
+          "fullTitle": "D-Operator Particular Integral for $e^{ax}$, $\\cosh ax$, and $\\sinh ax$",
+          "examTag": "2021-22 Q3a · 2019-20 Q3a",
+          "copyText": "\\begin{aligned} \\frac{1}{f(D)}e^{ax} &= \\frac{e^{ax}}{f(a)} \\quad (f(a) \\neq 0) \\\\ \\text{Failure } f(D) = (D - a)^r \\phi(D): &\\quad \\frac{1}{f(D)}e^{ax} = \\frac{x^r e^{ax}}{r!\\,\\phi(a)} \\quad (\\phi(a) \\neq 0) \\\\ \\cosh ax = \\frac{e^{ax} + e^{-ax}}{2}, &\\qquad \\sinh ax = \\frac{e^{ax} - e^{-ax}}{2} \\end{aligned}",
+          "keywords": "particular integral PI exponential e^ax cosh sinh hyperbolic case of failure D-operator",
+          "rawLatex": "\\begin{aligned} \\frac{1}{f(D)}e^{ax} &= \\frac{e^{ax}}{f(a)} \\quad (f(a) \\neq 0) \\\\ \\text{Failure } f(D) = (D - a)^r \\phi(D): &\\quad \\frac{1}{f(D)}e^{ax} = \\frac{x^r e^{ax}}{r!\\,\\phi(a)} \\quad (\\phi(a) \\neq 0) \\\\ \\cosh ax = \\frac{e^{ax} + e^{-ax}}{2}, &\\qquad \\sinh ax = \\frac{e^{ax} - e^{-ax}}{2} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Substituting $D \\to a$ evaluates the inverse D-operator on $e^{ax}$ whenever $f(a) \\neq 0$. If $a$ is a root of $f(m) = 0$ of multiplicity $r$, factor $f(D) = (D-a)^r \\phi(D)$ and apply the failure formula.",
+          "useText": "For products with hyperbolic functions such as $(D^2 - 1)y = \\cosh x\\cos x$ (2021-22 Q3a), immediately expand $\\cosh x = \\frac{1}{2}(e^x + e^{-x})$ and then apply the Exponential Shift Theorem to each term.",
+          "stepsSummary": "Exponential & Hyperbolic PI Steps",
+          "steps": [
+            "Rewrite any $\\cosh ax$ or $\\sinh ax$ in terms of $e^{ax}$ and $e^{-ax}$ (and $b^x = e^{x\\ln b}$ if base $b \\neq e$).",
+            "Test $f(a)$: if $f(a) \\neq 0$, write $y_p = e^{ax}/f(a)$ directly.",
+            "If $f(a) = 0$, multiply by $x$ and differentiate the denominator ($x\\frac{1}{f'(D)}e^{ax}$), repeating until $f^{(r)}(a) \\neq 0$."
+          ],
+          "note": "Remember that $\\frac{1}{f(D)} c = \\frac{1}{f(D)}(c e^{0\\cdot x}) = \\frac{c}{f(0)}$ for any constant $c$ when $f(0) \\neq 0$.",
+          "seeAlso": "m257-fm-07-01, m257-fm-07-05"
+        },
+        {
+          "id": "m257-fm-07-03",
+          "course": "M257",
+          "topicId": "m257-fm-07",
+          "topicTitle": "Higher-Order Linear Constant-Coefficient ODEs (CF & D-Operator PI)",
+          "title": "PI for Trigonometric Inputs ($\\sin ax, \\cos ax$) & Failure Rule",
+          "fullTitle": "D-Operator Particular Integral for $\\sin(ax+b)$, $\\cos(ax+b)$, and Resonance Failure",
+          "examTag": "2023-24 Q3a · 2022-23 Q3b · 2021-22 Q3b · 2020-21 Q3b",
+          "copyText": "\\begin{aligned} \\frac{1}{f(D^2)}\\sin(ax+b) &= \\frac{\\sin(ax+b)}{f(-a^2)} \\quad (f(-a^2) \\neq 0) \\\\ \\text{Resonance Failure:} &\\quad \\frac{1}{D^2 + a^2}\\cos ax = \\frac{x}{2a}\\sin ax,\\qquad \\frac{1}{D^2 + a^2}\\sin ax = -\\frac{x}{2a}\\cos ax \\end{aligned}",
+          "keywords": "particular integral sin cos trigonometric D^2=-a^2 resonance case of failure conjugate rationalization",
+          "rawLatex": "\\begin{aligned} \\frac{1}{f(D^2)}\\sin(ax+b) &= \\frac{\\sin(ax+b)}{f(-a^2)} \\quad (f(-a^2) \\neq 0) \\\\ \\text{Resonance Failure:} &\\quad \\frac{1}{D^2 + a^2}\\cos ax = \\frac{x}{2a}\\sin ax,\\qquad \\frac{1}{D^2 + a^2}\\sin ax = -\\frac{x}{2a}\\cos ax \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Replace ONLY $D^2$ by $-a^2$ (leaving odd powers as $D \\cdot D^2 \\to -a^2 D$). If a linear term $(pD + q)$ remains in the denominator, multiply numerator and denominator by $(pD - q)$ and replace $D^2 \\to -a^2$ again.",
+          "useText": "Use on every sinusoidal RHS. Notice the opposite signs in the resonance formulas: $\\frac{1}{D^2+a^2}\\cos ax$ has a PLUS sign ($+\\frac{x}{2a}\\sin ax$), while $\\frac{1}{D^2+a^2}\\sin ax$ has a MINUS sign ($-\\frac{x}{2a}\\cos ax$).",
+          "stepsSummary": "Trigonometric PI Procedure",
+          "steps": [
+            "Substitute $D^2 = -a^2$ wherever $D^2$ appears (do NOT replace $D$ by $a$ or $-a$).",
+            "If $f(D)$ reduces to $pD + q$, rationalize by multiplying top and bottom by $(pD - q)$ to get $\\frac{pD - q}{-p^2 a^2 - q^2}$.",
+            "Apply the numerator operator $(pD - q)$ directly to $\\sin(ax+b)$ or $\\cos(ax+b)$.",
+            "If $f(-a^2) = 0$ (case of failure, e.g., 2020-21 Q3b), apply the resonance formula or take $\\operatorname{Re}/\\operatorname{Im}$ of $x\\frac{1}{f'(D)}e^{iax}$."
+          ],
+          "note": "Sign pitfall: $D^2 \\to -a^2$, NOT $(-a)^2 = +a^2$. For $a = 2$, $D^2$ becomes $-4$, and $D^3 = D\\cdot D^2$ becomes $-4D$.",
+          "seeAlso": "m257-fm-07-01, m257-fm-07-05"
+        },
+        {
+          "id": "m257-fm-07-04",
+          "course": "M257",
+          "topicId": "m257-fm-07",
+          "topicTitle": "Higher-Order Linear Constant-Coefficient ODEs (CF & D-Operator PI)",
+          "title": "PI for Polynomials ($x^m$) via Binomial Operator Expansion",
+          "fullTitle": "D-Operator Particular Integral for Polynomial Inputs $P_m(x)$",
+          "examTag": "2024-25 Q3a · 2020-21 Q4a",
+          "copyText": "\\begin{aligned} \\frac{1}{f(D)}x^m &= \\frac{1}{a_0 D^k [1 + \\phi(D)]}x^m = \\frac{1}{a_0 D^k}\\left(1 - \\phi(D) + [\\phi(D)]^2 - \\dots\\right)x^m \\\\ (1 \\pm u)^{-1} &= 1 \\mp u + u^2 \\mp u^3 + \\dots, \\qquad (1 \\pm u)^{-2} = 1 \\mp 2u + 3u^2 \\mp 4u^3 + \\dots \\end{aligned}",
+          "keywords": "particular integral polynomial x^m binomial expansion series inverse D-operator",
+          "rawLatex": "\\begin{aligned} \\frac{1}{f(D)}x^m &= \\frac{1}{a_0 D^k [1 + \\phi(D)]}x^m = \\frac{1}{a_0 D^k}\\left(1 - \\phi(D) + [\\phi(D)]^2 - \\dots\\right)x^m \\\\ (1 \\pm u)^{-1} &= 1 \\mp u + u^2 \\mp u^3 + \\dots, \\qquad (1 \\pm u)^{-2} = 1 \\mp 2u + 3u^2 \\mp 4u^3 + \\dots \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Since $D^j(x^m) = 0$ for all $j > m$, expanding $[1 + \\phi(D)]^{-1}$ in ascending powers of $D$ and truncating after $D^m$ gives the exact particular integral for any degree-$m$ polynomial.",
+          "useText": "Essential for pure polynomial inputs (including $z = \\ln x$ after transforming Cauchy-Euler equations like 2020-21 Q4a) and inside exponential-shift products like $e^{3x} x^2 \\cos 2x$ (2024-25 Q3a).",
+          "stepsSummary": "Binomial Operator Expansion Steps",
+          "steps": [
+            "Factor out the lowest-degree term $a_0 D^k$ from $f(D)$ so the remaining factor is $[1 + \\phi(D)]$.",
+            "Expand $[1 + \\phi(D)]^{-1}$ using the binomial series, retaining only terms up to total power $D^m$.",
+            "Apply the resulting polynomial in $D$ term-by-term to $x^m$.",
+            "If $k > 0$, apply $\\frac{1}{D^k}$ at the end by integrating $k$ times with zero integration constants."
+          ],
+          "note": "Always double-check cross terms when squaring $\\phi(D) = c_1 D + c_2 D^2$: keep $c_1^2 D^2$, $2c_1 c_2 D^3$, etc., up to degree $m$.",
+          "seeAlso": "m257-fm-07-05, m257-fm-09-01"
+        },
+        {
+          "id": "m257-fm-07-05",
+          "course": "M257",
+          "topicId": "m257-fm-07",
+          "topicTitle": "Higher-Order Linear Constant-Coefficient ODEs (CF & D-Operator PI)",
+          "title": "Exponential Shift ($e^{ax}V(x)$) & Product Rule ($xV(x)$)",
+          "fullTitle": "Exponential Shift Theorem and $xV(x)$ Operator Formula for Particular Integrals",
+          "examTag": "2024-25 Q3a · 2023-24 Q3b · 2021-22 Q3a · 2020-21 Q3a, Q3b, Q3c · 2018-19 Q2b",
+          "copyText": "\\begin{aligned} \\text{Exponential Shift:} &\\quad \\frac{1}{f(D)}\\left[e^{ax} V(x)\\right] = e^{ax}\\frac{1}{f(D + a)}V(x) \\\\ \\text{Product Rule } xV(x): &\\quad \\frac{1}{f(D)}\\left[x V(x)\\right] = \\left(x - \\frac{f'(D)}{f(D)}\\right)\\frac{1}{f(D)}V(x) \\\\ \\text{Complex Shortcut:} &\\quad \\frac{1}{f(D)}\\left[x^m \\cos bx\\right] = \\operatorname{Re}\\!\\left\\{e^{ibx}\\frac{1}{f(D + ib)}x^m\\right\\} \\end{aligned}",
+          "keywords": "exponential shift theorem e^ax V(x) xV(x) x^2 e^3x cos 2x x e^3x sin 2x Euler formula",
+          "rawLatex": "\\begin{aligned} \\text{Exponential Shift:} &\\quad \\frac{1}{f(D)}\\left[e^{ax} V(x)\\right] = e^{ax}\\frac{1}{f(D + a)}V(x) \\\\ \\text{Product Rule } xV(x): &\\quad \\frac{1}{f(D)}\\left[x V(x)\\right] = \\left(x - \\frac{f'(D)}{f(D)}\\right)\\frac{1}{f(D)}V(x) \\\\ \\text{Complex Shortcut:} &\\quad \\frac{1}{f(D)}\\left[x^m \\cos bx\\right] = \\operatorname{Re}\\!\\left\\{e^{ibx}\\frac{1}{f(D + ib)}x^m\\right\\} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Pulling $e^{ax}$ to the left of $\\frac{1}{f(D)}$ shifts every $D$ to $D + a$. For $xV(x)$ where $V(x)$ is trigonometric or exponential, use $\\left(x - \\frac{f'(D)}{f(D)}\\right)\\frac{1}{f(D)}V(x)$; for $x^2 \\cos bx$ or $x^2 \\sin bx$, convert to $\\operatorname{Re}/\\operatorname{Im}$ of $e^{ibx} x^2$ and shift by $D + ib$.",
+          "useText": "This is the single highest-yield PI technique in Section A! Look at 2024-25 Q3a: $\\frac{1}{(D-3)^2}(e^{3x} x^2\\cos 2x) = e^{3x}\\frac{1}{D^2}(x^2\\cos 2x)$, which reduces instantly to TWO simple integrations of $x^2\\cos 2x$!",
+          "stepsSummary": "Applying Shift & Product Rules",
+          "steps": [
+            "Pull $e^{ax}$ across the operator first, replacing every $D$ by $D + a$ and simplifying $f(D + a)$.",
+            "If $f(D+a)$ collapses to $D^r$ (as in 2024-25 Q3a and 2020-21 Q3c), simply integrate $V(x)$ $r$ times directly — no series expansion needed!",
+            "Otherwise, if $V(x) = x\\sin bx$ or $x\\cos bx$, apply the $xV(x)$ formula or write $e^{ibx}x$ and shift $D \\to D + ib$.",
+            "Take the real part (for $\\cos bx$) or imaginary part (for $\\sin bx$) cleanly at the final step."
+          ],
+          "note": "Verify 2020-21 Q3c: $\\frac{1}{(D-3)^2}(x e^{3x}\\sin 2x) = e^{3x}\\frac{1}{D^2}(x\\sin 2x)$. Integrating $x\\sin 2x$ twice by parts gives $y_p = e^{3x}\\left(-\\frac{x}{4}\\sin 2x - \\frac{1}{4}\\cos 2x\\right)$ in 3 lines!",
+          "seeAlso": "m257-fm-07-02, m257-fm-07-03, m257-fm-07-04"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-08",
+      "course": "M257",
+      "title": "Method of Variation of Parameters",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-08-01",
+          "course": "M257",
+          "topicId": "m257-fm-08",
+          "topicTitle": "Method of Variation of Parameters",
+          "title": "Variation of Parameters for Second-Order Linear ODEs",
+          "fullTitle": "Method of Variation of Parameters (Constant & Variable Coefficient ODEs)",
+          "examTag": "2024-25 Q4b · 2023-24 Q4a · 2022-23 Q3b, Q3c · 2021-22 Q4b · 2020-21 Q4b · 2018-19 Q3b",
+          "copyText": "\\begin{aligned} y'' + P(x)y' + Q(x)y &= R(x), \\qquad y_c = c_1 y_1(x) + c_2 y_2(x) \\\\ W(x) &= \\begin{vmatrix} y_1 & y_2 \\\\ y_1' & y_2' \\end{vmatrix} = y_1 y_2' - y_2 y_1' \\neq 0 \\\\ y_p(x) &= u_1(x)y_1(x) + u_2(x)y_2(x), \\qquad u_1 = -\\int \\frac{y_2 R(x)}{W(x)}\\,dx,\\quad u_2 = \\int \\frac{y_1 R(x)}{W(x)}\\,dx \\end{aligned}",
+          "keywords": "variation of parameters Wronskian sec tan csc non-constant coefficient particular integral normalized",
+          "rawLatex": "\\begin{aligned} y'' + P(x)y' + Q(x)y &= R(x), \\qquad y_c = c_1 y_1(x) + c_2 y_2(x) \\\\ W(x) &= \\begin{vmatrix} y_1 & y_2 \\\\ y_1' & y_2' \\end{vmatrix} = y_1 y_2' - y_2 y_1' \\neq 0 \\\\ y_p(x) &= u_1(x)y_1(x) + u_2(x)y_2(x), \\qquad u_1 = -\\int \\frac{y_2 R(x)}{W(x)}\\,dx,\\quad u_2 = \\int \\frac{y_1 R(x)}{W(x)}\\,dx \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Given linearly independent homogeneous solutions $y_1, y_2$ of the NORMALIZED equation $y'' + P(x)y' + Q(x)y = R(x)$, variation of parameters replaces constants $c_1, c_2$ with functions $u_1(x), u_2(x)$ subject to $u_1' y_1 + u_2' y_2 = 0$.",
+          "useText": "Required whenever $R(x)$ involves $\\sec ax$, $\\csc ax$, $\\tan ax$, $\\frac{e^x}{1+e^x}$, or $\\ln x$ (or when explicitly requested). Works identically for variable-coefficient ODEs once $y_1, y_2$ are known (e.g., 2022-23 Q3c Cauchy-Euler + VoP).",
+          "stepsSummary": "Variation of Parameters Algorithm",
+          "steps": [
+            "Normalize the ODE so the coefficient of $y''$ is strictly $+1$, identifying the true $R(x)$.",
+            "Solve the homogeneous equation to find $y_1(x)$ and $y_2(x)$.",
+            "Compute the Wronskian $W(x) = y_1 y_2' - y_2 y_1'$ and simplify using trig or exponential identities.",
+            "Evaluate $u_1 = -\\int \\frac{y_2 R(x)}{W(x)}\\,dx$ and $u_2 = \\int \\frac{y_1 R(x)}{W(x)}\\,dx$ (omit arbitrary constants since they belong to $y_c$).",
+            "Assemble the general solution $y = c_1 y_1 + c_2 y_2 + u_1 y_1 + u_2 y_2$."
+          ],
+          "note": "CRITICAL TRAP: In 2022-23 Q3c ($xy'' - 4y' + \\frac{6}{x}y = \\frac{1}{x}\\ln x^2$), dividing by $x$ gives $R(x) = \\frac{\\ln x^2}{x^2}$, NOT $\\frac{1}{x}\\ln x^2$ and NOT $\\ln x^2$! Similarly, in 2022-23 Q3b ($3y'' - 6y' + 30y = 15\\sin x + e^x\\tan 3x$), divide by $3$ before computing $u_1, u_2$.",
+          "seeAlso": "m257-thm-03-03, m257-fm-07-01, m257-fm-09-01"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-09",
+      "course": "M257",
+      "title": "Cauchy-Euler & Legendre's Linear Variable-Coefficient ODEs",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-09-01",
+          "course": "M257",
+          "topicId": "m257-fm-09",
+          "topicTitle": "Cauchy-Euler & Legendre's Linear Variable-Coefficient ODEs",
+          "title": "Standard Cauchy-Euler Equation ($x^n D^n \\to \\theta$)",
+          "fullTitle": "Cauchy-Euler (Homogeneous Linear) ODE Reduction to Constant Coefficients",
+          "examTag": "2023-24 Q3c · 2022-23 Q3c · 2021-22 Q3c · 2020-21 Q4a · 2019-20 Q3b",
+          "copyText": "\\begin{aligned} x &= e^z \\iff z = \\ln x, \\qquad \\theta \\equiv \\frac{d}{dz} \\\\ xD &= \\theta, \\qquad x^2 D^2 = \\theta(\\theta - 1), \\qquad x^3 D^3 = \\theta(\\theta - 1)(\\theta - 2) \\\\ \\text{General:} &\\quad x^n D^n = \\theta(\\theta - 1)(\\theta - 2)\\cdots(\\theta - n + 1) \\end{aligned}",
+          "keywords": "Cauchy Euler homogeneous linear variable coefficient x=e^z z=ln x theta operator",
+          "rawLatex": "\\begin{aligned} x &= e^z \\iff z = \\ln x, \\qquad \\theta \\equiv \\frac{d}{dz} \\\\ xD &= \\theta, \\qquad x^2 D^2 = \\theta(\\theta - 1), \\qquad x^3 D^3 = \\theta(\\theta - 1)(\\theta - 2) \\\\ \\text{General:} &\\quad x^n D^n = \\theta(\\theta - 1)(\\theta - 2)\\cdots(\\theta - n + 1) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "A Cauchy-Euler ODE has the form $\\sum_{k=0}^n a_k x^k y^{(k)} = R(x)$, where the power of $x$ matches the derivative order in every term. Substituting $x = e^z$ converts it into a linear constant-coefficient ODE in $z$.",
+          "useText": "Works for 2nd-order (2023-24 Q3c, 2020-21 Q4a) and 3rd-order equations (2021-22 Q3c: $(x^3 D^3 + 2x^2 D^2 + 2)y = x + 1/x$). Always back-substitute $e^{mz} = x^m$ and $z = \\ln x$ at the end.",
+          "stepsSummary": "Cauchy-Euler Transformation Steps",
+          "steps": [
+            "Substitute $x = e^z$ ($z = \\ln x$), replacing $xD \\to \\theta$, $x^2 D^2 \\to \\theta(\\theta - 1)$, $x^3 D^3 \\to \\theta(\\theta - 1)(\\theta - 2)$, and rewriting $R(x) = R(e^z)$.",
+            "Expand the constant-coefficient polynomial $F(\\theta)y = R(e^z)$.",
+            "Find $y_c(z)$ and $y_p(z)$ using standard constant-coefficient D-operator rules in $\\theta$.",
+            "Convert back to $x$: $e^{mz} \\to x^m$, $z^k e^{mz} \\to (\\ln x)^k x^m$, $\\cos(\\beta z) \\to \\cos(\\beta\\ln x)$."
+          ],
+          "note": "Quick check for 3rd-order expansion: $\\theta(\\theta-1)(\\theta-2) = \\theta^3 - 3\\theta^2 + 2\\theta$. In 2021-22 Q3c, $(x^3 D^3 + 2x^2 D^2 + 2)y = [\\theta^3 - \\theta^2 + 2]y = (\\theta + 1)(\\theta^2 - 2\\theta + 2)y = e^z + e^{-z}$ (note $e^{-z}$ is a failure case!).",
+          "seeAlso": "m257-fm-09-02, m257-thm-03-01, m257-fm-07-05"
+        },
+        {
+          "id": "m257-fm-09-02",
+          "course": "M257",
+          "topicId": "m257-fm-09",
+          "topicTitle": "Cauchy-Euler & Legendre's Linear Variable-Coefficient ODEs",
+          "title": "Legendre's Linear (Shifted Cauchy-Euler) Equation",
+          "fullTitle": "Legendre's Linear Equation $(ax+b)^n D^n$ Transformation to Constant Coefficients",
+          "examTag": "2024-25 Q3b · 2018-19 Q3a",
+          "copyText": "\\begin{aligned} ax + b &= e^z \\iff z = \\ln(ax + b), \\qquad \\theta \\equiv \\frac{d}{dz} \\\\ (ax + b)D &= a\\theta, \\qquad (ax + b)^2 D^2 = a^2 \\theta(\\theta - 1) \\\\ (ax + b)^3 D^3 &= a^3 \\theta(\\theta - 1)(\\theta - 2) \\end{aligned}",
+          "keywords": "Legendre linear equation shifted Cauchy Euler (ax+b)^n (1+2x)^2 (2x-1)^3 variable coefficient",
+          "rawLatex": "\\begin{aligned} ax + b &= e^z \\iff z = \\ln(ax + b), \\qquad \\theta \\equiv \\frac{d}{dz} \\\\ (ax + b)D &= a\\theta, \\qquad (ax + b)^2 D^2 = a^2 \\theta(\\theta - 1) \\\\ (ax + b)^3 D^3 &= a^3 \\theta(\\theta - 1)(\\theta - 2) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "When the coefficient multiplying $y^{(k)}$ is $(ax + b)^k$ instead of $x^k$, the substitution $ax + b = e^z$ introduces an extra factor of $a^k$ on every $k$-th order operator term.",
+          "useText": "Directly solves 2024-25 Q3b ($(1+2x)^2 y'' - 6(1+2x)y' + 16y = 8(1+2x)^2$, where $a = 2, b = 1$) and 2018-19 Q3a ($(2x-1)^3 y''' + (2x-1)y' - 2y = \\cos\\log(2x-1)$, where $a = 2, b = -1$).",
+          "stepsSummary": "Legendre's Linear Equation Steps",
+          "steps": [
+            "Identify $a$ and $b$ in $(ax + b)$ and set $ax + b = e^z$ ($z = \\ln(ax + b)$).",
+            "Replace $(ax + b)^k D^k$ by $a^k \\theta(\\theta - 1)\\cdots(\\theta - k + 1)$ and rewrite the RHS in terms of $z$.",
+            "Solve the resulting constant-coefficient ODE $F(\\theta)y = R(z)$ for $y_c(z) + y_p(z)$.",
+            "Back-substitute $e^{mz} = (ax + b)^m$ and $z = \\ln(ax + b)$."
+          ],
+          "note": "Forgetting the factor $a^k$ (especially $a^2 = 4$ or $a^3 = 8$) is the most frequent exam mistake! In 2024-25 Q3b, $4\\theta(\\theta-1) - 12\\theta + 16 = 4(\\theta - 2)^2$, so $(\\theta - 2)^2 y = 2e^{2z} \\implies y_p = z^2 e^{2z} = (1+2x)^2 [\\ln(1+2x)]^2$.",
+          "seeAlso": "m257-fm-09-01, m257-thm-03-01"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-10",
+      "course": "M257",
+      "title": "Factorization of Differential Operators",
+      "freqBadge": "4/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-10-01",
+          "course": "M257",
+          "topicId": "m257-fm-10",
+          "topicTitle": "Factorization of Differential Operators",
+          "title": "Non-Commuting Linear Operator Factorization Algorithm",
+          "fullTitle": "Solving Variable-Coefficient Second-Order ODEs by Factorization of Operators",
+          "examTag": "2024-25 Q3c · 2023-24 Q4b · 2022-23 Q4b · 2021-22 Q4c · 2019-20 Q4b · 2018-19 Q4a",
+          "copyText": "\\begin{aligned} [f_1(x)D + g_1(x)]\\,[f_2(x)D + g_2(x)]\\,y &= f_1 f_2 y'' + (f_1 f_2' + f_1 g_2 + g_1 f_2)y' + (f_1 g_2' + g_1 g_2)y \\\\ \\text{Step 1:} &\\quad [f_1(x)D + g_1(x)]v = R(x) \\implies v(x; C_1) \\\\ \\text{Step 2:} &\\quad [f_2(x)D + g_2(x)]y = v(x; C_1) \\implies y(x; C_1, C_2) \\end{aligned}",
+          "keywords": "factorization of operators non-commuting variable coefficient linear second order two first order ODEs",
+          "rawLatex": "\\begin{aligned} [f_1(x)D + g_1(x)]\\,[f_2(x)D + g_2(x)]\\,y &= f_1 f_2 y'' + (f_1 f_2' + f_1 g_2 + g_1 f_2)y' + (f_1 g_2' + g_1 g_2)y \\\\ \\text{Step 1:} &\\quad [f_1(x)D + g_1(x)]v = R(x) \\implies v(x; C_1) \\\\ \\text{Step 2:} &\\quad [f_2(x)D + g_2(x)]y = v(x; C_1) \\implies y(x; C_1, C_2) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "A variable-coefficient linear operator $A(x)D^2 + B(x)D + C(x)$ is factored into an ORDERED product $L_1 L_2$ of two first-order linear operators. Because $D[f_2(x)y] = f_2 y' + f_2' y$, the two factors generally do NOT commute: $L_1 L_2 \\neq L_2 L_1$.",
+          "useText": "Simplify common powers of $x$ first (e.g., divide 2024-25 Q3c by $x^2$ to get $[xD^2 + (x-1)D - 1]y = (xD - 1)(D + 1)y = 2x^2$). Putting the constant-coefficient factor on the RIGHT ($f_2 = 1, g_2 = c$) makes $f_2' = g_2' = 0$ and simplifies verification!",
+          "stepsSummary": "Operator Factorization Workflow",
+          "steps": [
+            "Divide out any common factor of $x$ from the entire ODE.",
+            "Try factoring $[A(x)D + g_1(x)](D + k)y$ (constant-coeff factor on right) or $(D + k)[A(x)D + g_2(x)]y$ and EXPAND explicitly to verify every derivative term matches $A(x)D^2 + B(x)D + C(x)$.",
+            "Set $v = L_2 y$ and solve the first-order linear ODE $L_1 v = R(x)$ for $v(x)$, keeping constant $C_1$.",
+            "Solve the second first-order linear ODE $L_2 y = v(x)$ for $y(x)$, introducing constant $C_2$."
+          ],
+          "note": "Verified exam factorizations: (2024-25 Q3c) $(xD - 1)(D + 1)y = 2x^2$; (2023-24 Q4b) $[(x+3)D - 1](D - 2)y = (x+3)^2 e^x$; (2022-23 Q4b) $[xD + (1+x)](D - 2)y = e^{-x}(1 - 6x)$. Always expand to verify the order of factors.",
+          "seeAlso": "m257-thm-03-03, m257-fm-04-01"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-11",
+      "course": "M257",
+      "title": "Nonlinear Second-Order ODEs (Reduction of Order)",
+      "freqBadge": "4/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-11-01",
+          "course": "M257",
+          "topicId": "m257-fm-11",
+          "topicTitle": "Nonlinear Second-Order ODEs (Reduction of Order)",
+          "title": "Second-Order ODE with Dependent Variable $y$ Absent",
+          "fullTitle": "Reduction of Order for $F(x, y', y'') = 0$ (Dependent Variable $y$ Missing)",
+          "examTag": "2023-24 Q2c · 2022-23 Q4a · 2019-20 Q4a",
+          "copyText": "F\\!\\left(x, \\frac{dy}{dx}, \\frac{d^2 y}{dx^2}\\right) = 0, \\qquad p = \\frac{dy}{dx} \\implies \\frac{d^2 y}{dx^2} = \\frac{dp}{dx} \\implies F\\!\\left(x, p, \\frac{dp}{dx}\\right) = 0",
+          "keywords": "dependent variable y missing absent reduction of order nonlinear second order p=dy/dx dp/dx",
+          "rawLatex": "F\\!\\left(x, \\frac{dy}{dx}, \\frac{d^2 y}{dx^2}\\right) = 0, \\qquad p = \\frac{dy}{dx} \\implies \\frac{d^2 y}{dx^2} = \\frac{dp}{dx} \\implies F\\!\\left(x, p, \\frac{dp}{dx}\\right) = 0",
+          "fmmDisplayMode": true,
+          "bodyText": "When $y$ does not appear explicitly in a second-order ODE (only $x, y', y''$ appear), setting $p = y'$ lowers the order directly to a first-order ODE in $p(x)$.",
+          "useText": "Use on equations like $(1 - x^2)y'' - xy' = 2$ (2023-24 Q2c), which becomes the first-order linear ODE $\\frac{dp}{dx} - \\frac{x}{1 - x^2}p = \\frac{2}{1 - x^2}$ with $\\text{IF} = \\sqrt{1 - x^2}$.",
+          "stepsSummary": "Solving $F(x, y', y'') = 0$",
+          "steps": [
+            "Substitute $p = \\frac{dy}{dx}$ and $\\frac{d^2 y}{dx^2} = \\frac{dp}{dx}$.",
+            "Solve the resulting first-order ODE $F(x, p, dp/dx) = 0$ for $p(x, C_1)$.",
+            "Replace $p$ by $\\frac{dy}{dx}$ and integrate once with respect to $x$: $y = \\int p(x, C_1)\\,dx + C_2$."
+          ],
+          "note": "In 2023-24 Q2c, $p\\sqrt{1-x^2} = \\int \\frac{2}{\\sqrt{1-x^2}}\\,dx = 2\\sin^{-1}x + C_1$, so integrating again gives $y = (\\sin^{-1}x)^2 + C_1 \\sin^{-1}x + C_2$.",
+          "seeAlso": "m257-fm-11-02, m257-thm-03-02"
+        },
+        {
+          "id": "m257-fm-11-02",
+          "course": "M257",
+          "topicId": "m257-fm-11",
+          "topicTitle": "Nonlinear Second-Order ODEs (Reduction of Order)",
+          "title": "Second-Order ODE with Independent Variable $x$ Absent",
+          "fullTitle": "Reduction of Order for $F(y, y', y'') = 0$ (Independent Variable $x$ Missing)",
+          "examTag": "2024-25 Q4c · 2022-23 Q4a · 2021-22 Q4a · 2019-20 Q4a",
+          "copyText": "F\\!\\left(y, \\frac{dy}{dx}, \\frac{d^2 y}{dx^2}\\right) = 0, \\qquad p = \\frac{dy}{dx} \\implies \\frac{d^2 y}{dx^2} = p\\frac{dp}{dy} \\implies F\\!\\left(y, p, p\\frac{dp}{dy}\\right) = 0",
+          "keywords": "independent variable x missing absent autonomous reduction of order p dp/dy nonlinear second order",
+          "rawLatex": "F\\!\\left(y, \\frac{dy}{dx}, \\frac{d^2 y}{dx^2}\\right) = 0, \\qquad p = \\frac{dy}{dx} \\implies \\frac{d^2 y}{dx^2} = p\\frac{dp}{dy} \\implies F\\!\\left(y, p, p\\frac{dp}{dy}\\right) = 0",
+          "fmmDisplayMode": true,
+          "bodyText": "When the independent variable $x$ does not appear explicitly (autonomous 2nd-order ODE), treat $p = \\frac{dy}{dx}$ as a function of $y$ via the chain rule $\\frac{d^2 y}{dx^2} = \\frac{dp}{dy}\\frac{dy}{dx} = p\\frac{dp}{dy}$.",
+          "useText": "Directly solves 2024-25 Q4c ($3yy'y'' = (y')^3 - 1 \\implies 3y p^2 \\frac{dp}{dy} = p^3 - 1$, separable in $p$ and $y$!) and 2021-22 Q4a ($yy'' + (y')^2 = y'$, which is also immediately integrable as $\\frac{d}{dx}(yy') = y'$!).",
+          "stepsSummary": "Solving $F(y, y', y'') = 0$",
+          "steps": [
+            "Substitute $p = \\frac{dy}{dx}$ and $\\frac{d^2 y}{dx^2} = p\\frac{dp}{dy}$.",
+            "Solve the resulting first-order ODE in $p$ and $y$ to express $p = \\phi(y, C_1)$ (remembering to check whether $p = 0 \\implies y = \\text{const}$ was divided out).",
+            "Write $\\frac{dy}{dx} = \\phi(y, C_1)$, separate variables as $\\frac{dy}{\\phi(y, C_1)} = dx$, and integrate to obtain $x + C_2 = \\int \\frac{dy}{\\phi(y, C_1)}$."
+          ],
+          "note": "In 2024-25 Q4c, separating $\\frac{3p^2}{p^3 - 1}dp = \\frac{dy}{y}$ gives $p^3 - 1 = C_1 y \\implies p = (1 + C_1 y)^{1/3}$; integrating $(1 + C_1 y)^{-1/3}dy = dx$ gives $\\frac{3}{2C_1}(1 + C_1 y)^{2/3} = x + C_2$.",
+          "seeAlso": "m257-fm-11-01, m257-thm-03-02"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-12",
+      "course": "M257",
+      "title": "Power Series & Frobenius Series Solutions of ODEs",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-12-01",
+          "course": "M257",
+          "topicId": "m257-fm-12",
+          "topicTitle": "Power Series & Frobenius Series Solutions of ODEs",
+          "title": "Classification Test for Ordinary & Singular Points",
+          "fullTitle": "Analyticity Test for Ordinary, Regular Singular, and Irregular Singular Points",
+          "examTag": "2024-25 Q5a, Q5b · 2023-24 Q5a · 2022-23 Q5a · 2021-22 Q5a · 2019-20 Q5 · 2018-19 Q5",
+          "copyText": "\\begin{aligned} y'' + P(x)y' + Q(x)y &= 0 \\\\ \\text{Ordinary point } x_0: &\\quad P(x) \\text{ and } Q(x) \\text{ are both analytic at } x_0 \\\\ \\text{Regular singular point } x_0: &\\quad x_0 \\text{ is singular, AND } (x - x_0)P(x),\\; (x - x_0)^2 Q(x) \\text{ are analytic at } x_0 \\\\ \\text{Irregular singular point } x_0: &\\quad x_0 \\text{ is singular, AND } (x - x_0)P(x) \\text{ or } (x - x_0)^2 Q(x) \\text{ is NOT analytic at } x_0 \\end{aligned}",
+          "keywords": "ordinary point singular point regular singular irregular singular classify analytic limit",
+          "rawLatex": "\\begin{aligned} y'' + P(x)y' + Q(x)y &= 0 \\\\ \\text{Ordinary point } x_0: &\\quad P(x) \\text{ and } Q(x) \\text{ are both analytic at } x_0 \\\\ \\text{Regular singular point } x_0: &\\quad x_0 \\text{ is singular, AND } (x - x_0)P(x),\\; (x - x_0)^2 Q(x) \\text{ are analytic at } x_0 \\\\ \\text{Irregular singular point } x_0: &\\quad x_0 \\text{ is singular, AND } (x - x_0)P(x) \\text{ or } (x - x_0)^2 Q(x) \\text{ is NOT analytic at } x_0 \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Always rewrite $a_2(x)y'' + a_1(x)y' + a_0(x)y = 0$ in normalized form with $P(x) = a_1(x)/a_2(x)$ and $Q(x) = a_0(x)/a_2(x)$ before testing analyticity (existence of finite Taylor series) at $x = x_0$.",
+          "useText": "Run this test at the start of EVERY Q5 series problem. It decides whether to use an ordinary power series $\\sum a_n x^n$ (2023-24 Q5b) or Frobenius series $\\sum a_n x^{n+r}$ (2024-25 Q5b, 2022-23 Q5a, 2021-22 Q5a).",
+          "stepsSummary": "Point Classification Checklist",
+          "steps": [
+            "Divide by $a_2(x)$ and cancel any common polynomial factors to find reduced rational functions $P(x)$ and $Q(x)$.",
+            "Locate all zeros of the denominators of $P(x)$ and $Q(x)$ — these are the singular points; all other finite points are ordinary.",
+            "At each singular point $x_0$, compute $p(x) = (x - x_0)P(x)$ and $q(x) = (x - x_0)^2 Q(x)$.",
+            "If both $p(x)$ and $q(x)$ remain finite/analytic at $x_0$, $x_0$ is regular singular; otherwise it is irregular singular."
+          ],
+          "note": "In 2024-25 Q5b ($x^2 y'' + 5xy' + (x+4)y = 0$), $P(x) = 5/x$ and $Q(x) = (x+4)/x^2$ fail at $x = 0$, while $xP(x) = 5$ and $x^2 Q(x) = x + 4$ are analytic at $x = 0$, proving $x = 0$ is a regular singular point.",
+          "seeAlso": "m257-thm-05-01, m257-fm-12-02, m257-fm-12-03"
+        },
+        {
+          "id": "m257-fm-12-02",
+          "course": "M257",
+          "topicId": "m257-fm-12",
+          "topicTitle": "Power Series & Frobenius Series Solutions of ODEs",
+          "title": "Power Series Solution About an Ordinary Point",
+          "fullTitle": "Ordinary-Point Power Series Method (Including Initial Value Problems)",
+          "examTag": "2023-24 Q5b",
+          "copyText": "\\begin{aligned} y(x) &= \\sum_{n=0}^{\\infty} a_n (x - x_0)^n, \\qquad y'(x) = \\sum_{n=1}^{\\infty} n a_n (x - x_0)^{n-1}, \\qquad y''(x) = \\sum_{n=2}^{\\infty} n(n-1) a_n (x - x_0)^{n-2} \\\\ \\text{IVP at } x_0: &\\quad a_0 = y(x_0), \\qquad a_1 = y'(x_0) \\end{aligned}",
+          "keywords": "power series ordinary point Taylor series recurrence relation initial value problem shift index",
+          "rawLatex": "\\begin{aligned} y(x) &= \\sum_{n=0}^{\\infty} a_n (x - x_0)^n, \\qquad y'(x) = \\sum_{n=1}^{\\infty} n a_n (x - x_0)^{n-1}, \\qquad y''(x) = \\sum_{n=2}^{\\infty} n(n-1) a_n (x - x_0)^{n-2} \\\\ \\text{IVP at } x_0: &\\quad a_0 = y(x_0), \\qquad a_1 = y'(x_0) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "At an ordinary point $x_0$, the ODE admits two linearly independent Taylor series solutions whose first two coefficients $a_0$ and $a_1$ are free arbitrary constants (fixed directly by $a_0 = y(x_0)$ and $a_1 = y'(x_0)$ in an IVP).",
+          "useText": "Use when $x_0$ is an ordinary point, as in 2023-24 Q5b: $(x^2 - 1)y'' + 3xy' + xy = 0$ with $y(0) = 4, y'(0) = 6$ (here $x = 0$ is ordinary because $x^2 - 1 \\neq 0$ at $x = 0$).",
+          "stepsSummary": "Ordinary Point Power Series Steps",
+          "steps": [
+            "Confirm $x = x_0$ is an ordinary point and substitute $y, y', y''$ into the ODE.",
+            "Multiply polynomial coefficients into each sum and shift summation indices so every sum has the common power $x^k$.",
+            "Pull out any unmatched low-power terms ($k = 0, 1, \\dots$) and set every coefficient of $x^k$ equal to zero to obtain the recurrence relation.",
+            "For an IVP, set $a_0 = y(x_0)$ and $a_1 = y'(x_0)$ and compute $a_2, a_3, a_4, \\dots$ explicitly (for a general solution, group into $a_0 y_1(x) + a_1 y_2(x)$)."
+          ],
+          "note": "In 2023-24 Q5b, setting $k=0$ gives $-2a_2 = 0 \\implies a_2 = 0$, while for $k \\ge 1$, $(k+2)(k+1)a_{k+2} = k(k+2)a_k + a_{k-1}$ gives $a_3 = \\frac{1}{6}(3a_1 + a_0) = \\frac{11}{3}$, etc.",
+          "seeAlso": "m257-fm-12-01, m257-fm-12-03"
+        },
+        {
+          "id": "m257-fm-12-03",
+          "course": "M257",
+          "topicId": "m257-fm-12",
+          "topicTitle": "Power Series & Frobenius Series Solutions of ODEs",
+          "title": "Frobenius Method — Indicial Equation, Recurrence & Case 1",
+          "fullTitle": "Method of Frobenius: Indicial Equation, Recurrence Relation, and Distinct Non-Integer Roots",
+          "examTag": "2024-25 Q5b · 2020-21 Q5a · 2019-20 Q5 · 2018-19 Q5",
+          "copyText": "\\begin{aligned} y(x) &= \\sum_{n=0}^{\\infty} a_n x^{n+r} \\quad (a_0 \\neq 0) \\\\ \\text{Indicial Equation:} &\\quad r(r - 1) + p_0 r + q_0 = 0, \\qquad p_0 = \\lim_{x\\to 0} xP(x),\\quad q_0 = \\lim_{x\\to 0} x^2 Q(x) \\\\ \\text{Case 1 } (r_1 - r_2 \\notin \\mathbb{Z}): &\\quad y = c_1 \\sum_{n=0}^{\\infty} a_n(r_1) x^{n+r_1} + c_2 \\sum_{n=0}^{\\infty} a_n(r_2) x^{n+r_2} \\end{aligned}",
+          "keywords": "Frobenius method regular singular point indicial equation recurrence relation distinct roots non-integer difference",
+          "rawLatex": "\\begin{aligned} y(x) &= \\sum_{n=0}^{\\infty} a_n x^{n+r} \\quad (a_0 \\neq 0) \\\\ \\text{Indicial Equation:} &\\quad r(r - 1) + p_0 r + q_0 = 0, \\qquad p_0 = \\lim_{x\\to 0} xP(x),\\quad q_0 = \\lim_{x\\to 0} x^2 Q(x) \\\\ \\text{Case 1 } (r_1 - r_2 \\notin \\mathbb{Z}): &\\quad y = c_1 \\sum_{n=0}^{\\infty} a_n(r_1) x^{n+r_1} + c_2 \\sum_{n=0}^{\\infty} a_n(r_2) x^{n+r_2} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "About a regular singular point $x = 0$, substituting $y = \\sum_{n=0}^\\infty a_n x^{n+r}$ ($a_0 \\neq 0$) yields the quadratic indicial equation from the coefficient of the lowest power of $x$, followed by a recurrence relation for $a_n(r)$.",
+          "useText": "When the indicial roots $r_1, r_2$ do not differ by an integer (e.g., 2019-20 Q5: $r_1 = 1, r_2 = 1/2$), simply evaluate the recurrence relation once at $r = r_1$ and once at $r = r_2$ to get both linearly independent solutions.",
+          "stepsSummary": "Frobenius Core Procedure",
+          "steps": [
+            "Verify $x = 0$ is a regular singular point and substitute $y = \\sum_{n=0}^\\infty a_n x^{n+r}$, $y'$, $y''$ into the ODE.",
+            "Equate the coefficient of the lowest power of $x$ (multiplying $a_0 \\neq 0$) to zero to get the indicial equation and its roots $r_1 \\ge r_2$.",
+            "Shift indices so all remaining sums share $x^{n+r}$ (or $x^{n+r-1}$) and solve for $a_n$ in terms of earlier coefficients as a function of $r$.",
+            "If $r_1 - r_2 \\notin \\mathbb{Z}$, plug $r = r_1$ and $r = r_2$ separately to write $y = c_1 y_1 + c_2 y_2$."
+          ],
+          "note": "In 2024-25 Q5b ($x^2 y'' + 5xy' + (x+4)y = 0$), the indicial equation is $r(r-1) + 5r + 4 = (r+2)^2 = 0 \\implies r_1 = r_2 = -2$, and the recurrence is $a_n = -\\frac{a_{n-1}}{(n + r + 2)^2}$ for $n \\ge 1$.",
+          "seeAlso": "m257-fm-12-04, m257-thm-05-02"
+        },
+        {
+          "id": "m257-fm-12-04",
+          "course": "M257",
+          "topicId": "m257-fm-12",
+          "topicTitle": "Power Series & Frobenius Series Solutions of ODEs",
+          "title": "Frobenius Method — Equal Roots ($r_1 = r_2$) & Integer Difference",
+          "fullTitle": "Frobenius Second Linearly Independent Solution for Case 2 (Equal Roots) and Case 3 (Integer Difference)",
+          "examTag": "2024-25 Q5b · 2022-23 Q5a · 2021-22 Q5a · 2020-21 Q5a",
+          "copyText": "\\begin{aligned} \\text{Case 2 } (r_1 = r_2): &\\quad y_1(x) = y(x, r_1), \\qquad y_2(x) = \\left.\\frac{\\partial y(x, r)}{\\partial r}\\right|_{r = r_1} = y_1(x)\\ln|x| + \\sum_{n=1}^{\\infty} a_n'(r_1) x^{n + r_1} \\\\ \\text{Case 3 } (r_1 - r_2 = N \\in \\mathbb{Z}^+): &\\quad y_1(x) = y(x, r_1), \\qquad y_2(x) = \\left.\\frac{\\partial}{\\partial r}\\!\\left[(r - r_2)y(x, r)\\right]\\right|_{r = r_2} = C y_1(x)\\ln|x| + \\sum_{n=0}^{\\infty} b_n x^{n + r_2} \\end{aligned}",
+          "keywords": "Frobenius equal roots repeated roots logarithmic solution Bessel J0 partial derivative r integer difference",
+          "rawLatex": "\\begin{aligned} \\text{Case 2 } (r_1 = r_2): &\\quad y_1(x) = y(x, r_1), \\qquad y_2(x) = \\left.\\frac{\\partial y(x, r)}{\\partial r}\\right|_{r = r_1} = y_1(x)\\ln|x| + \\sum_{n=1}^{\\infty} a_n'(r_1) x^{n + r_1} \\\\ \\text{Case 3 } (r_1 - r_2 = N \\in \\mathbb{Z}^+): &\\quad y_1(x) = y(x, r_1), \\qquad y_2(x) = \\left.\\frac{\\partial}{\\partial r}\\!\\left[(r - r_2)y(x, r)\\right]\\right|_{r = r_2} = C y_1(x)\\ln|x| + \\sum_{n=0}^{\\infty} b_n x^{n + r_2} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "When $r_1 = r_2$ (Case 2 — the dominant BUET exam case, appearing in 2020-21, 2021-22, 2022-23, and 2024-25!), keep $a_n(r)$ as a function of $r$ before substituting $r = r_1$, then differentiate $y(x, r) = a_0 x^r \\left[1 + \\sum_{n=1}^\\infty \\tilde{a}_n(r)x^n\\right]$ with respect to $r$ and evaluate at $r = r_1$.",
+          "useText": "Use logarithmic differentiation $\\frac{d}{dr}\\left[\\prod_k (r + \\alpha_k)^{-m_k}\\right] = -\\left[\\prod_k (r + \\alpha_k)^{-m_k}\\right]\\sum_k \\frac{m_k}{r + \\alpha_k}$ to compute $a_n'(r_1)$ cleanly without messy quotient rules!",
+          "stepsSummary": "Equal-Roots Frobenius $y_2(x)$ Steps",
+          "steps": [
+            "Express $a_n(r)$ in closed product form keeping $r$ symbolic (do NOT plug in $r = r_1$ yet).",
+            "Write $y_1(x)$ by setting $r = r_1$ in $y(x, r) = x^r \\sum_{n=0}^\\infty a_n(r)x^n$ (take $a_0 = 1$).",
+            "Compute $a_n'(r)$ using logarithmic differentiation: $\\frac{a_n'(r)}{a_n(r)} = \\frac{d}{dr}\\ln|a_n(r)|$, then evaluate $a_n'(r_1)$.",
+            "Write $y_2(x) = y_1(x)\\ln x + x^{r_1}\\sum_{n=1}^\\infty a_n'(r_1)x^n$ and form $y = c_1 y_1(x) + c_2 y_2(x)$."
+          ],
+          "note": "Check 2022-23 Q5a (Bessel order 0, $r_1=r_2=0$): $a_{2k}(r) = \\frac{(-1)^k a_0}{(r+2)^2(r+4)^2\\cdots(r+2k)^2}$, giving $y_1 = J_0(x) = \\sum_{k=0}^\\infty \\frac{(-1)^k x^{2k}}{2^{2k}(k!)^2}$ and $y_2 = J_0(x)\\ln x - \\sum_{k=1}^\\infty \\frac{(-1)^k H_k x^{2k}}{2^{2k}(k!)^2}$ where $H_k = 1 + \\frac{1}{2} + \\dots + \\frac{1}{k}$.",
+          "seeAlso": "m257-fm-12-03, m257-thm-05-02"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-13",
+      "course": "M257",
+      "title": "Formation of Partial Differential Equations",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-13-01",
+          "course": "M257",
+          "topicId": "m257-fm-13",
+          "topicTitle": "Formation of Partial Differential Equations",
+          "title": "Forming PDEs by Eliminating Arbitrary Constants",
+          "fullTitle": "Formation of PDEs via Elimination of Arbitrary Constants",
+          "examTag": "2024-25 Q5c · 2021-22 Q5b",
+          "copyText": "\\begin{aligned} U(x, t) &= A e^{-\\gamma^2 t} \\cos(\\gamma x) \\\\ \\frac{\\partial U}{\\partial t} &= -\\gamma^2 U, \\qquad \\frac{\\partial^2 U}{\\partial x^2} = -\\gamma^2 U \\implies \\frac{\\partial U}{\\partial t} = \\frac{\\partial^2 U}{\\partial x^2} \\quad (\\text{1D Heat Equation}) \\end{aligned}",
+          "keywords": "form PDE eliminate arbitrary constants heat equation U(x,t) Ae^(-gamma^2 t) cos(gamma x)",
+          "rawLatex": "\\begin{aligned} U(x, t) &= A e^{-\\gamma^2 t} \\cos(\\gamma x) \\\\ \\frac{\\partial U}{\\partial t} &= -\\gamma^2 U, \\qquad \\frac{\\partial^2 U}{\\partial x^2} = -\\gamma^2 U \\implies \\frac{\\partial U}{\\partial t} = \\frac{\\partial^2 U}{\\partial x^2} \\quad (\\text{1D Heat Equation}) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "To eliminate $k$ arbitrary constants from $F(x, y, z, a_1, \\dots, a_k) = 0$ (or $U(x,t; A, \\gamma)$), take partial derivatives with respect to the independent variables until enough equations exist to eliminate all constants. If the number of constants equals the number of independent variables (2), a unique 1st-order PDE generally results; for exponential-trigonometric forms with $\\gamma$ inside $\\cos(\\gamma x)$, a 2nd-order PDE emerges naturally.",
+          "useText": "Directly answers 2024-25 Q5c and 2021-22 Q5b: always explicitly state the NAME of the resulting PDE (One-Dimensional Heat Conduction / Diffusion Equation) to earn full marks!",
+          "stepsSummary": "Constant Elimination for PDEs",
+          "steps": [
+            "Compute first partial derivatives ($\\partial U/\\partial t$, $\\partial U/\\partial x$ or $p = z_x, q = z_y$).",
+            "If an arbitrary constant remains inside a trigonometric/exponential argument (like $\\cos\\gamma x$), compute second partials ($U_{xx}$).",
+            "Equate matching expressions to eliminate all arbitrary constants simultaneously.",
+            "Identify and name the resulting classical PDE (e.g., 1D Heat Equation $U_t = U_{xx}$)."
+          ],
+          "note": "Check scaling: if $U(x,t) = A e^{-c^2 \\gamma^2 t}\\cos(\\gamma x)$, then $U_t = c^2 U_{xx}$; when $c = 1$ (as in 2024-25 Q5c and 2021-22 Q5b), $U_t = U_{xx}$.",
+          "seeAlso": "m257-fm-13-02, m257-thm-07-02"
+        },
+        {
+          "id": "m257-fm-13-02",
+          "course": "M257",
+          "topicId": "m257-fm-13",
+          "topicTitle": "Formation of Partial Differential Equations",
+          "title": "Forming PDEs by Eliminating Arbitrary Functions",
+          "fullTitle": "Formation of First-Order PDEs from $z = f(u)$ and $\\phi(u, v) = 0$",
+          "examTag": "2023-24 Q5c · 2022-23 Q5b · 2020-21 Q5b",
+          "copyText": "\\begin{aligned} z = f(u(x,y)) &\\implies p = f'(u)u_x,\\quad q = f'(u)u_y \\implies p u_y - q u_x = 0 \\\\ \\phi(u(x,y,z), v(x,y,z)) = 0 &\\implies \\frac{\\partial(u,v)}{\\partial(y,z)}\\,p + \\frac{\\partial(u,v)}{\\partial(z,x)}\\,q = \\frac{\\partial(u,v)}{\\partial(x,y)} \\end{aligned}",
+          "keywords": "form PDE eliminate arbitrary function Jacobian determinant p=dz/dx q=dz/dy phi(u,v)=0",
+          "rawLatex": "\\begin{aligned} z = f(u(x,y)) &\\implies p = f'(u)u_x,\\quad q = f'(u)u_y \\implies p u_y - q u_x = 0 \\\\ \\phi(u(x,y,z), v(x,y,z)) = 0 &\\implies \\frac{\\partial(u,v)}{\\partial(y,z)}\\,p + \\frac{\\partial(u,v)}{\\partial(z,x)}\\,q = \\frac{\\partial(u,v)}{\\partial(x,y)} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Eliminating a single arbitrary function $f$ or $\\phi$ always yields a first-order quasi-linear PDE in $p = \\frac{\\partial z}{\\partial x}$ and $q = \\frac{\\partial z}{\\partial y}$. For $z = g(x,y) + h(x,y)\\phi(u(x,y))$, differentiate with respect to $x$ and $y$ and eliminate $\\phi'(u)$.",
+          "useText": "Directly covers 2023-24 Q5c & 2020-21 Q5b ($z = f(x^2 - y^2) \\implies yp + xq = 0$) and 2022-23 Q5b ($z = y^2 + 2\\phi(1/x + \\ln y) \\implies x^2 p + yq = 2y^2$).",
+          "stepsSummary": "Function Elimination Steps",
+          "steps": [
+            "Differentiate the given relation partially with respect to $x$ (giving $p$) and with respect to $y$ (giving $q$).",
+            "Isolate $f'(u)$ (or the ratio $\\phi_u / \\phi_v$) in both equations.",
+            "Equate the two expressions (or expand the Jacobian determinants for $\\phi(u,v) = 0$) to eliminate $f'(u)$.",
+            "Simplify to standard form $Pp + Qq = R$."
+          ],
+          "note": "Check 2022-23 Q5b: $p = 2\\phi'(u)(-1/x^2) \\implies -x^2 p = 2\\phi'(u)$, and $q = 2y + 2\\phi'(u)(1/y) \\implies y(q - 2y) = 2\\phi'(u)$. Equating gives $-x^2 p = yq - 2y^2 \\implies x^2 p + yq = 2y^2$.",
+          "seeAlso": "m257-fm-13-01, m257-fm-14-01"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-14",
+      "course": "M257",
+      "title": "First-Order Linear PDEs (Lagrange's Method & Integral Surfaces)",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-14-01",
+          "course": "M257",
+          "topicId": "m257-fm-14",
+          "topicTitle": "First-Order Linear PDEs (Lagrange's Method & Integral Surfaces)",
+          "title": "Lagrange's Auxiliary Equations — Grouping & Multiplier Rules",
+          "fullTitle": "Lagrange's Method for First-Order Quasi-Linear PDEs $Pp + Qq = R$",
+          "examTag": "2024-25 Q6a · 2023-24 Q6a · 2022-23 Q6a · 2021-22 Q6a · 2020-21 Q6a · 2019-20 Q6a · 2018-19 Q6a",
+          "copyText": "\\begin{aligned} P(x,y,z)p + Q(x,y,z)q &= R(x,y,z) \\\\ \\text{Auxiliary Equations:} &\\quad \\frac{dx}{P} = \\frac{dy}{Q} = \\frac{dz}{R} = \\frac{l\\,dx + m\\,dy + n\\,dz}{lP + mQ + nR} \\\\ \\text{General Solution:} &\\quad \\phi(u, v) = 0 \\quad \\text{or} \\quad u = f(v) \\end{aligned}",
+          "keywords": "Lagrange method quasi-linear PDE auxiliary equations multipliers grouping exact differential",
+          "rawLatex": "\\begin{aligned} P(x,y,z)p + Q(x,y,z)q &= R(x,y,z) \\\\ \\text{Auxiliary Equations:} &\\quad \\frac{dx}{P} = \\frac{dy}{Q} = \\frac{dz}{R} = \\frac{l\\,dx + m\\,dy + n\\,dz}{lP + mQ + nR} \\\\ \\text{General Solution:} &\\quad \\phi(u, v) = 0 \\quad \\text{or} \\quad u = f(v) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Find two independent integrals $u(x,y,z) = c_1$ and $v(x,y,z) = c_2$ of Lagrange's auxiliary system $\\frac{dx}{P} = \\frac{dy}{Q} = \\frac{dz}{R}$. If multipliers $(l,m,n)$ satisfy $lP + mQ + nR = 0$, then $l\\,dx + m\\,dy + n\\,dz = 0$; alternatively choose $(l,m,n)$ so the numerator is the exact differential of the denominator.",
+          "useText": "Classic multiplier pairs on BUET exams: for $x(y^2-z^2)p + y(z^2-x^2)q = z(x^2-y^2)$ (2021-22 Q6a, 2023-24 Q6a), use $(x, y, z)$ giving $x^2+y^2+z^2=c_1$ and $(1/x, 1/y, 1/z)$ giving $xyz=c_2$! For $x^2(y-z)p + y^2(z-x)q = z^2(x-y)$ (2022-23 Q6a), use $(1/x^2, 1/y^2, 1/z^2)$ and $(1/x, 1/y, 1/z)$!",
+          "stepsSummary": "Lagrange Solution Strategy",
+          "steps": [
+            "Write $\\frac{dx}{P} = \\frac{dy}{Q} = \\frac{dz}{R}$ carefully with exact signs.",
+            "Try direct grouping of two ratios where the third variable cancels (or can be substituted using a first integral already found).",
+            "Try zero-denominator multipliers: test $(1,1,1)$, $(x,y,z)$, $(1/x, 1/y, 1/z)$, $(1/x^2, 1/y^2, 1/z^2)$, or $(1,-1,0)$.",
+            "Try logarithmic-derivative combinations $\\frac{d(w)}{w} = \\frac{d(s)}{s}$ (as in 2020-21 Q6a: $\\frac{dx - dy}{2x} = \\frac{dx - dz}{3x + 3y - 3z}$ or $\\frac{dx + dy + dz}{4x + 2z}$).",
+            "Express the general solution as $\\phi(u, v) = 0$ where $u$ and $v$ are functionally independent."
+          ],
+          "note": "In 2024-25 Q6a ($(xy^3-2x^4)p + (2y^4-x^3y)q = 9z(x^3-y^3)$), group $dx, dy$ first (homogeneous in $x,y$!) or use multipliers $(1/x, 1/y, 1/(3z))$: check $\\frac{1}{x}(xy^3-2x^4) + \\frac{1}{y}(2y^4-x^3y) + \\frac{1}{3z}[9z(x^3-y^3)] = (y^3-2x^3) + (2y^3-x^3) + (3x^3-3y^3) = 0 \\implies xyz^{1/3} = c_1$!",
+          "seeAlso": "m257-fm-14-02, m257-thm-06-01"
+        },
+        {
+          "id": "m257-fm-14-02",
+          "course": "M257",
+          "topicId": "m257-fm-14",
+          "topicTitle": "First-Order Linear PDEs (Lagrange's Method & Integral Surfaces)",
+          "title": "Integral Surface Passing Through a Given Curve (Cauchy Problem)",
+          "fullTitle": "Finding a Particular Integral Surface Satisfying a Curve Condition",
+          "examTag": "2024-25 Q6c · 2023-24 Q6c",
+          "copyText": "\\begin{aligned} \\text{General Solution:} &\\quad u(x,y,z) = c_1,\\qquad v(x,y,z) = c_2 \\\\ \\text{Curve } \\Gamma: &\\quad x = x(t),\\; y = y(t),\\; z = z(t) \\quad (\\text{or } g_1(x,y,z)=0,\\; g_2(x,y,z)=0) \\\\ \\text{Eliminate } t \\text{ (or } x,y,z\\text{):} &\\quad F(c_1, c_2) = 0 \\implies \\text{Surface: } F(u(x,y,z), v(x,y,z)) = 0 \\end{aligned}",
+          "keywords": "integral surface passes through curve circle line Cauchy problem eliminate parameter t Lagrange",
+          "rawLatex": "\\begin{aligned} \\text{General Solution:} &\\quad u(x,y,z) = c_1,\\qquad v(x,y,z) = c_2 \\\\ \\text{Curve } \\Gamma: &\\quad x = x(t),\\; y = y(t),\\; z = z(t) \\quad (\\text{or } g_1(x,y,z)=0,\\; g_2(x,y,z)=0) \\\\ \\text{Eliminate } t \\text{ (or } x,y,z\\text{):} &\\quad F(c_1, c_2) = 0 \\implies \\text{Surface: } F(u(x,y,z), v(x,y,z)) = 0 \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "A particular integral surface of $Pp + Qq = R$ passing through a space curve $\\Gamma$ is obtained by finding the algebraic relation $F(c_1, c_2) = 0$ forced by restricting the two Lagrange integrals $u = c_1, v = c_2$ onto $\\Gamma$.",
+          "useText": "Directly solves 2024-25 Q6c (parametric curve $x = t, y = 1, z = t^2$) and 2023-24 Q6c (implicit circle $z = 0, x^2 + y^2 = 2x$).",
+          "stepsSummary": "Cauchy Surface Extraction Steps",
+          "steps": [
+            "Solve Lagrange's auxiliary equations $\\frac{dx}{P} = \\frac{dy}{Q} = \\frac{dz}{R}$ to find two independent integrals $u(x,y,z) = c_1$ and $v(x,y,z) = c_2$.",
+            "Substitute the curve equations into $u = c_1$ and $v = c_2$.",
+            "Eliminate the curve parameter $t$ (or eliminate $x, y, z$ using $g_1 = 0, g_2 = 0$) to obtain a relation $F(c_1, c_2) = 0$ free of $x, y, z, t$.",
+            "Replace $c_1$ by $u(x,y,z)$ and $c_2$ by $v(x,y,z)$ to get the required surface."
+          ],
+          "note": "Check 2024-25 Q6c ($(y+zx)p + (x+yz)q = z^2 - 1$): $\\frac{dx+dy}{(x+y)(z+1)} = \\frac{dz}{(z-1)(z+1)}$ gives $\\frac{x+y}{z-1} = c_1$, and $\\frac{dx-dy}{(y-x)(1-z)} = \\frac{dz}{z^2-1}$ gives $(x-y)(z+1) = c_2$. Plugging $x=t, y=1, z=t^2$ yields $c_1 = \\frac{1}{t-1}$ and $c_2 = (t-1)(t^2+1)$, eliminating $t$ via $t = 1 + 1/c_1$.",
+          "seeAlso": "m257-fm-14-01, m257-thm-06-01"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-15",
+      "course": "M257",
+      "title": "First-Order Nonlinear PDEs (Charpit's Method & Standard Forms)",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-15-01",
+          "course": "M257",
+          "topicId": "m257-fm-15",
+          "topicTitle": "First-Order Nonlinear PDEs (Charpit's Method & Standard Forms)",
+          "title": "Charpit's Auxiliary Equations & Complete Integral Algorithm",
+          "fullTitle": "Charpit's General Method for First-Order Nonlinear PDEs $f(x,y,z,p,q) = 0$",
+          "examTag": "2024-25 Q6b · 2023-24 Q6b · 2022-23 Q6b · 2021-22 Q6c · 2020-21 Q6b · 2019-20 Q6b · 2018-19 Q6b",
+          "copyText": "\\begin{aligned} f(x, y, z, p, q) &= 0 \\\\ \\frac{dp}{f_x + p f_z} = \\frac{dq}{f_y + q f_z} &= \\frac{dz}{-p f_p - q f_q} = \\frac{dx}{-f_p} = \\frac{dy}{-f_q} \\\\ \\text{Integrate:} &\\quad dz = p(x,y,z,a)\\,dx + q(x,y,z,a)\\,dy \\implies F(x, y, z, a, b) = 0 \\end{aligned}",
+          "keywords": "Charpit method auxiliary equations nonlinear first order PDE complete integral dz=pdx+qdy",
+          "rawLatex": "\\begin{aligned} f(x, y, z, p, q) &= 0 \\\\ \\frac{dp}{f_x + p f_z} = \\frac{dq}{f_y + q f_z} &= \\frac{dz}{-p f_p - q f_q} = \\frac{dx}{-f_p} = \\frac{dy}{-f_q} \\\\ \\text{Integrate:} &\\quad dz = p(x,y,z,a)\\,dx + q(x,y,z,a)\\,dy \\implies F(x, y, z, a, b) = 0 \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Charpit's method finds one simpler relation $g(x,y,z,p,q) = a$ involving $p$ or $q$ from the five auxiliary ratios. Solving $f = 0$ and $g = a$ simultaneously for $p$ and $q$ makes $dz = p\\,dx + q\\,dy$ integrable, yielding a two-parameter Complete Integral $F(x,y,z,a,b) = 0$.",
+          "useText": "Scan the five denominators for zeros first! If $f_x + p f_z = 0$, then $dp = 0 \\implies p = a$ immediately (e.g., 2023-24 Q6b: $f = 2zx - px^2 - 2qxy + pq = 0$ has $f_y + q f_z = -2qx + 2qx = 0 \\implies q = a$!).",
+          "stepsSummary": "Charpit's Method Execution",
+          "steps": [
+            "Write $f(x, y, z, p, q) = 0$ and compute all five partial derivatives $f_x, f_y, f_z, f_p, f_q$.",
+            "Write Charpit's five auxiliary ratios and select the simplest integrable pair (always check if any denominator vanishes identically, giving $p = a$ or $q = a$).",
+            "Integrate that pair to obtain one relation involving $p$ or $q$ and constant $a$.",
+            "Solve this relation together with $f(x,y,z,p,q) = 0$ for $p$ and $q$ in terms of $x, y, z, a$.",
+            "Substitute $p, q$ into $dz = p\\,dx + q\\,dy$ and integrate (grouping exact differentials) to get the complete integral with constants $a, b$."
+          ],
+          "note": "Check 2024-25 Q6b & 2022-23 Q6b ($f = 2z + 2px + 2qy - yp^2 = 0$): $\\frac{dp}{4p} = \\frac{dy}{-2y} \\implies \\frac{dp}{2p} + \\frac{dy}{y} = 0 \\implies py^2 = a$. Solving for $q$ and integrating $2y\\,dz + 2z\\,dy = d(2ax/y) - d(a^2/(2y^2))$ gives the Complete Integral $2yz = \\frac{2ax}{y} - \\frac{a^2}{2y^2} + b$.",
+          "seeAlso": "m257-fm-15-02, m257-fm-15-03, m257-thm-06-02"
+        },
+        {
+          "id": "m257-fm-15-02",
+          "course": "M257",
+          "topicId": "m257-fm-15",
+          "topicTitle": "First-Order Nonlinear PDEs (Charpit's Method & Standard Forms)",
+          "title": "Standard Forms I-IV for First-Order Nonlinear PDEs",
+          "fullTitle": "Shortcut Standard Forms I, II, III, and IV (Clairaut) for Nonlinear First-Order PDEs",
+          "examTag": "2021-22 Q6b · 2018-19 Q6b",
+          "copyText": "\\begin{aligned} \\text{Form I } f(p, q) = 0: &\\quad z = ax + by + c \\quad \\text{with } f(a, b) = 0 \\\\ \\text{Form II } f(z, p, q) = 0: &\\quad u = x + ay \\implies p = \\frac{dz}{du},\\; q = a\\frac{dz}{du} \\implies f\\!\\left(z, \\frac{dz}{du}, a\\frac{dz}{du}\\right) = 0 \\\\ \\text{Form III } f_1(x, p) = f_2(y, q): &\\quad f_1(x, p) = f_2(y, q) = a \\implies dz = p(x,a)\\,dx + q(y,a)\\,dy \\\\ \\text{Form IV (Clairaut) } z = px + qy + f(p, q): &\\quad z = ax + by + f(a, b) \\end{aligned}",
+          "keywords": "standard forms Form I Form II Form III Form IV Clairaut PDE f(z,p,q)=0 complete integral",
+          "rawLatex": "\\begin{aligned} \\text{Form I } f(p, q) = 0: &\\quad z = ax + by + c \\quad \\text{with } f(a, b) = 0 \\\\ \\text{Form II } f(z, p, q) = 0: &\\quad u = x + ay \\implies p = \\frac{dz}{du},\\; q = a\\frac{dz}{du} \\implies f\\!\\left(z, \\frac{dz}{du}, a\\frac{dz}{du}\\right) = 0 \\\\ \\text{Form III } f_1(x, p) = f_2(y, q): &\\quad f_1(x, p) = f_2(y, q) = a \\implies dz = p(x,a)\\,dx + q(y,a)\\,dy \\\\ \\text{Form IV (Clairaut) } z = px + qy + f(p, q): &\\quad z = ax + by + f(a, b) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "When a first-order nonlinear PDE omits variables or separates cleanly (and Charpit's method is not explicitly mandated), Standard Forms I-IV produce the Complete Integral in half the time. Note that all four forms are special cases of Charpit's method.",
+          "useText": "Form II directly solves 2021-22 Q6b ($z^2(p^2 z^2 + q^2) = 1$) and 2018-19 Q6b ($z^2(p^2 + q^2 + 1) = 1$) since neither $x$ nor $y$ appears explicitly!",
+          "stepsSummary": "Applying Standard Form II ($f(z,p,q)=0$)",
+          "steps": [
+            "Confirm $x$ and $y$ do not appear explicitly in the PDE.",
+            "Set $u = x + ay$ so $p = \\frac{dz}{du}$ and $q = a\\frac{dz}{du}$.",
+            "Substitute into $f(z, p, q) = 0$ and solve for $\\frac{dz}{du}$ in terms of $z$ and $a$.",
+            "Separate variables and integrate to obtain $G(z, a) = u + b = x + ay + b$."
+          ],
+          "note": "Check 2021-22 Q6b ($z^2(p^2 z^2 + q^2) = 1$): with $u = x + ay$, $z^2(z^2 + a^2)(dz/du)^2 = 1 \\implies z\\sqrt{z^2 + a^2}\\,dz = \\pm du \\implies \\frac{1}{3}(z^2 + a^2)^{3/2} = \\pm(x + ay) + b$, i.e., $(z^2 + a^2)^3 = 9(x + ay + b)^2$.",
+          "seeAlso": "m257-fm-15-01, m257-fm-15-03, m257-thm-06-03"
+        },
+        {
+          "id": "m257-fm-15-03",
+          "course": "M257",
+          "topicId": "m257-fm-15",
+          "topicTitle": "First-Order Nonlinear PDEs (Charpit's Method & Standard Forms)",
+          "title": "Singular Integral & General Integral from a Complete Integral",
+          "fullTitle": "Extracting the Singular Integral and General Integral from $F(x,y,z,a,b) = 0$",
+          "examTag": "2024-25 Q6b · 2023-24 Q6b · 2022-23 Q6b · 2021-22 Q6b",
+          "copyText": "\\begin{aligned} \\text{Complete Integral:} &\\quad F(x, y, z, a, b) = 0 \\\\ \\text{Singular Integral:} &\\quad \\text{Eliminate } a, b \\text{ from } F = 0,\\; \\frac{\\partial F}{\\partial a} = 0,\\; \\frac{\\partial F}{\\partial b} = 0 \\\\ \\text{General Integral:} &\\quad \\text{Set } b = \\phi(a); \\text{ eliminate } a \\text{ from } F(x,y,z,a,\\phi(a)) = 0,\\; \\frac{\\partial F}{\\partial a} + \\phi'(a)\\frac{\\partial F}{\\partial b} = 0 \\end{aligned}",
+          "keywords": "singular integral general integral complete integral envelope partial derivative a b phi(a)",
+          "rawLatex": "\\begin{aligned} \\text{Complete Integral:} &\\quad F(x, y, z, a, b) = 0 \\\\ \\text{Singular Integral:} &\\quad \\text{Eliminate } a, b \\text{ from } F = 0,\\; \\frac{\\partial F}{\\partial a} = 0,\\; \\frac{\\partial F}{\\partial b} = 0 \\\\ \\text{General Integral:} &\\quad \\text{Set } b = \\phi(a); \\text{ eliminate } a \\text{ from } F(x,y,z,a,\\phi(a)) = 0,\\; \\frac{\\partial F}{\\partial a} + \\phi'(a)\\frac{\\partial F}{\\partial b} = 0 \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Given a Complete Integral $F(x,y,z,a,b) = 0$, the Singular Integral (if it exists) is the envelope of the 2-parameter family obtained by solving $F = F_a = F_b = 0$. The General Integral is obtained by putting $b = \\phi(a)$ (arbitrary function $\\phi$) and stating the two-equation eliminant system.",
+          "useText": "Exam questions (2024-25 Q6b, 2023-24 Q6b, 2022-23 Q6b, 2021-22 Q6b) routinely ask for complete, singular (if it exists), and general integrals — do not lose easy marks by stopping at the complete integral!",
+          "stepsSummary": "Singular & General Integral Steps",
+          "steps": [
+            "Write the Complete Integral in implicit form $F(x,y,z,a,b) = 0$.",
+            "Compute $\\frac{\\partial F}{\\partial a} = 0$ and $\\frac{\\partial F}{\\partial b} = 0$.",
+            "If these equations yield a contradiction (e.g., $1 = 0$), state explicitly that NO singular integral exists. Otherwise eliminate $a, b$ and CHECK that the candidate satisfies the original PDE!",
+            "For the General Integral, replace $b$ by $\\phi(a)$, differentiate with respect to $a$, and present the pair of equations defining the eliminant."
+          ],
+          "note": "CRITICAL CHECK: Eliminating $a, b$ from $F = F_a = F_b = 0$ can produce extraneous loci (like $z = 0$ in $(z^2 + a^2)^3 = 9(x+ay+b)^2$, which does NOT satisfy $z^2(p^2 z^2 + q^2) = 1$!). Always plug the candidate back into the original PDE to verify whether a true singular integral exists!",
+          "seeAlso": "m257-fm-15-01, m257-fm-15-02, m257-thm-06-03"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-16",
+      "course": "M257",
+      "title": "Higher-Order Linear PDEs with Constant Coefficients",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-16-01",
+          "course": "M257",
+          "topicId": "m257-fm-16",
+          "topicTitle": "Higher-Order Linear PDEs with Constant Coefficients",
+          "title": "Complementary Function of Homogeneous Linear PDEs",
+          "fullTitle": "Complementary Function Rules for Homogeneous Constant-Coefficient PDEs $F(D_x, D_y)z = 0$",
+          "examTag": "2024-25 Q7a · 2023-24 Q7a, Q7b · 2022-23 Q7a · 2021-22 Q7a · 2020-21 Q7a, Q7c · 2019-20 Q7a",
+          "copyText": "\\begin{aligned} F(D_x, D_y)z &= 0 \\implies \\text{Auxiliary Equation: } F(m, 1) = 0 \\\\ \\text{Distinct roots } m_1, m_2: &\\quad z_c = \\phi_1(y + m_1 x) + \\phi_2(y + m_2 x) \\\\ \\text{Repeated root } m \\text{ (mult. } r\\text{):} &\\quad z_c = \\phi_1(y + mx) + x\\phi_2(y + mx) + \\dots + x^{r-1}\\phi_r(y + mx) \\\\ \\text{Factor } (a D_x + b D_y): &\\quad z_c = \\phi(bx - ay) \\end{aligned}",
+          "keywords": "homogeneous linear PDE complementary function CF auxiliary equation F(m,1)=0 repeated roots phi(y+mx)",
+          "rawLatex": "\\begin{aligned} F(D_x, D_y)z &= 0 \\implies \\text{Auxiliary Equation: } F(m, 1) = 0 \\\\ \\text{Distinct roots } m_1, m_2: &\\quad z_c = \\phi_1(y + m_1 x) + \\phi_2(y + m_2 x) \\\\ \\text{Repeated root } m \\text{ (mult. } r\\text{):} &\\quad z_c = \\phi_1(y + mx) + x\\phi_2(y + mx) + \\dots + x^{r-1}\\phi_r(y + mx) \\\\ \\text{Factor } (a D_x + b D_y): &\\quad z_c = \\phi(bx - ay) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "A linear PDE $F(D_x, D_y)z = f(x,y)$ is homogeneous of order $n$ if every derivative term has total order $n$. Setting $D_x \\to m, D_y \\to 1$ gives $F(m, 1) = 0$, whose roots $m_i$ yield arbitrary functions $\\phi_i(y + m_i x)$.",
+          "useText": "For a factor $(a D_x + b D_y)$, write $\\phi(bx - ay)$ directly so fractions are avoided (e.g., 2022-23 Q7a: $(2D_x - D_y)^2 z = 0 \\implies z_c = \\phi_1(x + 2y) + x\\phi_2(x + 2y)$).",
+          "stepsSummary": "Homogeneous PDE CF Steps",
+          "steps": [
+            "Confirm every term in $F(D_x, D_y)$ has the same total order $n$.",
+            "Factor out any leading $D_y^k$ first (giving $\\phi_1(x) + y\\phi_2(x) + \\dots + y^{k-1}\\phi_k(x)$).",
+            "Solve $F(m, 1) = 0$ for all roots $m_1, \\dots, m_{n-k}$.",
+            "Write $\\phi_i(y + m_i x)$ for distinct roots and multiply by $1, x, \\dots, x^{r-1}$ for repeated roots of multiplicity $r$."
+          ],
+          "note": "Sign verification: for $(D_x - m D_y)z = 0$, $z = \\phi(y + mx)$ gives $z_x - m z_y = m\\phi' - m\\phi' = 0$. Never write $\\phi(y - mx)$ for root $+m$!",
+          "seeAlso": "m257-fm-16-02, m257-fm-16-03, m257-fm-16-04"
+        },
+        {
+          "id": "m257-fm-16-02",
+          "course": "M257",
+          "topicId": "m257-fm-16",
+          "topicTitle": "Higher-Order Linear PDEs with Constant Coefficients",
+          "title": "PI of Homogeneous PDEs ($e^{ax+by}$, Trig, Polynomial & Failure)",
+          "fullTitle": "Shortcut Particular Integral Rules for Homogeneous Linear PDEs",
+          "examTag": "2023-24 Q7a, Q7b · 2022-23 Q7a · 2021-22 Q7a · 2020-21 Q7a, Q7c · 2019-20 Q7a",
+          "copyText": "\\begin{aligned} \\frac{1}{F(D_x, D_y)} f(ax + by) &= \\frac{1}{F(a, b)} \\underbrace{\\int\\cdots\\int}_{n\\text{ times}} f(v)\\,dv^n \\Big|_{v = ax+by} \\quad (F(a,b) \\neq 0) \\\\ \\text{Failure } F = (b D_x - a D_y)^r \\Phi: &\\quad \\frac{1}{(b D_x - a D_y)^r} f(ax + by) = \\frac{x^r}{b^r r!} f(ax + by) \\\\ \\text{Polynomial } x^m y^n: &\\quad \\text{Expand } \\frac{1}{F(D_x, D_y)} \\text{ in } \\frac{D_y}{D_x} \\text{ (if } n \\le m\\text{) or } \\frac{D_x}{D_y} \\text{ (if } m < n\\text{)} \\end{aligned}",
+          "keywords": "particular integral homogeneous PDE e^(ax+by) sin(ax+by) cos(ax+by) x^m y^n failure case ln(x+2y)",
+          "rawLatex": "\\begin{aligned} \\frac{1}{F(D_x, D_y)} f(ax + by) &= \\frac{1}{F(a, b)} \\underbrace{\\int\\cdots\\int}_{n\\text{ times}} f(v)\\,dv^n \\Big|_{v = ax+by} \\quad (F(a,b) \\neq 0) \\\\ \\text{Failure } F = (b D_x - a D_y)^r \\Phi: &\\quad \\frac{1}{(b D_x - a D_y)^r} f(ax + by) = \\frac{x^r}{b^r r!} f(ax + by) \\\\ \\text{Polynomial } x^m y^n: &\\quad \\text{Expand } \\frac{1}{F(D_x, D_y)} \\text{ in } \\frac{D_y}{D_x} \\text{ (if } n \\le m\\text{) or } \\frac{D_x}{D_y} \\text{ (if } m < n\\text{)} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "For any function of a single linear combination $v = ax + by$ (such as $e^{ax+by}$, $\\sin(ax+by)$, $\\cos(ax+by)$, $\\ln(ax+by)$, or $(ax+by)^{1/2}$), substitute $D_x \\to a, D_y \\to b$ and integrate $f(v)$ $n$ times whenever $F(a,b) \\neq 0$. For $e^{ax+by}\\cos(cx+dy)$, shift $D_x \\to D_x + a, D_y \\to D_y + b$ first (2023-24 Q7b).",
+          "useText": "Check $F(a,b)$ first! In 2022-23 Q7a, $(2D_x - D_y)^2 z = \\ln(x + 2y)$ has $a = 1, b = 2$, so $2(1) - 2 = 0$ (full failure of multiplicity $r = 2$): the failure formula immediately gives $z_p = \\frac{x^2}{2^2 \\cdot 2!}\\ln(x+2y) = \\frac{x^2}{8}\\ln(x+2y)$ in ONE line!",
+          "stepsSummary": "Homogeneous PDE PI Rules",
+          "steps": [
+            "For $f(ax + by)$: compute $F(a, b)$. If non-zero, divide by $F(a,b)$ and integrate $f(v)$ $n$ times with respect to $v$, then set $v = ax + by$.",
+            "If $F(a,b) = 0$: factor out $(b D_x - a D_y)^r$, apply the non-vanishing factor $\\Phi(a,b)$ first, then apply $\\frac{x^r}{b^r r!}$.",
+            "For $e^{ax+by} V(x,y)$ (2023-24 Q7b): pull $e^{ax+by}$ left and shift $D_x \\to D_x + a$, $D_y \\to D_y + b$.",
+            "For $x^m y^n$ (2023-24 Q7a, 2021-22 Q7a): factor out $D_x^n$ (when $y$-power is smaller) and expand $[1 + \\psi(D_y/D_x)]^{-1}$ up to $(D_y/D_x)^n$, applying $D_y$ before integrating in $x$."
+          ],
+         "note": "In 2023-24 Q7a / 2021-22 Q7a, for $\\frac{1}{D_x^2 - D_x D_y - 2D_y^2}(12x^2 + 2xy)$, factor out $D_x^2$ so $\\frac{1}{D_x^2}[1 - (D_y/D_x + 2D_y^2/D_x^2)]^{-1}$ only needs up to the $D_y$ term since $y$ has degree 1!",
+          "seeAlso": "m257-fm-16-01, m257-fm-16-03, m257-fm-16-04"
+        },
+        {
+          "id": "m257-fm-16-03",
+          "course": "M257",
+          "topicId": "m257-fm-16",
+          "topicTitle": "Higher-Order Linear PDEs with Constant Coefficients",
+          "title": "General Integration Method for Homogeneous PDEs (Arbitrary RHS)",
+          "fullTitle": "General Factor-by-Factor Integration Formula for Arbitrary $f(x, y)$",
+          "examTag": "2024-25 Q7a · 2022-23 Q7a",
+          "copyText": "\\frac{1}{D_x - m D_y}\\, f(x, y) = \\left[\\int f(x, c - mx)\\,dx\\right]_{c \\,=\\, y + mx}",
+          "keywords": "general method arbitrary RHS homogeneous PDE (y-1)e^x y cos x factor integration c-mx",
+          "rawLatex": "\\frac{1}{D_x - m D_y}\\, f(x, y) = \\left[\\int f(x, c - mx)\\,dx\\right]_{c \\,=\\, y + mx}",
+          "fmmDisplayMode": true,
+          "bodyText": "Whenever the RHS $f(x,y)$ is not a standard exponential, polynomial, or function of $ax + by$ (such as $(y-1)e^x$ in 2024-25 Q7a, or $y\\cos x$), factor $F(D_x, D_y)$ into linear operators $(D_x - m_i D_y)$ and apply the general integration formula one factor at a time.",
+          "useText": "Works for EVERY RHS $f(x,y)$, including failure cases! Note that for $(y-1)e^x$, you can also use the exponential shift $e^x \\frac{1}{F(D_x+1, D_y)}(y - 1)$ as a fast double-check!",
+          "stepsSummary": "Factor-by-Factor Integration Steps",
+          "steps": [
+            "Factor $F(D_x, D_y) = (D_x - m_1 D_y)(D_x - m_2 D_y)\\cdots(D_x - m_n D_y)$.",
+            "For the rightmost factor $(D_x - m_n D_y)$, replace $y$ by $c - m_n x$ inside $f(x, y)$.",
+            "Integrate with respect to $x$ treating $c$ as a constant (no $+C$ needed for PI).",
+            "Replace $c$ back by $y + m_n x$, then repeat sequentially for each remaining factor to the left."
+          ],
+          "note": "Check the sign carefully: for $(D_x - m D_y)$, substitute $y = c - mx$ BEFORE integrating, and replace $c = y + mx$ AFTER integrating. For $(D_x + m D_y)$, $m$ is negative, so substitute $y = c + mx$ and replace $c = y - mx$.",
+          "seeAlso": "m257-fm-16-01, m257-fm-16-02"
+        },
+        {
+          "id": "m257-fm-16-04",
+          "course": "M257",
+          "topicId": "m257-fm-16",
+          "topicTitle": "Higher-Order Linear PDEs with Constant Coefficients",
+          "title": "Reducible & Irreducible Non-Homogeneous Linear PDEs",
+          "fullTitle": "CF and PI Formulas for Reducible and Irreducible Non-Homogeneous Constant-Coefficient PDEs",
+          "examTag": "2024-25 Q7b · 2023-24 Q7c, Q8a · 2022-23 Q8a · 2021-22 Q7b · 2018-19 Q7a",
+          "copyText": "\\begin{aligned} \\text{Reducible factor } (a D_x + b D_y + c): &\\quad z_c = e^{-(c/a)x}\\phi(bx - ay) \\quad (a \\neq 0) \\\\ \\text{Repeated } (a D_x + b D_y + c)^r: &\\quad z_c = e^{-(c/a)x}\\!\\left[\\phi_1(bx - ay) + x\\phi_2(bx - ay) + \\dots + x^{r-1}\\phi_r(bx - ay)\\right] \\\\ \\text{Irreducible } F(D_x, D_y)z = 0: &\\quad z_c = \\sum_i A_i e^{h_i x + k_i y} \\quad \\text{where } F(h_i, k_i) = 0 \\\\ \\text{Shift PI:} &\\quad \\frac{1}{F(D_x, D_y)}\\!\\left[e^{ax+by} V(x,y)\\right] = e^{ax+by}\\frac{1}{F(D_x + a, D_y + b)} V(x,y) \\end{aligned}",
+          "keywords": "non-homogeneous linear PDE reducible irreducible CF PI exponential shift 2cos^2(x+y) e^(x+y)sin(x+y)",
+          "rawLatex": "\\begin{aligned} \\text{Reducible factor } (a D_x + b D_y + c): &\\quad z_c = e^{-(c/a)x}\\phi(bx - ay) \\quad (a \\neq 0) \\\\ \\text{Repeated } (a D_x + b D_y + c)^r: &\\quad z_c = e^{-(c/a)x}\\!\\left[\\phi_1(bx - ay) + x\\phi_2(bx - ay) + \\dots + x^{r-1}\\phi_r(bx - ay)\\right] \\\\ \\text{Irreducible } F(D_x, D_y)z = 0: &\\quad z_c = \\sum_i A_i e^{h_i x + k_i y} \\quad \\text{where } F(h_i, k_i) = 0 \\\\ \\text{Shift PI:} &\\quad \\frac{1}{F(D_x, D_y)}\\!\\left[e^{ax+by} V(x,y)\\right] = e^{ax+by}\\frac{1}{F(D_x + a, D_y + b)} V(x,y) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "A non-homogeneous constant-coefficient PDE mixes derivative orders (e.g., 2nd-order, 1st-order, and 0th-order terms). If $F(D_x, D_y)$ factors into linear factors $(aD_x + bD_y + c)$, it is reducible; otherwise it is irreducible and its CF is written as a sum of exponentials with $F(h_i, k_i) = 0$.",
+          "useText": "Covers BOTH reducible exams (2023-24 Q7c, Q8a; 2022-23 Q8a; 2021-22 Q7b) and irreducible exams (2024-25 Q7b: $(3D_x^2 - 2D_y^2 + D_x - 1)z = 4e^{x+y}\\sin(x+y)$). Always simplify $2\\cos^2(x+y) = 1 + \\cos(2x+2y)$ before finding PI (2023-24 Q7c)!",
+          "stepsSummary": "Non-Homogeneous Constant-Coeff PDE Steps",
+          "steps": [
+            "Attempt to factor $F(D_x, D_y)$ into linear factors $(a_i D_x + b_i D_y + c_i)$ (group highest-order homogeneous terms first to spot candidate factors).",
+            "Write $z_c$ using the reducible formula (or $z_c = \\sum A_i e^{h_i x + k_i y}$ with $F(h_i, k_i) = 0$ if irreducible).",
+            "For PI of $e^{ax+by}$: substitute $D_x = a, D_y = b$; for $e^{ax+by}V(x,y)$: shift $D_x \\to D_x + a, D_y \\to D_y + b$.",
+            "For $\\sin(ax+by)$ or $\\cos(ax+by)$: replace $D_x^2 \\to -a^2, D_x D_y \\to -ab, D_y^2 \\to -b^2$, then rationalize any leftover linear $(p D_x + q D_y + r)$ by multiplying top and bottom by $(p D_x + q D_y - r)$."
+          ],
+          "note": "Check 2024-25 Q7b: $3D_x^2 - 2D_y^2 + D_x - 1$ is irreducible ($3h^2 - 2k^2 + h - 1 = 0$). Shifting $e^{x+y}$ gives $3D_x^2 - 2D_y^2 + 7D_x - 4D_y + 1$; replacing $D_x^2 = D_y^2 = -1$ leaves $\\frac{4}{7D_x - 4D_y}\\sin(x+y) = -\\frac{4}{3}\\cos(x+y)$, so $z_p = -\\frac{4}{3}e^{x+y}\\cos(x+y)$.",
+          "seeAlso": "m257-fm-16-01, m257-fm-16-02"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-17",
+      "course": "M257",
+      "title": "Cauchy-Euler (Variable-Coefficient) Higher-Order PDEs",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-17-01",
+          "course": "M257",
+          "topicId": "m257-fm-17",
+          "topicTitle": "Cauchy-Euler (Variable-Coefficient) Higher-Order PDEs",
+          "title": "Cauchy-Euler PDE Reduction ($x = e^u, y = e^v$)",
+          "fullTitle": "Transformation of Variable-Coefficient Cauchy-Euler PDEs to Constant Coefficients",
+          "examTag": "2024-25 Q7c · 2023-24 Q8b · 2022-23 Q7b · 2021-22 Q7c · 2020-21 Q7b · 2019-20 Q7b · 2018-19 Q7b",
+          "copyText": "\\begin{aligned} x = e^u \\iff u = \\ln x, &\\qquad y = e^v \\iff v = \\ln y, \\qquad D_u = \\frac{\\partial}{\\partial u},\\; D_v = \\frac{\\partial}{\\partial v} \\\\ x D_x = D_u, &\\qquad y D_y = D_v, \\qquad xy D_x D_y = D_u D_v \\\\ x^2 D_x^2 = D_u(D_u - 1), &\\qquad y^2 D_y^2 = D_v(D_v - 1) \\\\ \\text{Shortcut:} &\\quad x^2 D_x^2 + x D_x = D_u^2, \\qquad y^2 D_y^2 + y D_y = D_v^2 \\end{aligned}",
+          "keywords": "Cauchy Euler PDE variable coefficient x=e^u y=e^v log x ln(y/x) constant coefficients",
+          "rawLatex": "\\begin{aligned} x = e^u \\iff u = \\ln x, &\\qquad y = e^v \\iff v = \\ln y, \\qquad D_u = \\frac{\\partial}{\\partial u},\\; D_v = \\frac{\\partial}{\\partial v} \\\\ x D_x = D_u, &\\qquad y D_y = D_v, \\qquad xy D_x D_y = D_u D_v \\\\ x^2 D_x^2 = D_u(D_u - 1), &\\qquad y^2 D_y^2 = D_v(D_v - 1) \\\\ \\text{Shortcut:} &\\quad x^2 D_x^2 + x D_x = D_u^2, \\qquad y^2 D_y^2 + y D_y = D_v^2 \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "A variable-coefficient PDE where every derivative $\\frac{\\partial^{j+k} z}{\\partial x^j \\partial y^k}$ is multiplied by $x^j y^k$ reduces via $x = e^u, y = e^v$ to a linear constant-coefficient PDE in $(u, v)$.",
+          "useText": "Tested 5/5 in the last 5 exams! Watch how the RHS transforms cleanly: $\\log(y/x) \\to v - u$ (2024-25 Q7c), $\\ln x \\to u$ (2020-21 Q7b), and $x^2 y\\sin(\\log x^2) \\to e^{2u+v}\\sin(2u)$ (2023-24 Q8b, 2022-23 Q7b, 2021-22 Q7c).",
+          "stepsSummary": "Cauchy-Euler PDE Solution Steps",
+          "steps": [
+            "Substitute $x = e^u, y = e^v$ and replace $x D_x \\to D_u$, $y D_y \\to D_v$, $x^2 D_x^2 \\to D_u(D_u - 1)$, $xy D_x D_y \\to D_u D_v$, $y^2 D_y^2 \\to D_v(D_v - 1)$.",
+            "Simplify the constant-coefficient operator $F(D_u, D_v)$ (check carefully whether the resulting PDE is homogeneous or reducible non-homogeneous!).",
+            "Find $z_c(u, v)$ and $z_p(u, v)$ using constant-coefficient PDE methods.",
+            "Back-substitute $u = \\ln x, v = \\ln y$ (simplifying $e^{mu+nv} = x^m y^n$ and $\\phi(v + m u) = \\phi(\\ln(y x^m))$ or $\\Phi(y x^m)$)."
+          ],
+          "note": "Check signs on linear terms! In 2024-25 Q7c, $(x^2 D_x^2 - xy D_x D_y - 2y^2 D_y^2 + xD_x - 2yD_y)z$ becomes $[D_u^2 - D_u D_v - 2D_v^2]z = (D_u - 2D_v)(D_u + D_v)z = v - u$ (purely homogeneous!). In 2023-24 Q8b, $[D_u^2 - 2D_u D_v - 3D_v^2]z = (D_u - 3D_v)(D_u + D_v)z = e^{2u+v}\\sin(2u)$.",
+          "seeAlso": "m257-fm-16-01, m257-fm-16-02, m257-fm-16-04"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-18",
+      "course": "M257",
+      "title": "Separation of Variables & Fourier Half-Range Series",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-18-01",
+          "course": "M257",
+          "topicId": "m257-fm-18",
+          "topicTitle": "Separation of Variables & Fourier Half-Range Series",
+          "title": "Separation of Variables for First-Order Linear PDEs",
+          "fullTitle": "Product Method (Separation of Variables) for First-Order Linear PDEs with Superposed ICs",
+          "examTag": "2021-22 Q8a · 2020-21 Q8a",
+          "copyText": "\\begin{aligned} a\\frac{\\partial u}{\\partial x} + b\\frac{\\partial u}{\\partial y} &= c u, \\qquad u(x,y) = X(x)Y(y) \\\\ a\\frac{X'}{X} - c &= -b\\frac{Y'}{Y} = k \\implies u(x,y) = C\\, e^{\\frac{k+c}{a}x - \\frac{k}{b}y} \\\\ \\text{Superposition:} &\\quad u(0,y) = \\sum_j C_j e^{\\alpha_j y} \\implies u(x,y) = \\sum_j C_j e^{\\frac{c - b\\alpha_j}{a}x + \\alpha_j y} \\end{aligned}",
+          "keywords": "separation of variables first order PDE product method superposition initial condition 4u_x+u_y=3u",
+          "rawLatex": "\\begin{aligned} a\\frac{\\partial u}{\\partial x} + b\\frac{\\partial u}{\\partial y} &= c u, \\qquad u(x,y) = X(x)Y(y) \\\\ a\\frac{X'}{X} - c &= -b\\frac{Y'}{Y} = k \\implies u(x,y) = C\\, e^{\\frac{k+c}{a}x - \\frac{k}{b}y} \\\\ \\text{Superposition:} &\\quad u(0,y) = \\sum_j C_j e^{\\alpha_j y} \\implies u(x,y) = \\sum_j C_j e^{\\frac{c - b\\alpha_j}{a}x + \\alpha_j y} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Assuming $u(x,y) = X(x)Y(y)$ decouples a first-order linear homogeneous PDE into two first-order ODEs linked by a separation constant $k$. Because the PDE is linear, any sum of separated solutions with different constants $k_j$ is also a solution.",
+          "useText": "Directly solves 2020-21 Q8a ($u_x = 2u_t + u, u(x,0) = 6e^{-3x}$, single term) and 2021-22 Q8a ($4u_x + u_y = 3u, u(0,y) = 3e^{-y} - 5e^{-5y}$, two superposed terms!).",
+          "stepsSummary": "First-Order Separation of Variables Steps",
+          "steps": [
+            "Substitute $u(x,y) = X(x)Y(y)$ and divide through by $X(x)Y(y)$.",
+            "Isolate all $x$-terms on one side and all $y$-terms (or $t$-terms) on the other, equating both to separation constant $k$.",
+            "Solve both first-order ODEs to get $X(x) = C_1 e^{\\beta x}$ and $Y(y) = C_2 e^{\\alpha y}$, combining $C = C_1 C_2$.",
+            "Match the boundary/initial condition term-by-term (superposing multiple $(C_j, k_j)$ pairs if the IC is a sum of exponentials)."
+          ],
+          "note": "Check 2021-22 Q8a ($4u_x + u_y = 3u$): $u = C e^{\\frac{3 - \\alpha}{4}x + \\alpha y}$. Matching $u(0,y) = 3e^{-y} - 5e^{-5y}$ gives $\\alpha_1 = -1 \\implies \\frac{3-(-1)}{4} = 1$ and $\\alpha_2 = -5 \\implies \\frac{3-(-5)}{4} = 2$, so $u(x,y) = 3e^{x - y} - 5e^{2x - 5y}$.",
+          "seeAlso": "m257-fm-18-02, m257-fm-19-01, m257-fm-20-01"
+        },
+        {
+          "id": "m257-fm-18-02",
+          "course": "M257",
+          "topicId": "m257-fm-18",
+          "topicTitle": "Separation of Variables & Fourier Half-Range Series",
+          "title": "Half-Range Fourier Sine Series & Tabular Integration Reference",
+          "fullTitle": "Fourier Half-Range Sine Expansion and Fast Integration-by-Parts Identities on $[0, L]$",
+          "examTag": "2024-25 Q8a, Q8b · 2022-23 Q8b · 2021-22 Q8b · 2020-21 Q8b · 2018-19 Q8",
+          "copyText": "\\begin{aligned} f(x) &= \\sum_{n=1}^{\\infty} b_n \\sin\\!\\left(\\frac{n\\pi x}{L}\\right), \\qquad b_n = \\frac{2}{L}\\int_0^L f(x)\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\\,dx \\\\ \\int u v\\,dx &= u v_1 - u' v_2 + u'' v_3 - \\dots \\qquad (v_1 = \\int v\\,dx,\\; v_2 = \\int v_1\\,dx,\\; \\dots) \\\\ \\cos(n\\pi) &= (-1)^n, \\qquad \\sin(n\\pi) = 0, \\qquad 1 - (-1)^n = \\begin{cases} 2 & n \\text{ odd} \\\\ 0 & n \\text{ even} \\end{cases} \\end{aligned}",
+          "keywords": "Fourier half range sine series bn coefficient tabular integration by parts Bernoulli formula cos(n pi)",
+          "rawLatex": "\\begin{aligned} f(x) &= \\sum_{n=1}^{\\infty} b_n \\sin\\!\\left(\\frac{n\\pi x}{L}\\right), \\qquad b_n = \\frac{2}{L}\\int_0^L f(x)\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\\,dx \\\\ \\int u v\\,dx &= u v_1 - u' v_2 + u'' v_3 - \\dots \\qquad (v_1 = \\int v\\,dx,\\; v_2 = \\int v_1\\,dx,\\; \\dots) \\\\ \\cos(n\\pi) &= (-1)^n, \\qquad \\sin(n\\pi) = 0, \\qquad 1 - (-1)^n = \\begin{cases} 2 & n \\text{ odd} \\\\ 0 & n \\text{ even} \\end{cases} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Every Wave and Heat equation BVP with zero Dirichlet endpoints $u(0,t) = u(L,t) = 0$ requires expanding the initial profile $f(x)$ (and velocity $g(x)$) in a half-range Fourier sine series on $[0, L]$. Bernoulli's generalized integration-by-parts rule evaluates polynomial-times-sine integrals without sign slips.",
+          "useText": "Memorize these recurring integrals with $k = \\frac{n\\pi}{L}$: $\\int_0^L \\sin(kx)\\,dx = \\frac{1 - (-1)^n}{k}$, $\\int_0^L x\\sin(kx)\\,dx = -\\frac{L(-1)^n}{k}$, and $\\int_0^L x(x - L)\\sin(kx)\\,dx = -\\frac{2[1 - (-1)^n]}{k^3}$.",
+          "stepsSummary": "Fast Coefficient Evaluation",
+          "steps": [
+            "Set $k = \\frac{n\\pi}{L}$ so $\\sin(kL) = \\sin(n\\pi) = 0$ and $\\cos(kL) = \\cos(n\\pi) = (-1)^n$.",
+            "Apply tabular integration with $u = \\text{polynomial}$ and $v = \\sin(kx)$: $v_1 = -\\frac{\\cos kx}{k}$, $v_2 = -\\frac{\\sin kx}{k^2}$, $v_3 = +\\frac{\\cos kx}{k^3}$.",
+            "Evaluate at $x = L$ and $x = 0$, dropping all $\\sin(n\\pi)$ and $\\sin(0)$ terms.",
+            "Simplify using $1 - (-1)^n$ (retains odd $n = 1, 3, 5, \\dots$) or $1 + (-1)^n$ (retains even $n = 2, 4, 6, \\dots$)."
+          ],
+          "note": "Sign check for $x(x-2)$ on $[0, 2]$ (2024-25 Q8b): since $x(x-2) \\le 0$ on $[0,2]$ while $\\sin(\\pi x/2) \\ge 0$, the fundamental coefficient $A_1$ MUST be NEGATIVE ($A_n = -\\frac{16[1 - (-1)^n]}{n^3 \\pi^3}$)! Always sanity-check the sign of $n = 1$!",
+          "seeAlso": "m257-fm-19-01, m257-fm-19-02, m257-fm-20-01, m257-fm-20-02"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-19",
+      "course": "M257",
+      "title": "One-Dimensional Wave Equation (Vibrating String)",
+      "freqBadge": "3/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-19-01",
+          "course": "M257",
+          "topicId": "m257-fm-19",
+          "topicTitle": "One-Dimensional Wave Equation (Vibrating String)",
+          "title": "1D Wave Equation — General Solution (Non-Zero Displacement & Velocity)",
+          "fullTitle": "One-Dimensional Wave Equation with Fixed Ends and General Initial Conditions",
+          "examTag": "2024-25 Q8b · 2020-21 Q8b · 2018-19 Q8",
+          "copyText": "\\begin{aligned} \\frac{\\partial^2 u}{\\partial t^2} &= c^2 \\frac{\\partial^2 u}{\\partial x^2}, \\qquad u(0,t) = u(L,t) = 0, \\qquad u(x,0) = f(x),\\; u_t(x,0) = g(x) \\\\ u(x,t) &= \\sum_{n=1}^{\\infty} \\left[A_n \\cos\\!\\left(\\frac{n\\pi c t}{L}\\right) + B_n \\sin\\!\\left(\\frac{n\\pi c t}{L}\\right)\\right] \\sin\\!\\left(\\frac{n\\pi x}{L}\\right) \\\\ A_n &= \\frac{2}{L}\\int_0^L f(x)\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\\,dx, \\qquad B_n = \\frac{2}{n\\pi c}\\int_0^L g(x)\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\\,dx \\end{aligned}",
+          "keywords": "wave equation vibrating string fixed ends initial velocity initial displacement An Bn separation of variables",
+          "rawLatex": "\\begin{aligned} \\frac{\\partial^2 u}{\\partial t^2} &= c^2 \\frac{\\partial^2 u}{\\partial x^2}, \\qquad u(0,t) = u(L,t) = 0, \\qquad u(x,0) = f(x),\\; u_t(x,0) = g(x) \\\\ u(x,t) &= \\sum_{n=1}^{\\infty} \\left[A_n \\cos\\!\\left(\\frac{n\\pi c t}{L}\\right) + B_n \\sin\\!\\left(\\frac{n\\pi c t}{L}\\right)\\right] \\sin\\!\\left(\\frac{n\\pi x}{L}\\right) \\\\ A_n &= \\frac{2}{L}\\int_0^L f(x)\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\\,dx, \\qquad B_n = \\frac{2}{n\\pi c}\\int_0^L g(x)\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\\,dx \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Here $L$ is the string length, $c = \\sqrt{T/\\rho}$ is wave speed, $f(x)$ is initial deflection, and $g(x)$ is initial velocity. Notice that $B_n$ has $\\frac{2}{n\\pi c}$ (independent of $L$!) because differentiating $\\sin\\left(\\frac{n\\pi c t}{L}\\right)$ brings down $\\frac{n\\pi c}{L}$, which cancels the $L$ in $\\frac{2}{L}$.",
+          "useText": "Directly covers 2024-25 Q8b ($c = 3, L = 2, f(x) = x(x-2), g(x) = 1$) and 2020-21 Q8b (symbolic $f(x) = \\phi(x), g(x) = \\psi(x)$). Always show the full separation-of-variables derivation (checking $\\lambda > 0, = 0, < 0$) when worth 20 marks!",
+          "stepsSummary": "Wave Equation BVP Workflow",
+          "steps": [
+            "Substitute $u(x,t) = X(x)T(t)$ to get $\\frac{X''}{X} = \\frac{T''}{c^2 T} = -p^2$ (showing $k \\ge 0$ gives only the trivial solution under $u(0,t) = u(L,t) = 0$).",
+            "Apply $X(0) = 0$ and $X(L) = 0$ to obtain eigenvalues $p_n = \\frac{n\\pi}{L}$ and eigenfunctions $\\sin\\left(\\frac{n\\pi x}{L}\\right)$.",
+            "Superpose all $n \\ge 1$ modes to form $u(x,t) = \\sum_{n=1}^\\infty [A_n \\cos(\\frac{n\\pi c t}{L}) + B_n \\sin(\\frac{n\\pi c t}{L})]\\sin(\\frac{n\\pi x}{L})$.",
+            "Evaluate $A_n$ from $u(x,0) = f(x)$ and $B_n$ from $u_t(x,0) = g(x)$ using Fourier sine orthogonality."
+          ],
+          "note": "Check 2024-25 Q8b ($c=3, L=2, f(x)=x(x-2), g(x)=1$): $A_n = -\\frac{16[1-(-1)^n]}{n^3\\pi^3}$ and $B_n = \\frac{2}{3n\\pi}\\int_0^2 \\sin(\\frac{n\\pi x}{2})\\,dx = \\frac{4[1-(-1)^n]}{3n^2\\pi^2}$ (both vanish for even $n$!).",
+          "seeAlso": "m257-fm-19-02, m257-fm-18-02, m257-thm-07-01"
+        },
+        {
+          "id": "m257-fm-19-02",
+          "course": "M257",
+          "topicId": "m257-fm-19",
+          "topicTitle": "One-Dimensional Wave Equation (Vibrating String)",
+          "title": "1D Wave Equation — Finite-Sine & Triangular Deflection Workflows",
+          "fullTitle": "Zero-Velocity Vibrating String: Plucked Triangular Deflection and Finite-Sine Initial Data",
+          "examTag": "2022-23 Q8b · 2019-20 Q8",
+          "copyText": "\\begin{aligned} u_t(x,0) = 0 \\implies B_n = 0, &\\qquad u(x,t) = \\sum_{n=1}^{\\infty} A_n \\cos\\!\\left(\\frac{n\\pi c t}{L}\\right) \\sin\\!\\left(\\frac{n\\pi x}{L}\\right) \\\\ \\text{Triangular } u(x,0) = \\begin{cases} \\frac{2h}{L}x & 0 < x < L/2 \\\\ \\frac{2h}{L}(L-x) & L/2 < x < L \\end{cases} &\\implies A_n = \\frac{8h}{n^2 \\pi^2}\\sin\\!\\left(\\frac{n\\pi}{2}\\right) \\\\ \\text{Finite Sine } u(x,0) = \\sum_{k} \\alpha_k \\sin\\!\\left(\\frac{k\\pi x}{L}\\right) &\\implies u(x,t) = \\sum_{k} \\alpha_k \\cos\\!\\left(\\frac{k\\pi c t}{L}\\right) \\sin\\!\\left(\\frac{k\\pi x}{L}\\right) \\end{aligned}",
+          "keywords": "wave equation plucked string triangular deflection zero initial velocity finite sine series superposition",
+          "rawLatex": "\\begin{aligned} u_t(x,0) = 0 \\implies B_n = 0, &\\qquad u(x,t) = \\sum_{n=1}^{\\infty} A_n \\cos\\!\\left(\\frac{n\\pi c t}{L}\\right) \\sin\\!\\left(\\frac{n\\pi x}{L}\\right) \\\\ \\text{Triangular } u(x,0) = \\begin{cases} \\frac{2h}{L}x & 0 < x < L/2 \\\\ \\frac{2h}{L}(L-x) & L/2 < x < L \\end{cases} &\\implies A_n = \\frac{8h}{n^2 \\pi^2}\\sin\\!\\left(\\frac{n\\pi}{2}\\right) \\\\ \\text{Finite Sine } u(x,0) = \\sum_{k} \\alpha_k \\sin\\!\\left(\\frac{k\\pi x}{L}\\right) &\\implies u(x,t) = \\sum_{k} \\alpha_k \\cos\\!\\left(\\frac{k\\pi c t}{L}\\right) \\sin\\!\\left(\\frac{k\\pi x}{L}\\right) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "When the string is released from rest ($u_t(x,0) = 0$), all $B_n = 0$. For a symmetric plucked triangular profile of midpoint height $h$, splitting the $A_n$ integral at $x = L/2$ cancels the $\\cos(n\\pi/2)$ terms cleanly, leaving only odd harmonics ($n = 1, 3, 5, \\dots$). For a finite sum of sines, equate coefficients directly by orthogonality.",
+          "useText": "Directly solves 2022-23 Q8b ($L = 2, c = 1, h = 1 \\implies A_n = \\frac{8}{n^2\\pi^2}\\sin\\frac{n\\pi}{2}$) and 2019-20 Q8 ($L = \\pi, c = 1, u(x,0) = \\sin x - \\frac{1}{2}\\sin 2x \\implies u(x,t) = \\cos t\\sin x - \\frac{1}{2}\\cos 2t\\sin 2x$).",
+          "stepsSummary": "Triangular & Finite-Sine Wave Steps",
+          "steps": [
+            "Derive the separated series $u(x,t) = \\sum_{n=1}^{\\infty} [A_n\\cos(\\frac{n\\pi c t}{L}) + B_n\\sin(\\frac{n\\pi c t}{L})]\\sin(\\frac{n\\pi x}{L})$.",
+            "Apply $u_t(x,0) = 0$ to prove $B_n = 0$ for every $n \\ge 1$.",
+            "If $u(x,0)$ is piecewise triangular on $[0, L/2]$ and $[L/2, L]$, split $A_n = \\frac{2}{L}(\\int_0^{L/2} + \\int_{L/2}^L)$ and integrate by parts.",
+            "If $u(x,0)$ is a finite sine sum (or $\\sin^3(\\pi x/L) = \\frac{3}{4}\\sin(\\pi x/L) - \\frac{1}{4}\\sin(3\\pi x/L)$), read off the non-zero $A_n$ directly without integrating."
+          ],
+          "note": "Because $\\sin(n\\pi/2) = 0$ for even $n$ and $(-1)^{(n-1)/2}$ for odd $n$, all even harmonics vanish in a midpoint-plucked string.",
+          "seeAlso": "m257-fm-19-01, m257-fm-18-02, m257-thm-07-01"
+        }
+      ]
+    },
+    {
+      "id": "m257-fm-20",
+      "course": "M257",
+      "title": "One-Dimensional Heat Conduction Equation",
+      "freqBadge": "3/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-fm-20-01",
+          "course": "M257",
+          "topicId": "m257-fm-20",
+          "topicTitle": "One-Dimensional Heat Conduction Equation",
+          "title": "1D Heat Equation with Homogeneous (Zero) Boundary Conditions",
+          "fullTitle": "One-Dimensional Heat Conduction Equation with Zero End Temperatures",
+          "examTag": "2023-24 Q8c",
+          "copyText": "\\begin{aligned} \\frac{\\partial u}{\\partial t} &= c^2 \\frac{\\partial^2 u}{\\partial x^2}, \\qquad u(0,t) = u(L,t) = 0, \\qquad u(x,0) = f(x) \\\\ u(x,t) &= \\sum_{n=1}^{\\infty} b_n \\sin\\!\\left(\\frac{n\\pi x}{L}\\right) e^{-\\left(\\frac{n\\pi c}{L}\\right)^2 t}, \\qquad b_n = \\frac{2}{L}\\int_0^L f(x)\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\\,dx \\end{aligned}",
+          "keywords": "heat conduction equation diffusion zero boundary conditions thermal diffusivity finite sine exponential decay",
+          "rawLatex": "\\begin{aligned} \\frac{\\partial u}{\\partial t} &= c^2 \\frac{\\partial^2 u}{\\partial x^2}, \\qquad u(0,t) = u(L,t) = 0, \\qquad u(x,0) = f(x) \\\\ u(x,t) &= \\sum_{n=1}^{\\infty} b_n \\sin\\!\\left(\\frac{n\\pi x}{L}\\right) e^{-\\left(\\frac{n\\pi c}{L}\\right)^2 t}, \\qquad b_n = \\frac{2}{L}\\int_0^L f(x)\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\\,dx \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Here $u(x,t)$ is temperature along a laterally insulated bar of length $L$, and $c^2$ is thermal diffusivity. Under zero end temperatures, each spatial mode $\\sin(\\frac{n\\pi x}{L})$ decays exponentially in time at rate $(n\\pi c/L)^2$.",
+          "useText": "Watch how the PDE is written! In 2023-24 Q8c, the PDE is given as $u_{xx} = 4 u_t$, which means $u_t = \\frac{1}{4} u_{xx}$, so $c^2 = \\frac{1}{4}$ (NOT $c^2 = 4$!).",
+          "stepsSummary": "Homogeneous Heat Equation Steps",
+          "steps": [
+            "Rewrite the PDE in standard form $u_t = c^2 u_{xx}$ to identify $c^2$ accurately.",
+            "Separate $u(x,t) = X(x)T(t)$ to obtain $\\frac{X''}{X} = \\frac{T'}{c^2 T} = -p^2$, rejecting $k \\ge 0$ by boundary/boundedness conditions.",
+            "Apply $X(0) = X(L) = 0$ to find $p_n = \\frac{n\\pi}{L}$ and build the series $u(x,t) = \\sum_{n=1}^{\\infty} b_n \\sin(\\frac{n\\pi x}{L}) e^{-c^2 p_n^2 t}$.",
+            "Match $u(x,0) = f(x)$ either directly (for finite sine sums) or via the Fourier sine integral for $b_n$."
+          ],
+          "note": "Check 2023-24 Q8c ($L = 2, c^2 = 1/4, u(x,0) = 2\\sin\\frac{\\pi x}{2} - \\sin\\pi x + 4\\sin 2\\pi x$): the active modes are $n = 1, 2, 4$, giving $u(x,t) = 2\\sin\\frac{\\pi x}{2}\\,e^{-\\pi^2 t/16} - \\sin\\pi x\\,e^{-\\pi^2 t/4} + 4\\sin 2\\pi x\\,e^{-\\pi^2 t}$.",
+          "seeAlso": "m257-fm-20-02, m257-fm-18-02, m257-thm-07-02"
+        },
+        {
+          "id": "m257-fm-20-02",
+          "course": "M257",
+          "topicId": "m257-fm-20",
+          "topicTitle": "One-Dimensional Heat Conduction Equation",
+          "title": "1D Heat Equation with Non-Zero Boundary Conditions",
+          "fullTitle": "Steady-State + Transient Decomposition for Non-Homogeneous End Temperatures",
+          "examTag": "2024-25 Q8a · 2021-22 Q8b",
+          "copyText": "\\begin{aligned} u(0,t) = T_1,\\; u(L,t) = T_2, &\\qquad u(x,0) = f(x) \\\\ u(x,t) = u_s(x) + v(x,t), &\\qquad u_s(x) = T_1 + \\frac{T_2 - T_1}{L}x \\\\ v_t = c^2 v_{xx},\\; v(0,t) = v(L,t) = 0, &\\qquad v(x,0) = f(x) - u_s(x) \\\\ u(x,t) = T_1 + \\frac{T_2 - T_1}{L}x &+ \\sum_{n=1}^{\\infty} b_n \\sin\\!\\left(\\frac{n\\pi x}{L}\\right) e^{-\\left(\\frac{n\\pi c}{L}\\right)^2 t}, \\quad b_n = \\frac{2}{L}\\int_0^L [f(x) - u_s(x)]\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\\,dx \\end{aligned}",
+          "keywords": "heat equation non-zero boundary conditions steady state transient bar 10 cm 50 100 90 60",
+          "rawLatex": "\\begin{aligned} u(0,t) = T_1,\\; u(L,t) = T_2, &\\qquad u(x,0) = f(x) \\\\ u(x,t) = u_s(x) + v(x,t), &\\qquad u_s(x) = T_1 + \\frac{T_2 - T_1}{L}x \\\\ v_t = c^2 v_{xx},\\; v(0,t) = v(L,t) = 0, &\\qquad v(x,0) = f(x) - u_s(x) \\\\ u(x,t) = T_1 + \\frac{T_2 - T_1}{L}x &+ \\sum_{n=1}^{\\infty} b_n \\sin\\!\\left(\\frac{n\\pi x}{L}\\right) e^{-\\left(\\frac{n\\pi c}{L}\\right)^2 t}, \\quad b_n = \\frac{2}{L}\\int_0^L [f(x) - u_s(x)]\\sin\\!\\left(\\frac{n\\pi x}{L}\\right)\\,dx \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "When the bar ends are maintained at non-zero temperatures $T_1, T_2$, separation of variables cannot be applied directly to $u(x,t)$. Split $u(x,t)$ into the final steady-state linear profile $u_s(x)$ (solving $u_s'' = 0$) plus a transient $v(x,t)$ that satisfies homogeneous zero boundary conditions.",
+          "useText": "Exact template for 2024-25 Q8a and 2021-22 Q8b! When the bar starts in an initial steady state between $T_{10}$ and $T_{20}$, first write $f(x) = T_{10} + \\frac{T_{20} - T_{10}}{L}x$, then compute $v(x,0) = f(x) - u_s(x)$.",
+          "stepsSummary": "Non-Zero BC Heat Equation Workflow",
+          "steps": [
+            "Find the initial temperature profile $f(x)$ (if initially steady state from $T_{10}$ to $T_{20}$, solve $f''=0$ to get $f(x) = T_{10} + \\frac{T_{20}-T_{10}}{L}x$).",
+            "Find the new final steady-state profile $u_s(x) = T_1 + \\frac{T_2 - T_1}{L}x$ for the changed end temperatures $T_1, T_2$.",
+            "Set $u(x,t) = u_s(x) + v(x,t)$ so $v(0,t) = v(L,t) = 0$ and $v(x,0) = f(x) - u_s(x)$.",
+            "Solve $v_t = c^2 v_{xx}$ by separation of variables and compute $b_n = \\frac{2}{L}\\int_0^L [f(x) - u_s(x)]\\sin(\\frac{n\\pi x}{L})\\,dx$.",
+            "Combine $u(x,t) = u_s(x) + v(x,t)$."
+          ],
+          "note": "Verified answer for 2024-25 Q8a & 2021-22 Q8b ($L=10, f(x)=50+5x, u_s(x)=90-3x \\implies v(x,0)=8x-40$): $b_n = -\\frac{80}{n\\pi}[1 + (-1)^n]$ (zero for odd $n$, $-\\frac{160}{n\\pi}$ for even $n$), giving $u(x,t) = 90 - 3x - \\frac{160}{\\pi}\\sum_{k=1}^{\\infty} \\frac{1}{2k}\\sin\\!\\left(\\frac{k\\pi x}{5}\\right) e^{-\\left(\\frac{k\\pi c}{5}\\right)^2 t}$.",
+          "seeAlso": "m257-fm-20-01, m257-fm-18-02, m257-thm-07-02"
+        }
+      ]
+    }
+  ],
+  "thm": [
+    {
+      "id": "m257-thm-01",
+      "course": "M257",
+      "title": "Foundations & Classification of Differential Equations",
+      "freqBadge": "3/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-thm-01-01",
+          "course": "M257",
+          "topicId": "m257-thm-01",
+          "topicTitle": "Foundations & Classification of Differential Equations",
+          "title": "Definitions of ODE, PDE, Order & Degree",
+          "fullTitle": "Formal Definitions of Ordinary Differential Equation, Order, and Degree",
+          "examTag": "2024-25 Q1a · 2023-24 Q1a · 2022-23 Q1a",
+          "badge": "CONCEPT",
+          "copyText": "\\begin{aligned} \\text{ODE:} &\\quad F\\!\\left(x, y, \\frac{dy}{dx}, \\frac{d^2 y}{dx^2}, \\dots, \\frac{d^n y}{dx^n}\\right) = 0 \\\\ \\text{Order} &= n \\;(\\text{highest derivative appearing}) \\\\ \\text{Degree} &= m \\;(\\text{exponent of } y^{(n)} \\text{ after clearing radicals and fractions in derivatives}) \\end{aligned}",
+          "keywords": "define ODE differential equation order degree radical fraction polynomial in derivatives example",
+          "rawLatex": "\\begin{aligned} \\text{ODE:} &\\quad F\\!\\left(x, y, \\frac{dy}{dx}, \\frac{d^2 y}{dx^2}, \\dots, \\frac{d^n y}{dx^n}\\right) = 0 \\\\ \\text{Order} &= n \\;(\\text{highest derivative appearing}) \\\\ \\text{Degree} &= m \\;(\\text{exponent of } y^{(n)} \\text{ after clearing radicals and fractions in derivatives}) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "An Ordinary Differential Equation (ODE) relates an unknown function $y(x)$ of a SINGLE independent variable $x$ to its ordinary derivatives; a PDE involves partial derivatives with respect to TWO OR MORE independent variables. The order is the order of the highest derivative present. The degree is the highest positive integer exponent of that highest-order derivative AFTER the equation is written as a polynomial in all derivatives (free from fractional powers and negative powers of derivatives).",
+          "useText": "Always include a clear concrete example when asked to define order and degree! For instance, $\\left[1 + (y')^2\\right]^{3/2} = k y''$ becomes $[1 + (y')^2]^3 = k^2 (y'')^2$, which has order $2$ and degree $2$ (NOT degree $1$).",
+          "note": "If a derivative appears inside a transcendental function (such as $\\sin(y')$ or $e^{y''}$), the ODE cannot be expressed as a polynomial in derivatives, so its order is defined while its degree is NOT defined.",
+          "seeAlso": "m257-thm-01-02, m257-fm-01-01"
+        },
+        {
+          "id": "m257-thm-01-02",
+          "course": "M257",
+          "topicId": "m257-thm-01",
+          "topicTitle": "Foundations & Classification of Differential Equations",
+          "title": "Linear vs. Non-Linear, Homogeneous vs. Non-Homogeneous & Solutions",
+          "fullTitle": "Linearity, Homogeneity, Fundamental Set of Solutions, and General Solution",
+          "examTag": "2024-25 Q3a, Q4a · 2022-23 Q3a",
+          "badge": "THEORY",
+          "copyText": "\\begin{aligned} \\text{Linear } n\\text{-th Order ODE:} &\\quad a_n(x)y^{(n)} + a_{n-1}(x)y^{(n-1)} + \\dots + a_1(x)y' + a_0(x)y = g(x) \\\\ \\text{Homogeneous:} &\\quad g(x) \\equiv 0; \\qquad \\text{Non-Homogeneous: } g(x) \\not\\equiv 0 \\\\ \\text{General Solution:} &\\quad y(x) = \\underbrace{c_1 y_1(x) + \\dots + c_n y_n(x)}_{y_c(x),\\; W(y_1,\\dots,y_n) \\neq 0} + y_p(x) \\end{aligned}",
+          "keywords": "linear non-linear homogeneous non-homogeneous fundamental set general solution Wronskian superposition",
+          "rawLatex": "\\begin{aligned} \\text{Linear } n\\text{-th Order ODE:} &\\quad a_n(x)y^{(n)} + a_{n-1}(x)y^{(n-1)} + \\dots + a_1(x)y' + a_0(x)y = g(x) \\\\ \\text{Homogeneous:} &\\quad g(x) \\equiv 0; \\qquad \\text{Non-Homogeneous: } g(x) \\not\\equiv 0 \\\\ \\text{General Solution:} &\\quad y(x) = \\underbrace{c_1 y_1(x) + \\dots + c_n y_n(x)}_{y_c(x),\\; W(y_1,\\dots,y_n) \\neq 0} + y_p(x) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "An ODE is linear if (1) the dependent variable $y$ and all its derivatives $y', \\dots, y^{(n)}$ appear only to the first power with no products like $y y'$ or $(y')^2$, and (2) all coefficients $a_k(x)$ and the forcing term $g(x)$ depend solely on $x$ (no nonlinear functions like $\\sin y$ or $e^{y'}$). Any ODE violating either condition is non-linear. A linear ODE is homogeneous if $g(x) \\equiv 0$ and non-homogeneous if $g(x) \\not\\equiv 0$. A fundamental set of solutions of an $n$-th order homogeneous linear ODE is any set of $n$ linearly independent solutions $\\{y_1, \\dots, y_n\\}$ (characterized by non-vanishing Wronskian $W \\neq 0$). The general solution of a non-homogeneous linear ODE is $y = y_c + y_p$, containing $n$ arbitrary constants.",
+          "useText": "Directly answers 2024-25 Q4a (13 marks!), 2024-25 Q3a, and 2022-23 Q3a. For full marks on Q4a, state both defining criteria for linearity, contrast with non-linear ODEs, and give 2 clear examples of each (e.g., $x^2 y'' + xy' + y = \\sin x$ is linear even though $x^2$ and $\\sin x$ are nonlinear in $x$, whereas $yy'' + (y')^2 = 0$ is non-linear).",
+          "note": "Do NOT confuse first-order homogeneous ODEs ($y' = f(y/x)$) with linear homogeneous higher-order ODEs ($g(x) = 0$) — the word homogeneous carries different meanings in those two contexts.",
+          "seeAlso": "m257-thm-01-01, m257-fm-07-01"
+        }
+      ]
+    },
+    {
+      "id": "m257-thm-02",
+      "course": "M257",
+      "title": "Theory of Exact, Integrating Factor & Bernoulli Equations",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-thm-02-01",
+          "course": "M257",
+          "topicId": "m257-thm-02",
+          "topicTitle": "Theory of Exact, Integrating Factor & Bernoulli Equations",
+          "title": "Exact Differential Equation Theorem — Criterion & Proof",
+          "fullTitle": "Necessary and Sufficient Condition for Exactness of $M\\,dx + N\\,dy = 0$",
+          "examTag": "2024-25 Q2a · 2022-23 Q2a · 2020-21 Q2a",
+          "badge": "THEOREM",
+          "copyText": "\\exists\\, u(x,y) \\text{ with } du = M\\,dx + N\\,dy \\iff \\frac{\\partial M}{\\partial y} = \\frac{\\partial N}{\\partial x}",
+          "keywords": "exact differential equation theorem proof necessary sufficient Clairaut theorem mixed partials",
+          "rawLatex": "\\exists\\, u(x,y) \\text{ with } du = M\\,dx + N\\,dy \\iff \\frac{\\partial M}{\\partial y} = \\frac{\\partial N}{\\partial x}",
+          "fmmDisplayMode": true,
+          "bodyText": "Let $M(x,y)$ and $N(x,y)$ have continuous first partial derivatives on a simply connected domain $D$. Then $M(x,y)\\,dx + N(x,y)\\,dy = 0$ is exact on $D$ (meaning $M\\,dx + N\\,dy = du$ for some differentiable scalar function $u(x,y)$) if and only if $\\frac{\\partial M}{\\partial y} = \\frac{\\partial N}{\\partial x}$ throughout $D$.",
+          "useText": "State the definition of exactness ($M\\,dx + N\\,dy = du$), state the criterion $M_y = N_x$, and give the concise 2-way proof whenever asked to discuss or define exact differential equations.",
+          "stepsSummary": "Proof of Necessity & Sufficiency",
+          "steps": [
+            "Necessity ($\\Rightarrow$): Suppose $M\\,dx + N\\,dy = du = u_x\\,dx + u_y\\,dy$. Then $M = u_x$ and $N = u_y$. By continuity of mixed partial derivatives (Clairaut's theorem), $\\frac{\\partial M}{\\partial y} = \\frac{\\partial^2 u}{\\partial y \\partial x} = \\frac{\\partial^2 u}{\\partial x \\partial y} = \\frac{\\partial N}{\\partial x}$.",
+            "Sufficiency ($\\Leftarrow$): Assume $M_y = N_x$ and define $u(x,y) = \\int M(x,y)\\,dx + g(y)$ (integrating with $y$ held constant), so $u_x = M$.",
+            "Require $u_y = N$: differentiating gives $\\frac{\\partial}{\\partial y}\\int M\\,dx + g'(y) = N \\implies g'(y) = N - \\frac{\\partial}{\\partial y}\\int M\\,dx$.",
+            "Show the RHS is independent of $x$: $\\frac{\\partial}{\\partial x}\\!\\left[N - \\frac{\\partial}{\\partial y}\\int M\\,dx\\right] = N_x - \\frac{\\partial}{\\partial y}\\!\\left(\\frac{\\partial}{\\partial x}\\int M\\,dx\\right) = N_x - M_y = 0$.",
+            "Hence $g(y)$ exists by integrating solely in $y$, proving $du = M\\,dx + N\\,dy$."
+          ],
+          "note": "Always note that $M_y$ and $N_x$ must be continuous on a simply connected domain (holes like the origin can break global exactness even if $M_y = N_x$).",
+          "seeAlso": "m257-fm-03-01, m257-thm-02-02"
+        },
+        {
+          "id": "m257-thm-02-02",
+          "course": "M257",
+          "topicId": "m257-thm-02",
+          "topicTitle": "Theory of Exact, Integrating Factor & Bernoulli Equations",
+          "title": "Role of Integrating Factors & Derivation of Standard Rules",
+          "fullTitle": "Interpretation of Integrating Factor and Derivation of Rules I & II",
+          "examTag": "2024-25 Q2a · 2023-24 Q2b",
+          "badge": "DERIVATION",
+          "copyText": "\\begin{aligned} \\frac{\\partial(\\mu M)}{\\partial y} = \\frac{\\partial(\\mu N)}{\\partial x} &\\implies \\mu_y M + \\mu M_y = \\mu_x N + \\mu N_x \\\\ \\mu = \\mu(x) \\;(\\mu_y = 0) &\\implies \\frac{\\mu'(x)}{\\mu(x)} = \\frac{M_y - N_x}{N} = f(x) \\implies \\mu(x) = e^{\\int f(x)\\,dx} \\\\ \\mu = \\mu(y) \\;(\\mu_x = 0) &\\implies \\frac{\\mu'(y)}{\\mu(y)} = \\frac{N_x - M_y}{M} = g(y) \\implies \\mu(y) = e^{\\int g(y)\\,dy} \\end{aligned}",
+          "keywords": "interpret integrating factor derivation non-exact exact PDE mu(x) mu(y) non-uniqueness",
+          "rawLatex": "\\begin{aligned} \\frac{\\partial(\\mu M)}{\\partial y} = \\frac{\\partial(\\mu N)}{\\partial x} &\\implies \\mu_y M + \\mu M_y = \\mu_x N + \\mu N_x \\\\ \\mu = \\mu(x) \\;(\\mu_y = 0) &\\implies \\frac{\\mu'(x)}{\\mu(x)} = \\frac{M_y - N_x}{N} = f(x) \\implies \\mu(x) = e^{\\int f(x)\\,dx} \\\\ \\mu = \\mu(y) \\;(\\mu_x = 0) &\\implies \\frac{\\mu'(y)}{\\mu(y)} = \\frac{N_x - M_y}{M} = g(y) \\implies \\mu(y) = e^{\\int g(y)\\,dy} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "An integrating factor (IF) for a non-exact ODE $M\\,dx + N\\,dy = 0$ is a non-zero function $\\mu(x,y)$ such that multiplying through yields an exact differential equation $\\mu M\\,dx + \\mu N\\,dy = du = 0$. Conceptually, multiplying by $\\mu$ rescales the normal field $(M, N)$ without changing the integral curves (except possibly introducing extraneous solutions where $\\mu = 0$ or losing solutions where $\\mu$ is undefined).",
+          "useText": "Directly answers 2023-24 Q2b ('Interpret integrating factor') and 2024-25 Q2a ('Define integrating factor'). Note that integrating factors are NOT unique: if $\\mu$ makes $du = \\mu(M\\,dx + N\\,dy)$, then $\\mu\\,\\Phi(u)$ is also an integrating factor for any differentiable $\\Phi$.",
+          "stepsSummary": "Deriving Rules I & II from Exactness",
+          "steps": [
+            "Apply the exactness condition $\\frac{\\partial}{\\partial y}(\\mu M) = \\frac{\\partial}{\\partial x}(\\mu N)$ and expand by the product rule: $\\mu_y M - \\mu_x N = \\mu(N_x - M_y)$.",
+            "Assume $\\mu = \\mu(x)$ so $\\mu_y = 0$: then $-\\mu'(x)N = \\mu(N_x - M_y) \\implies \\frac{\\mu'}{\\mu} = \\frac{M_y - N_x}{N}$. Integrating gives $\\mu(x) = e^{\\int f(x)\\,dx}$.",
+            "Assume $\\mu = \\mu(y)$ so $\\mu_x = 0$: then $\\mu'(y)M = \\mu(N_x - M_y) \\implies \\frac{\\mu'}{\\mu} = \\frac{N_x - M_y}{M}$. Integrating gives $\\mu(y) = e^{\\int g(y)\\,dy}$."
+          ],
+          "note": "Always check after multiplying by $\\mu(x,y)$ whether any solutions were lost (at points where $\\mu$ blows up) or gained (where $\\mu = 0$).",
+          "seeAlso": "m257-fm-03-02, m257-fm-03-03, m257-thm-02-01"
+        },
+        {
+          "id": "m257-thm-02-03",
+          "course": "M257",
+          "topicId": "m257-thm-02",
+          "topicTitle": "Theory of Exact, Integrating Factor & Bernoulli Equations",
+          "title": "Unified Theory & All Four Solution Cases of $y' + Py = Qy^n$",
+          "fullTitle": "Complete Analysis of $\\frac{dy}{dx} + P(x)y = Q(x)y^n$ Across All Cases",
+          "examTag": "2022-23 Q2a · 2021-22 Q1c",
+          "badge": "THEOREM",
+          "copyText": "\\frac{dy}{dx} + P(x)y = Q(x)y^n \\implies \\begin{cases} \\text{(i) } n \\neq 0, 1,\\; Q \\neq 0: & y^{1-n} e^{(1-n)\\int P\\,dx} = (1-n)\\int Q\\,e^{(1-n)\\int P\\,dx}\\,dx + C \\\\[4pt] \\text{(ii) } n = 0,\\; Q \\neq 0: & y\\,e^{\\int P\\,dx} = \\int Q\\,e^{\\int P\\,dx}\\,dx + C \\\\[4pt] \\text{(iii) } n = 1,\\; Q \\neq 0: & y = C\\,e^{\\int [Q(x) - P(x)]\\,dx} \\\\[4pt] \\text{(iv) } Q \\equiv 0: & y = C\\,e^{-\\int P(x)\\,dx} \\end{cases}",
+          "keywords": "Bernoulli theorem four cases n=0 n=1 Q=0 linear separable general solution y'+Py=Qy^n",
+          "rawLatex": "\\frac{dy}{dx} + P(x)y = Q(x)y^n \\implies \\begin{cases} \\text{(i) } n \\neq 0, 1,\\; Q \\neq 0: & y^{1-n} e^{(1-n)\\int P\\,dx} = (1-n)\\int Q\\,e^{(1-n)\\int P\\,dx}\\,dx + C \\\\[4pt] \\text{(ii) } n = 0,\\; Q \\neq 0: & y\\,e^{\\int P\\,dx} = \\int Q\\,e^{\\int P\\,dx}\\,dx + C \\\\[4pt] \\text{(iii) } n = 1,\\; Q \\neq 0: & y = C\\,e^{\\int [Q(x) - P(x)]\\,dx} \\\\[4pt] \\text{(iv) } Q \\equiv 0: & y = C\\,e^{-\\int P(x)\\,dx} \\end{cases}",
+          "fmmDisplayMode": true,
+          "bodyText": "The single equation $\\frac{dy}{dx} + P(x)y = Q(x)y^n$ unifies first-order Bernoulli ($n \\neq 0,1$), first-order non-homogeneous linear ($n = 0$), and separable homogeneous linear equations ($n = 1$ or $Q \\equiv 0$).",
+          "useText": "Directly answers 2021-22 Q1c (all 4 sub-cases explicitly tested!) and 2022-23 Q2a ('Discuss Bernoulli's differential equation').",
+          "stepsSummary": "Deriving All Four Cases",
+          "steps": [
+            "Case (i) $n \\neq 0, 1, Q \\neq 0$: Divide by $y^n$, set $v = y^{1-n}$ ($v' = (1-n)y^{-n}y'$), solve linear ODE $v' + (1-n)Pv = (1-n)Q$ with $\\text{IF} = e^{(1-n)\\int P\\,dx}$, and substitute $v = y^{1-n}$. (Also note $y \\equiv 0$ is a trivial solution when $n > 0$.)",
+            "Case (ii) $n = 0, Q \\neq 0$: The equation reduces to standard linear form $y' + Py = Q$, solved via $\\text{IF} = e^{\\int P\\,dx}$.",
+            "Case (iii) $n = 1, Q \\neq 0$: Collect $y$ terms to get $y' = (Q - P)y$, separate $\\frac{dy}{y} = (Q - P)dx$, and exponentiate.",
+            "Case (iv) $Q \\equiv 0$: Reduces to $y' + Py = 0$; separate $\\frac{dy}{y} = -P\\,dx$ to obtain $y = C e^{-\\int P\\,dx}$."
+          ],
+          "note": "Notice Case (ii) ($n=0$) is literally the $n \\to 0$ limit of Case (i), whereas Case (iii) ($n=1$) is singular in Case (i) because $1 - n = 0$ collapses $v = y^0 = 1$.",
+          "seeAlso": "m257-fm-04-01, m257-fm-04-02"
+        }
+      ]
+    },
+    {
+      "id": "m257-thm-03",
+      "course": "M257",
+      "title": "Theory of Variable-Coefficient & Nonlinear Higher-Order ODEs",
+      "freqBadge": "4/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-thm-03-01",
+          "course": "M257",
+          "topicId": "m257-thm-03",
+          "topicTitle": "Theory of Variable-Coefficient & Nonlinear Higher-Order ODEs",
+          "title": "Cauchy-Euler Structure & Derivation of $\\theta$-Operator Transformation",
+          "fullTitle": "Why Cauchy-Euler Is a Variable-Coefficient Linear ODE and Proof of $x^n D^n = \\theta(\\theta-1)\\cdots$",
+          "examTag": "2024-25 Q3b · 2023-24 Q3c · 2020-21 Q4a",
+          "badge": "DERIVATION",
+          "copyText": "\\begin{aligned} x = e^z &\\implies \\frac{dz}{dx} = \\frac{1}{x} \\implies \\frac{dy}{dx} = \\frac{1}{x}\\frac{dy}{dz} \\implies xDy = \\theta y \\\\ \\frac{d^2 y}{dx^2} &= \\frac{d}{dx}\\!\\left(\\frac{1}{x}\\frac{dy}{dz}\\right) = -\\frac{1}{x^2}\\frac{dy}{dz} + \\frac{1}{x^2}\\frac{d^2 y}{dz^2} \\implies x^2 D^2 y = \\theta(\\theta - 1)y \\end{aligned}",
+          "keywords": "Cauchy Euler variable coefficient discussion derivation x=e^z chain rule theta operator Legendre",
+          "rawLatex": "\\begin{aligned} x = e^z &\\implies \\frac{dz}{dx} = \\frac{1}{x} \\implies \\frac{dy}{dx} = \\frac{1}{x}\\frac{dy}{dz} \\implies xDy = \\theta y \\\\ \\frac{d^2 y}{dx^2} &= \\frac{d}{dx}\\!\\left(\\frac{1}{x}\\frac{dy}{dz}\\right) = -\\frac{1}{x^2}\\frac{dy}{dz} + \\frac{1}{x^2}\\frac{d^2 y}{dz^2} \\implies x^2 D^2 y = \\theta(\\theta - 1)y \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "A Cauchy-Euler equation $a_n x^n y^{(n)} + \\dots + a_1 x y' + a_0 y = R(x)$ is classified as a variable-coefficient linear ODE because the coefficients $a_k x^k$ multiplying each derivative $y^{(k)}$ depend explicitly on the independent variable $x$ rather than being constants (and $x = 0$ is a regular singular point). Despite having variable coefficients, its exact scaling symmetry (power of $x$ equals order of derivative) allows the logarithmic change of variable $z = \\ln x$ ($x > 0$) to convert it into a constant-coefficient ODE.",
+          "useText": "Directly answers conceptual prompts in 2024-25 Q3b ('Why does the Cauchy-Euler equation consider a variable-coefficient differential equation?'), 2023-24 Q3c ('Describe Cauchy-Euler equation'), and 2020-21 Q4a ('Discuss about the Cauchy-Euler Equation').",
+          "stepsSummary": "Chain-Rule Derivation of $x^k D^k$",
+          "steps": [
+            "Set $x = e^z$ ($z = \\ln x$) and $\\theta = \\frac{d}{dz}$, so $\\frac{dz}{dx} = \\frac{1}{x}$.",
+            "By chain rule, $y' = \\frac{dy}{dz}\\frac{dz}{dx} = \\frac{1}{x}\\theta y \\implies x D y = \\theta y$.",
+            "Differentiate again using the product rule and chain rule: $y'' = -\\frac{1}{x^2}\\theta y + \\frac{1}{x}\\cdot\\frac{1}{x}\\theta^2 y = \\frac{1}{x^2}(\\theta^2 - \\theta)y \\implies x^2 D^2 y = \\theta(\\theta - 1)y$.",
+            "By induction (and analogously for $ax+b = e^z$ with $\\frac{dz}{dx} = \\frac{a}{ax+b}$), $(ax+b)^k D^k = a^k \\theta(\\theta-1)\\cdots(\\theta-k+1)$."
+          ],
+          "note": "Equivalently, one can explain that Cauchy-Euler equations admit power-law trial solutions $y = x^m$ because $x^k \\frac{d^k}{dx^k}(x^m) = m(m-1)\\cdots(m-k+1)x^m$, canceling $x^m$ identically.",
+          "seeAlso": "m257-fm-09-01, m257-fm-09-02"
+        },
+        {
+          "id": "m257-thm-03-02",
+          "course": "M257",
+          "topicId": "m257-thm-03",
+          "topicTitle": "Theory of Variable-Coefficient & Nonlinear Higher-Order ODEs",
+          "title": "Reduction-of-Order Theory When $x$ or $y$ Is Absent",
+          "fullTitle": "Conceptual Basis for Reducing Order in Nonlinear Second-Order ODEs",
+          "examTag": "2024-25 Q4c · 2023-24 Q2c · 2022-23 Q4a",
+          "badge": "THEORY",
+          "copyText": "\\begin{aligned} \\text{Case A (} y \\text{ absent):} &\\quad F(x, y', y'') = 0 \\xrightarrow{p = y',\\; y'' = dp/dx} F\\!\\left(x, p, \\frac{dp}{dx}\\right) = 0 \\\\ \\text{Case B (} x \\text{ absent):} &\\quad F(y, y', y'') = 0 \\xrightarrow{p = y',\\; y'' = p\\,dp/dy} F\\!\\left(y, p, p\\frac{dp}{dy}\\right) = 0 \\end{aligned}",
+          "keywords": "reduction of order x absent y absent autonomous translation symmetry chain rule nonlinear second order",
+          "rawLatex": "\\begin{aligned} \\text{Case A (} y \\text{ absent):} &\\quad F(x, y', y'') = 0 \\xrightarrow{p = y',\\; y'' = dp/dx} F\\!\\left(x, p, \\frac{dp}{dx}\\right) = 0 \\\\ \\text{Case B (} x \\text{ absent):} &\\quad F(y, y', y'') = 0 \\xrightarrow{p = y',\\; y'' = p\\,dp/dy} F\\!\\left(y, p, p\\frac{dp}{dy}\\right) = 0 \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "General nonlinear second-order ODEs have no universal closed-form method, but two symmetry classes reduce directly to two sequential first-order ODEs via $p = y'$. When $y$ is absent, the ODE is invariant under vertical shifts $y \\mapsto y + c$, so $y'$ obeys a first-order ODE in $x$. When $x$ is absent (autonomous ODE), the ODE is invariant under horizontal shifts $x \\mapsto x + c$, so $y$ can serve as the new independent variable via $y'' = \\frac{dp}{dx} = \\frac{dp}{dy}\\frac{dy}{dx} = p\\frac{dp}{dy}$.",
+          "useText": "Directly answers 2022-23 Q4a ('Describe the solution method of higher order differential equation when $x$ and $y$ are absent'). If BOTH $x$ and $y$ are absent ($F(y', y'') = 0$, e.g. 2019-20 Q4a), either substitution works — choose whichever yields the easier second integration.",
+          "note": "In general, if $y, y', \\dots, y^{(k-1)}$ are all absent from an $n$-th order ODE $F(x, y^{(k)}, \\dots, y^{(n)}) = 0$, setting $p = y^{(k)}$ reduces the order by $k$ to $(n - k)$.",
+          "seeAlso": "m257-fm-11-01, m257-fm-11-02"
+        },
+        {
+          "id": "m257-thm-03-03",
+          "course": "M257",
+          "topicId": "m257-thm-03",
+          "topicTitle": "Theory of Variable-Coefficient & Nonlinear Higher-Order ODEs",
+          "title": "Derivation of Variation of Parameters & Non-Commutativity of Operators",
+          "fullTitle": "Wronskian Derivation of Variation of Parameters and Non-Commuting Linear Operators",
+          "examTag": "2024-25 Q3c, Q4b · 2023-24 Q4a, Q4b · 2022-23 Q3c, Q4b",
+          "badge": "DERIVATION",
+          "copyText": "\\begin{aligned} \\begin{cases} u_1' y_1 + u_2' y_2 = 0 \\\\ u_1' y_1' + u_2' y_2' = R(x) \\end{cases} &\\xrightarrow{\\text{Cramer's Rule}} u_1' = -\\frac{y_2 R}{W},\\quad u_2' = \\frac{y_1 R}{W} \\\\ \\text{Operator Commutator:} &\\quad [D, f(x)]y = D(fy) - fDy = f'(x)y \\neq 0 \\end{aligned}",
+          "keywords": "variation of parameters derivation Cramer rule Wronskian auxiliary condition operator non-commutativity",
+          "rawLatex": "\\begin{aligned} \\begin{cases} u_1' y_1 + u_2' y_2 = 0 \\\\ u_1' y_1' + u_2' y_2' = R(x) \\end{cases} &\\xrightarrow{\\text{Cramer's Rule}} u_1' = -\\frac{y_2 R}{W},\\quad u_2' = \\frac{y_1 R}{W} \\\\ \\text{Operator Commutator:} &\\quad [D, f(x)]y = D(fy) - fDy = f'(x)y \\neq 0 \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "In variation of parameters, replacing constants $c_1, c_2$ with two unknown functions $u_1(x), u_2(x)$ introduces one extra degree of freedom, which is fixed by imposing $u_1' y_1 + u_2' y_2 = 0$ so that no second derivatives $u_1'', u_2''$ appear. In operator factorization, variable coefficients do not commute with $D$ because $D(f(x)y) = f(x)Dy + f'(x)y$, so $L_1 L_2 \\neq L_2 L_1$ in general.",
+          "useText": "Explains WHY variation of parameters requires leading coefficient $1$ (otherwise the second equation equals $R(x)/a_2(x)$) and WHY operator factors in Q3c/Q4b must NEVER be swapped after factoring.",
+          "stepsSummary": "Deriving Variation of Parameters",
+          "steps": [
+            "Assume $y_p = u_1 y_1 + u_2 y_2$ and differentiate: $y_p' = (u_1 y_1' + u_2 y_2') + (u_1' y_1 + u_2' y_2)$.",
+            "Impose the auxiliary condition $u_1' y_1 + u_2' y_2 = 0$, leaving $y_p' = u_1 y_1' + u_2 y_2'$.",
+            "Differentiate again: $y_p'' = u_1 y_1'' + u_2 y_2'' + u_1' y_1' + u_2' y_2'$.",
+            "Substitute $y_p, y_p', y_p''$ into $y'' + Py' + Qy = R(x)$; terms multiplying $u_1$ and $u_2$ vanish identically because $y_1, y_2$ solve the homogeneous ODE, leaving $u_1' y_1' + u_2' y_2' = R(x)$.",
+            "Solve the $2\\times 2$ system for $u_1', u_2'$ by Cramer's rule using $W = y_1 y_2' - y_2 y_1' \\neq 0$ and integrate."
+          ],
+          "note": "Linear independence of $y_1, y_2$ guarantees $W(x) \\neq 0$ everywhere on the interval (Abel's theorem), ensuring Cramer's rule always succeeds.",
+          "seeAlso": "m257-fm-08-01, m257-fm-10-01"
+        }
+      ]
+    },
+    {
+      "id": "m257-thm-04",
+      "course": "M257",
+      "title": "Physical Modeling Derivations & Interpretations (ODEs)",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-thm-04-01",
+          "course": "M257",
+          "topicId": "m257-thm-04",
+          "topicTitle": "Physical Modeling Derivations & Interpretations (ODEs)",
+          "title": "Derivation of RL, RC & RLC Circuit ODEs from KVL + Steady-State Limit",
+          "fullTitle": "Kirchhoff's Voltage Law Derivation of Circuit ODEs and Transient vs. Steady-State Analysis",
+          "examTag": "2024-25 Q2c · 2023-24 Q4c · 2022-23 Q2c, Q4c · 2021-22 Q2b · 2020-21 Q1c",
+          "badge": "DERIVATION",
+          "copyText": "\\begin{aligned} v_L + v_R + v_C = E(t) &\\implies L\\frac{di}{dt} + Ri + \\frac{1}{C}q = E(t), \\qquad i = \\frac{dq}{dt} \\\\ \\text{RLC ODE:} &\\quad L\\frac{d^2 q}{dt^2} + R\\frac{dq}{dt} + \\frac{1}{C}q = E(t) \\\\ \\text{RL as } t \\to \\infty \\;(E = E_0\\sin\\omega t): &\\quad i(t) \\to i_{\\text{ss}}(t) = \\frac{E_0}{\\sqrt{R^2 + \\omega^2 L^2}}\\sin(\\omega t - \\phi),\\quad \\tan\\phi = \\frac{\\omega L}{R} \\end{aligned}",
+          "keywords": "Kirchhoff voltage law KVL derive circuit ODE RL RC RLC transient steady state t to infinity phase lag",
+          "rawLatex": "\\begin{aligned} v_L + v_R + v_C = E(t) &\\implies L\\frac{di}{dt} + Ri + \\frac{1}{C}q = E(t), \\qquad i = \\frac{dq}{dt} \\\\ \\text{RLC ODE:} &\\quad L\\frac{d^2 q}{dt^2} + R\\frac{dq}{dt} + \\frac{1}{C}q = E(t) \\\\ \\text{RL as } t \\to \\infty \\;(E = E_0\\sin\\omega t): &\\quad i(t) \\to i_{\\text{ss}}(t) = \\frac{E_0}{\\sqrt{R^2 + \\omega^2 L^2}}\\sin(\\omega t - \\phi),\\quad \\tan\\phi = \\frac{\\omega L}{R} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "By Kirchhoff's Voltage Law (KVL), the sum of voltage drops across the inductor ($v_L = L\\frac{di}{dt}$), resistor ($v_R = Ri$), and capacitor ($v_C = q/C$) equals the applied emf $E(t)$. Because positive resistance $R > 0$ dissipates energy, the homogeneous solution $q_c(t)$ (or $i_c(t)$) decays exponentially to zero as $t \\to \\infty$ (transient term), leaving only the forced steady-state oscillation driven by $E(t)$.",
+          "useText": "Directly answers 'Derive the differential equation' (2022-23 Q2c), 'Formulate a differential equation' (2024-25 Q2c, 2022-23 Q4c), and 'Discuss the case when $t$ increases infinitely' (2021-22 Q2b).",
+          "stepsSummary": "KVL Derivation & Asymptotic Behavior",
+          "steps": [
+            "State the constitutive voltage drops: $v_L = L\\,di/dt$, $v_R = Ri$, $v_C = q/C$, and current-charge relation $i = dq/dt$.",
+            "Apply KVL around the closed series loop: $v_L + v_R + v_C = E(t)$.",
+            "Drop the absent element(s) to obtain RL ($1/C = 0$), RC ($L = 0$), or full 2nd-order RLC ($Lq'' + Rq' + q/C = E(t)$).",
+            "For $t \\to \\infty$, show $e^{-(R/L)t} \\to 0$ (since $R, L > 0$), proving the transient vanishes and current settles to the steady-state sinusoid lagging $E(t)$ by angle $\\phi = \\tan^{-1}(\\omega L / R)$."
+          ],
+          "note": "In a piecewise-forced RL circuit (2022-23 Q2c), magnetic flux linkage $Li$ cannot jump instantaneously, which physically justifies the continuity condition $i(t_1^+) = i(t_1^-)$.",
+          "seeAlso": "m257-fm-06-01, m257-fm-06-02"
+        },
+        {
+          "id": "m257-thm-04-02",
+          "course": "M257",
+          "topicId": "m257-thm-04",
+          "topicTitle": "Physical Modeling Derivations & Interpretations (ODEs)",
+          "title": "Physical Interpretation of Spring-Mass & First-Order Rate Models",
+          "fullTitle": "Newton's Second Law Spring-Mass Interpretation and Conservation Rate Models",
+          "examTag": "2024-25 Q1c · 2023-24 Q2a · 2020-21 Q2c, Q4c",
+          "badge": "CONCEPT",
+          "copyText": "\\begin{aligned} \\text{Spring-Mass:} &\\quad m x'' + c x' + k x = F(t) \\quad (\\text{Inertia} + \\text{Damping} + \\text{Restoring} = \\text{Driving}) \\\\ \\text{Rate Balance:} &\\quad \\frac{dQ}{dt} = \\text{Rate In} - \\text{Rate Out} \\end{aligned}",
+          "keywords": "physical interpretation spring mass underdamped Newton cooling asymptotic limit mixing extinction threshold",
+          "rawLatex": "\\begin{aligned} \\text{Spring-Mass:} &\\quad m x'' + c x' + k x = F(t) \\quad (\\text{Inertia} + \\text{Damping} + \\text{Restoring} = \\text{Driving}) \\\\ \\text{Rate Balance:} &\\quad \\frac{dQ}{dt} = \\text{Rate In} - \\text{Rate Out} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "In $m x'' + c x' + k x = F(t)$, $m$ is mass, $c$ is viscous damping ($F_d = -cx'$), $k$ is Hooke's spring constant ($F_s = -kx$), $F(t)$ is external forcing, $x(0)$ is initial displacement from static equilibrium, and $x'(0)$ is initial velocity. In first-order rate models, conservation dictates $\\frac{dQ}{dt} = R_{\\text{in}} - R_{\\text{out}}$, yielding equilibrium limits (asymptotic room temperature $T_m$ in cooling, steady salt concentration $c_{\\text{in}} V$ in mixing, or critical extinction threshold $H/k$ in harvested populations).",
+          "useText": "Directly covers 'interpret the following initial value problem' in 2020-21 Q2c ($m = 0.5, c = 2.5, k = 5$: $c^2 - 4mk = 6.25 - 10 = -3.75 < 0$, so it is an underdamped forced oscillator released from $x = 1$ with initial velocity $v = -1$ toward equilibrium under driving force $3\\cos 2t$).",
+          "note": "In Newton's Law of Cooling (2020-21 Q4c), because $T(t) - T_m = (T_0 - T_m)e^{-kt} > 0$ for all finite $t$, the cake approaches $70^\\circ\\text{F}$ asymptotically and never reaches it in exact finite time.",
+          "seeAlso": "m257-fm-06-03, m257-fm-06-04, m257-fm-06-05"
+        }
+      ]
+    },
+    {
+      "id": "m257-thm-05",
+      "course": "M257",
+      "title": "Singular Points & Frobenius Series Theory",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-thm-05-01",
+          "course": "M257",
+          "topicId": "m257-thm-05",
+          "topicTitle": "Singular Points & Frobenius Series Theory",
+          "title": "Ordinary, Singular, Regular Singular & Irregular Singular Points",
+          "fullTitle": "Formal Definitions and Illustrative Examples of Point Classifications for 2nd-Order Linear ODEs",
+          "examTag": "2024-25 Q5a · 2023-24 Q5a · 2022-23 Q5a · 2021-22 Q5a",
+          "badge": "CONCEPT",
+          "copyText": "\\begin{aligned} y'' + P(x)y' + Q(x)y &= 0 \\\\ \\text{Ordinary:} &\\quad P,\\; Q \\text{ analytic at } x_0 \\quad (\\text{e.g., } x_0 = 0 \\text{ for } y'' + xy' + y = 0) \\\\ \\text{Regular Singular:} &\\quad x_0 \\text{ singular, } (x - x_0)P,\\; (x - x_0)^2 Q \\text{ analytic} \\quad (\\text{e.g., } x_0 = 0 \\text{ for } x^2 y'' + xy' + x^2 y = 0) \\\\ \\text{Irregular Singular:} &\\quad x_0 \\text{ singular, not regular} \\quad (\\text{e.g., } x_0 = 0 \\text{ for } x^3 y'' + y' + y = 0) \\end{aligned}",
+          "keywords": "define ordinary point singular point regular singular irregular singular examples analytic",
+          "rawLatex": "\\begin{aligned} y'' + P(x)y' + Q(x)y &= 0 \\\\ \\text{Ordinary:} &\\quad P,\\; Q \\text{ analytic at } x_0 \\quad (\\text{e.g., } x_0 = 0 \\text{ for } y'' + xy' + y = 0) \\\\ \\text{Regular Singular:} &\\quad x_0 \\text{ singular, } (x - x_0)P,\\; (x - x_0)^2 Q \\text{ analytic} \\quad (\\text{e.g., } x_0 = 0 \\text{ for } x^2 y'' + xy' + x^2 y = 0) \\\\ \\text{Irregular Singular:} &\\quad x_0 \\text{ singular, not regular} \\quad (\\text{e.g., } x_0 = 0 \\text{ for } x^3 y'' + y' + y = 0) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "For the normalized ODE $y'' + P(x)y' + Q(x)y = 0$: (i) $x = x_0$ is an ordinary point if both $P(x)$ and $Q(x)$ are analytic (have convergent Taylor series) at $x_0$; (ii) $x = x_0$ is a singular point if it is not ordinary (at least one of $P, Q$ fails to be analytic at $x_0$); (iii) a singular point $x_0$ is regular singular if both $(x - x_0)P(x)$ and $(x - x_0)^2 Q(x)$ are analytic at $x_0$; (iv) a singular point $x_0$ is irregular singular if at least one of $(x - x_0)P(x)$ or $(x - x_0)^2 Q(x)$ is not analytic at $x_0$.",
+          "useText": "Directly answers 2024-25 Q5a and 2023-24 Q5a ('Define and illustrate with examples: (i) Ordinary point, (ii) singular point, (iii) regular singular point and (iv) irregular singular point'). Always normalize $a_2(x) = 1$ first!",
+          "note": "In Legendre's equation $(1 - x^2)y'' - 2xy' + n(n+1)y = 0$, $x = 0$ is ordinary while $x = \\pm 1$ are regular singular points. In $x^2(x-1)^2 y'' + (x-1)y' + y = 0$, $x = 0$ is regular singular while $x = 1$ is regular singular too ($x-1$ cancels to $1/(x-1)$ in $P$ and $1/(x-1)^2$ in $Q$).",
+          "seeAlso": "m257-fm-12-01, m257-thm-05-02"
+        },
+        {
+          "id": "m257-thm-05-02",
+          "course": "M257",
+          "topicId": "m257-thm-05",
+          "topicTitle": "Singular Points & Frobenius Series Theory",
+          "title": "Frobenius Theorem — Indicial Equation & Three Root Cases",
+          "fullTitle": "Frobenius Theorem for Linearly Independent Series Solutions Around a Regular Singular Point",
+          "examTag": "2024-25 Q5b · 2022-23 Q5a · 2021-22 Q5a · 2020-21 Q5a · 2019-20 Q5",
+          "badge": "THEOREM",
+          "copyText": "\\begin{aligned} x^2 y'' + x p(x) y' + q(x) y &= 0, \\qquad p(x) = \\sum_{k=0}^{\\infty} p_k x^k,\\quad q(x) = \\sum_{k=0}^{\\infty} q_k x^k \\\\ \\text{Indicial Polynomial:} &\\quad I(r) = r(r - 1) + p_0 r + q_0 = 0 \\quad (r_1 \\ge r_2) \\\\ y_1(x) &= x^{r_1} \\sum_{n=0}^{\\infty} a_n x^n \\quad (a_0 = 1) \\end{aligned}",
+          "keywords": "Frobenius theorem indicial equation three cases logarithmic term radius of convergence regular singular point",
+          "rawLatex": "\\begin{aligned} x^2 y'' + x p(x) y' + q(x) y &= 0, \\qquad p(x) = \\sum_{k=0}^{\\infty} p_k x^k,\\quad q(x) = \\sum_{k=0}^{\\infty} q_k x^k \\\\ \\text{Indicial Polynomial:} &\\quad I(r) = r(r - 1) + p_0 r + q_0 = 0 \\quad (r_1 \\ge r_2) \\\\ y_1(x) &= x^{r_1} \\sum_{n=0}^{\\infty} a_n x^n \\quad (a_0 = 1) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "If $x = 0$ is a regular singular point where $p(x) = xP(x)$ and $q(x) = x^2 Q(x)$ are analytic for $|x| < R$, then the ODE ALWAYS possesses at least one Frobenius solution $y_1(x) = x^{r_1}\\sum_{n=0}^{\\infty} a_n x^n$ corresponding to the larger indicial root $r_1$ (convergent on $0 < |x| < R$). The form of the second linearly independent solution $y_2(x)$ depends strictly on $r_1 - r_2$: (1) if $r_1 - r_2 \\notin \\mathbb{Z}$, $y_2 = x^{r_2}\\sum b_n x^n$; (2) if $r_1 = r_2$, $y_2 = y_1\\ln|x| + x^{r_1}\\sum b_n x^n$ (logarithm ALWAYS present); (3) if $r_1 - r_2 = N \\in \\mathbb{Z}^+$, $y_2 = C y_1\\ln|x| + x^{r_2}\\sum b_n x^n$ where $C$ may or may not be zero.",
+          "useText": "Explains why the $n$-th recurrence denominator is $I(r + n) = (r + n - r_1)(r + n - r_2)$: when $r = r_2$ and $r_1 - r_2 = N$, the denominator vanishes at $n = N$, which is precisely why a logarithmic term enters unless the numerator also vanishes.",
+          "stepsSummary": "Derivation of the Indicial Equation",
+          "steps": [
+            "Write $x^2 y'' + x p(x) y' + q(x) y = 0$ with $p(x) = p_0 + p_1 x + \\dots$ and $q(x) = q_0 + q_1 x + \\dots$.",
+            "Substitute $y = \\sum_{n=0}^{\\infty} a_n x^{n+r}$ ($a_0 \\neq 0$), $xy' = \\sum (n+r)a_n x^{n+r}$, and $x^2 y'' = \\sum (n+r)(n+r-1)a_n x^{n+r}$.",
+            "Collect the coefficient of the lowest power $x^r$ ($n = 0$): $a_0[r(r-1) + p_0 r + q_0] = 0$.",
+            "Since $a_0 \\neq 0$, $I(r) = r(r-1) + p_0 r + q_0 = 0$ determines the two exponents $r_1, r_2$."
+          ],
+          "note": "In Case 2 ($r_1 = r_2$), $y(x, r)$ satisfies $L[y(x, r)] = a_0 (r - r_1)^2 x^r$. Differentiating with respect to $r$ gives $L[\\partial y/\\partial r] = a_0(r - r_1)[2 + (r - r_1)\\ln x]x^r$, which vanishes at $r = r_1$, proving $y_2 = (\\partial y/\\partial r)|_{r=r_1}$ is a solution!",
+          "seeAlso": "m257-fm-12-03, m257-fm-12-04, m257-thm-05-01"
+        }
+      ]
+    },
+    {
+      "id": "m257-thm-06",
+      "course": "M257",
+      "title": "Theory of First-Order PDEs (Lagrange, Charpit & Integral Types)",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-thm-06-01",
+          "course": "M257",
+          "topicId": "m257-thm-06",
+          "topicTitle": "Theory of First-Order PDEs (Lagrange, Charpit & Integral Types)",
+          "title": "Statement & Derivation of Lagrange's Method for $Pp + Qq = R$",
+          "fullTitle": "Lagrange's Theorem for Quasi-Linear First-Order PDEs",
+          "examTag": "2022-23 Q6a",
+          "badge": "THEOREM",
+          "copyText": "\\begin{aligned} Pp + Qq = R &\\iff \\phi(u(x,y,z), v(x,y,z)) = 0 \\\\ \\text{where } u(x,y,z) = c_1,\\; v(x,y,z) = c_2 &\\text{ solve } \\frac{dx}{P} = \\frac{dy}{Q} = \\frac{dz}{R} \\end{aligned}",
+          "keywords": "state Lagrange method theorem proof derivation quasi-linear PDE characteristic curves normal vector",
+          "rawLatex": "\\begin{aligned} Pp + Qq = R &\\iff \\phi(u(x,y,z), v(x,y,z)) = 0 \\\\ \\text{where } u(x,y,z) = c_1,\\; v(x,y,z) = c_2 &\\text{ solve } \\frac{dx}{P} = \\frac{dy}{Q} = \\frac{dz}{R} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Lagrange's Theorem states that the general solution of the first-order quasi-linear PDE $P(x,y,z)p + Q(x,y,z)q = R(x,y,z)$ is $\\phi(u, v) = 0$, where $\\phi$ is an arbitrary differentiable function and $u(x,y,z) = c_1$, $v(x,y,z) = c_2$ are two functionally independent solutions of Lagrange's subsidiary (characteristic) equations $\\frac{dx}{P} = \\frac{dy}{Q} = \\frac{dz}{R}$.",
+          "useText": "Directly answers 2022-23 Q6a ('State Lagrange's Method'). Geometrically, $(p, q, -1)$ is normal to the integral surface $z = z(x,y)$, so $Pp + Qq - R = 0$ states that the vector field $(P, Q, R)$ is tangent to the surface everywhere — hence integral surfaces are woven from characteristic curves tangent to $(P, Q, R)$.",
+          "stepsSummary": "Proof of Lagrange's Method",
+          "steps": [
+            "Suppose $u(x,y,z) = c_1$ is an integral of $\\frac{dx}{P} = \\frac{dy}{Q} = \\frac{dz}{R}$; then $du = u_x\\,dx + u_y\\,dy + u_z\\,dz = 0$ implies $P u_x + Q u_y + R u_z = 0$.",
+            "Similarly, an independent integral $v(x,y,z) = c_2$ satisfies $P v_x + Q v_y + R v_z = 0$.",
+            "Solving these two homogeneous linear equations for the ratios $P : Q : R$ yields $P : Q : R = \\frac{\\partial(u,v)}{\\partial(y,z)} : \\frac{\\partial(u,v)}{\\partial(z,x)} : \\frac{\\partial(u,v)}{\\partial(x,y)}$.",
+            "On the other hand, eliminating $\\phi$ from $\\phi(u, v) = 0$ gives $\\frac{\\partial(u,v)}{\\partial(y,z)}p + \\frac{\\partial(u,v)}{\\partial(z,x)}q = \\frac{\\partial(u,v)}{\\partial(x,y)}$.",
+            "Substituting the proportional values $P, Q, R$ confirms that $\\phi(u, v) = 0$ satisfies $Pp + Qq = R$."
+          ],
+          "note": "Always verify functional independence of $u$ and $v$ (their gradients $\\nabla u$ and $\\nabla v$ must not be parallel; e.g., do not pick $v = u^2$!).",
+          "seeAlso": "m257-fm-14-01, m257-fm-14-02, m257-fm-13-02"
+        },
+        {
+          "id": "m257-thm-06-02",
+          "course": "M257",
+          "topicId": "m257-thm-06",
+          "topicTitle": "Theory of First-Order PDEs (Lagrange, Charpit & Integral Types)",
+          "title": "Statement & Derivation of Charpit's Auxiliary Equations",
+          "fullTitle": "Compatibility Condition and Derivation of Charpit's Method for $f(x,y,z,p,q) = 0$",
+          "examTag": "2022-23 Q6b",
+          "badge": "DERIVATION",
+          "copyText": "\\begin{aligned} [f, g] &= \\frac{\\partial(f,g)}{\\partial(x,p)} + p\\frac{\\partial(f,g)}{\\partial(z,p)} + \\frac{\\partial(f,g)}{\\partial(y,q)} + q\\frac{\\partial(f,g)}{\\partial(z,q)} = 0 \\\\ \\implies &\\quad \\frac{dx}{-f_p} = \\frac{dy}{-f_q} = \\frac{dz}{-p f_p - q f_q} = \\frac{dp}{f_x + p f_z} = \\frac{dq}{f_y + q f_z} \\end{aligned}",
+          "keywords": "state Charpit method derivation compatibility condition Lagrange bracket auxiliary equations nonlinear PDE",
+          "rawLatex": "\\begin{aligned} [f, g] &= \\frac{\\partial(f,g)}{\\partial(x,p)} + p\\frac{\\partial(f,g)}{\\partial(z,p)} + \\frac{\\partial(f,g)}{\\partial(y,q)} + q\\frac{\\partial(f,g)}{\\partial(z,q)} = 0 \\\\ \\implies &\\quad \\frac{dx}{-f_p} = \\frac{dy}{-f_q} = \\frac{dz}{-p f_p - q f_q} = \\frac{dp}{f_x + p f_z} = \\frac{dq}{f_y + q f_z} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Charpit's method solves a general first-order nonlinear PDE $f(x,y,z,p,q) = 0$ by seeking a second compatible relation $g(x,y,z,p,q) = a$ such that solving $f = 0, g = a$ for $p, q$ makes $dz = p\\,dx + q\\,dy$ exact/integrable (requiring $\\frac{\\partial p}{\\partial y} + q\\frac{\\partial p}{\\partial z} = \\frac{\\partial q}{\\partial x} + p\\frac{\\partial q}{\\partial z}$).",
+          "useText": "Directly answers 2022-23 Q6b ('State Charpit's method'). State the goal (finding compatible $g = a$), write all five auxiliary ratios with exact signs, and state how $dz = p\\,dx + q\\,dy$ produces the complete integral.",
+          "stepsSummary": "Deriving Charpit's Auxiliary Equations",
+          "steps": [
+            "Differentiate $f(x,y,z,p,q) = 0$ and $g(x,y,z,p,q) = a$ with respect to $x$ and $y$, using $z_x = p, z_y = q$.",
+            "Eliminate $p_x$ and $q_y$ and equate mixed partials $p_y = q_x$ (the integrability condition for $dz = p\\,dx + q\\,dy$), yielding the vanishing bracket $[f, g] = 0$.",
+            "Expand $[f, g] = 0$ as a first-order linear homogeneous PDE for the unknown $g(x,y,z,p,q)$: $(-f_p)g_x + (-f_q)g_y + (-p f_p - q f_q)g_z + (f_x + p f_z)g_p + (f_y + q f_z)g_q = 0$.",
+            "Apply Lagrange's method to this 5-variable linear PDE to write Charpit's five auxiliary ratios."
+          ],
+          "note": "Check the signs of Charpit's ratios: the spatial denominators ($dx, dy, dz$) carry MINUS signs ($-f_p, -f_q, -pf_p - qf_q$), while the slope denominators ($dp, dq$) carry PLUS signs ($f_x + pf_z, f_y + qf_z$).",
+          "seeAlso": "m257-fm-15-01, m257-thm-06-03"
+        },
+        {
+          "id": "m257-thm-06-03",
+          "course": "M257",
+          "topicId": "m257-thm-06",
+          "topicTitle": "Theory of First-Order PDEs (Lagrange, Charpit & Integral Types)",
+          "title": "Complete, Singular & General Integrals of First-Order PDEs",
+          "fullTitle": "Classification and Geometric Meaning of Solutions of First-Order PDEs",
+          "examTag": "2024-25 Q6b · 2023-24 Q6b · 2022-23 Q6b · 2021-22 Q6b",
+          "badge": "CONCEPT",
+          "copyText": "\\begin{aligned} \\text{Complete Integral:} &\\quad F(x, y, z, a, b) = 0 \\quad (2 \\text{ independent arbitrary constants } a, b) \\\\ \\text{Singular Integral:} &\\quad \\text{Envelope of the 2-parameter family } (F = F_a = F_b = 0),\\; \\text{no arbitrary constants} \\\\ \\text{General Integral:} &\\quad \\text{Envelope of 1-parameter subfamily } b = \\phi(a) \\;(F = 0,\\; F_a + \\phi'(a)F_b = 0) \\end{aligned}",
+          "keywords": "complete integral singular integral general integral envelope arbitrary constant arbitrary function geometry",
+          "rawLatex": "\\begin{aligned} \\text{Complete Integral:} &\\quad F(x, y, z, a, b) = 0 \\quad (2 \\text{ independent arbitrary constants } a, b) \\\\ \\text{Singular Integral:} &\\quad \\text{Envelope of the 2-parameter family } (F = F_a = F_b = 0),\\; \\text{no arbitrary constants} \\\\ \\text{General Integral:} &\\quad \\text{Envelope of 1-parameter subfamily } b = \\phi(a) \\;(F = 0,\\; F_a + \\phi'(a)F_b = 0) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "A first-order PDE in two independent variables $(x,y)$ admits three distinct classes of integrals: (1) a Complete Integral $F(x,y,z,a,b)=0$ containing two independent arbitrary constants (matching the number of independent variables); (2) a Singular Integral containing NO arbitrary constants and NOT obtainable by assigning constant values to $a, b$, representing geometrically the envelope surface tangent to all members of the complete-integral family; and (3) a General Integral containing one arbitrary function $\\phi(a)$ formed as the envelope of the 1-parameter subfamily $b = \\phi(a)$.",
+          "useText": "Clarifies why linear PDEs ($Pp + Qq = R$) never have singular integrals (their characteristics never form an envelope), whereas nonlinear PDEs like Clairaut's $z = px + qy + f(p,q)$ or $2(z + px + qy) = yp^2$ can have a singular envelope.",
+          "note": "Always distinguish between a candidate $a,b$-eliminant (which might be a cusp/node locus rather than a true solution) and a verified Singular Integral that actually satisfies $f(x,y,z,p,q) = 0$.",
+          "seeAlso": "m257-fm-15-03, m257-thm-06-02"
+        }
+      ]
+    },
+    {
+      "id": "m257-thm-07",
+      "course": "M257",
+      "title": "Derivations & Physical Interpretations of Wave and Heat Equations",
+      "freqBadge": "5/5",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "m257-thm-07-01",
+          "course": "M257",
+          "topicId": "m257-thm-07",
+          "topicTitle": "Derivations & Physical Interpretations of Wave and Heat Equations",
+          "title": "1D Wave Equation Derivation & Standing-Wave Physical Interpretation",
+          "fullTitle": "Separation-of-Variables Derivation of the Vibrating String Solution and Normal-Mode Physics",
+          "examTag": "2024-25 Q8b · 2022-23 Q8b · 2020-21 Q8b · 2018-19 Q8",
+          "badge": "DERIVATION",
+          "copyText": "\\begin{aligned} u(x,t) = X(x)T(t) &\\implies \\frac{X''}{X} = \\frac{T''}{c^2 T} = -p^2 \\quad (\\text{since } k \\ge 0 \\implies u \\equiv 0) \\\\ u_n(x,t) &= \\left[A_n \\cos(\\omega_n t) + B_n \\sin(\\omega_n t)\\right] \\sin\\!\\left(\\frac{n\\pi x}{L}\\right), \\qquad \\omega_n = \\frac{n\\pi c}{L},\\quad f_n = \\frac{nc}{2L} \\end{aligned}",
+          "keywords": "wave equation derivation separation of variables physical interpretation standing waves normal modes harmonics nodes frequency",
+          "rawLatex": "\\begin{aligned} u(x,t) = X(x)T(t) &\\implies \\frac{X''}{X} = \\frac{T''}{c^2 T} = -p^2 \\quad (\\text{since } k \\ge 0 \\implies u \\equiv 0) \\\\ u_n(x,t) &= \\left[A_n \\cos(\\omega_n t) + B_n \\sin(\\omega_n t)\\right] \\sin\\!\\left(\\frac{n\\pi x}{L}\\right), \\qquad \\omega_n = \\frac{n\\pi c}{L},\\quad f_n = \\frac{nc}{2L} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Each term $u_n(x,t)$ represents the $n$-th normal mode (standing wave) of a taut elastic string of length $L$ with fixed endpoints. Physically, the total vibration $u(x,t) = \\sum_{n=1}^{\\infty} u_n(x,t)$ is a superposition of infinitely many harmonic standing waves: $n = 1$ is the fundamental mode (frequency $f_1 = c/(2L)$), and $n = 2, 3, \\dots$ are the $n$-th harmonics (overtones) oscillating at integer multiples $f_n = n f_1$ with $n - 1$ interior stationary nodes at $x = kL/n$. Because there is no damping term, the motion is strictly periodic with period $T = 2L/c$ and conserves mechanical energy.",
+          "useText": "Directly answers 'Give a physical interpretation of the solution' explicitly requested in 2022-23 Q8b and 2020-21 Q8b! Mention standing waves, fundamental frequency, harmonics/overtones, nodes, and superposition (or d'Alembert counter-propagating waves via $2\\sin(kx)\\cos(\\omega t) = \\sin(kx - \\omega t) + \\sin(kx + \\omega t)$).",
+          "stepsSummary": "Full Separation-of-Variables Proof",
+          "steps": [
+            "Assume $u(x,t) = X(x)T(t) \\not\\equiv 0$ and substitute into $u_{tt} = c^2 u_{xx}$ to get $\\frac{X''}{X} = \\frac{T''}{c^2 T} = k$.",
+            "Test $k = 0$ ($X = ax + b$) and $k = +p^2 > 0$ ($X = a\\cosh px + b\\sinh px$): applying $X(0) = X(L) = 0$ forces $a = b = 0$ (trivial solution).",
+            "Take $k = -p^2 < 0$: $X(x) = a\\cos px + b\\sin px$. Setting $X(0) = 0 \\implies a = 0$; $X(L) = b\\sin(pL) = 0$ ($b \\neq 0$) gives eigenvalues $p_n = \\frac{n\\pi}{L}$ ($n = 1, 2, \\dots$).",
+            "Solve $T'' + (c p_n)^2 T = 0$ to obtain $T_n(t) = A_n\\cos(\\frac{n\\pi c t}{L}) + B_n\\sin(\\frac{n\\pi c t}{L})$.",
+            "Superpose all $n \\ge 1$ modes by linearity and use Fourier sine orthogonality on $[0, L]$ to determine $A_n$ and $B_n$ from $u(x,0)$ and $u_t(x,0)$."
+          ],
+          "note": "For the midpoint-plucked string (2022-23 Q8b), all even harmonics ($n = 2, 4, \\dots$) have a node at the midpoint $x = L/2$ and therefore carry zero amplitude ($A_{2k} = 0$).",
+          "seeAlso": "m257-fm-19-01, m257-fm-19-02, m257-thm-07-02"
+        },
+        {
+          "id": "m257-thm-07-02",
+          "course": "M257",
+          "topicId": "m257-thm-07",
+          "topicTitle": "Derivations & Physical Interpretations of Wave and Heat Equations",
+          "title": "1D Heat Equation Derivation & Thermal Diffusion Interpretation",
+          "fullTitle": "Separation-of-Variables Derivation of the 1D Heat Conduction Solution and Steady-State Convergence",
+          "examTag": "2024-25 Q5c, Q8a · 2023-24 Q8c · 2021-22 Q5b, Q8b",
+          "badge": "DERIVATION",
+          "copyText": "\\begin{aligned} u(x,t) = X(x)T(t) &\\implies \\frac{X''}{X} = \\frac{T'}{c^2 T} = -p^2 \\\\ u(x,t) &= u_s(x) + \\sum_{n=1}^{\\infty} b_n \\sin\\!\\left(\\frac{n\\pi x}{L}\\right) e^{-\\left(\\frac{n\\pi c}{L}\\right)^2 t} \\xrightarrow{t \\to \\infty} u_s(x) \\end{aligned}",
+          "keywords": "heat equation derivation separation of variables thermal diffusion irreversible decay steady state linear profile",
+          "rawLatex": "\\begin{aligned} u(x,t) = X(x)T(t) &\\implies \\frac{X''}{X} = \\frac{T'}{c^2 T} = -p^2 \\\\ u(x,t) &= u_s(x) + \\sum_{n=1}^{\\infty} b_n \\sin\\!\\left(\\frac{n\\pi x}{L}\\right) e^{-\\left(\\frac{n\\pi c}{L}\\right)^2 t} \\xrightarrow{t \\to \\infty} u_s(x) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "bodyText": "Unlike the reversible, oscillatory wave equation (2nd-order in $t$), the 1D heat equation $u_t = c^2 u_{xx}$ is 1st-order in $t$ and describes irreversible thermal diffusion. Every spatial harmonic $n$ decays exponentially at rate $(n\\pi c/L)^2 \\propto n^2$, so high-frequency sharp temperature gradients smooth out much faster than low-frequency modes. As $t \\to \\infty$, the transient $v(x,t) \\to 0$ completely and the bar settles monotonically to the unique linear steady-state temperature profile $u_s(x) = T_1 + \\frac{T_2 - T_1}{L}x$ (zero when $T_1 = T_2 = 0$).",
+          "useText": "Gives the complete separation-of-variables derivation required for 15-20 mark Heat Equation questions (2024-25 Q8a, 2023-24 Q8c, 2021-22 Q8b) and explains why $k > 0$ is rejected physically (it would cause temperature to diverge exponentially to $\\infty$ as $t \\to \\infty$).",
+          "stepsSummary": "Heat Equation Separation-of-Variables Proof",
+          "steps": [
+            "For non-zero end temperatures $T_1, T_2$, set $u(x,t) = u_s(x) + v(x,t)$ where $u_s''(x) = 0$ yields $u_s(x) = T_1 + \\frac{T_2 - T_1}{L}x$ and $v$ satisfies homogeneous BCs $v(0,t) = v(L,t) = 0$.",
+            "Substitute $v(x,t) = X(x)T(t)$ into $v_t = c^2 v_{xx}$ to get $\\frac{X''}{X} = \\frac{T'}{c^2 T} = k$.",
+            "Reject $k > 0$ (unbounded exponential growth in $t$ and trivial under $X(0)=X(L)=0$) and $k = 0$ (trivial under zero BCs); set $k = -p^2 < 0$.",
+            "Apply $X(0) = X(L) = 0$ to obtain $X_n(x) = \\sin(\\frac{n\\pi x}{L})$ and integrate $T' + c^2 p_n^2 T = 0$ to get $T_n(t) = e^{-(n\\pi c/L)^2 t}$.",
+            "Superpose all $n \\ge 1$ modes and compute $b_n = \\frac{2}{L}\\int_0^L [f(x) - u_s(x)]\\sin(\\frac{n\\pi x}{L})\\,dx$."
+          ],
+          "note": "In steady state ($u_t = 0$), the heat equation reduces to Laplace's 1D equation $u_{xx} = 0$, proving that any steady-state temperature profile in a laterally insulated uniform rod MUST be linear in $x$.",
+          "seeAlso": "m257-fm-20-01, m257-fm-20-02, m257-fm-13-01"
+        }
+      ]
+    }
+  ]
+}

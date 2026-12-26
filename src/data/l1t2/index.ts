@@ -4,7 +4,7 @@ import type { CourseCorpusLoader, CourseCorpusPayload } from '../../utils/course
  * L1-T2 per-course corpus index.
  *
  * Drop one JSON file per course into this folder (for example `eee105.json`,
- * `m257.json`, `chem101.json`, `hum.json`). Each file must match
+ * `math257.json`, `chem101.json`, `hum277.json`). Each file must match
  * `CourseCorpusPayload`:
  *
  *   {

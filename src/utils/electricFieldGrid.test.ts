@@ -3,20 +3,65 @@ import assert from 'node:assert/strict';
 import {
   FIELD_BASE_RADIUS_PX,
   FIELD_MAX_RADIUS_PX,
+  FIELD_OVERSCAN_PX,
   createFieldLattice,
   createInitialElectricFieldState,
   stepElectricField,
 } from './electricFieldGrid.ts';
 
-test('createFieldLattice generates evenly spaced home dots inside bounds', () => {
-  const dots = createFieldLattice(140, 70, 14);
-  assert.equal(dots.length, 50);
-  for (const d of dots) {
+test('createFieldLattice generates evenly spaced home dots with overscan padding beyond all edges', () => {
+  const interiorOnly = createFieldLattice(140, 70, 14, 0);
+  assert.equal(interiorOnly.length, 50);
+  for (const d of interiorOnly) {
     assert.ok(d.homeX > 0 && d.homeX < 140);
     assert.ok(d.homeY > 0 && d.homeY < 70);
     assert.equal(d.x, d.homeX);
     assert.equal(d.y, d.homeY);
   }
+
+  const padded = createFieldLattice(140, 70, 14);
+  assert.ok(padded.length > interiorOnly.length);
+  const minX = Math.min(...padded.map((d) => d.homeX));
+  const maxX = Math.max(...padded.map((d) => d.homeX));
+  const minY = Math.min(...padded.map((d) => d.homeY));
+  const maxY = Math.max(...padded.map((d) => d.homeY));
+  assert.ok(minX <= -FIELD_OVERSCAN_PX + 14);
+  assert.ok(maxX >= 140 + FIELD_OVERSCAN_PX - 14);
+  assert.ok(minY <= -FIELD_OVERSCAN_PX + 14);
+  assert.ok(maxY >= 70 + FIELD_OVERSCAN_PX - 14);
+});
+
+test('stepElectricField pulls overscan dots across the top edge to prevent border gaps', () => {
+  const dots = createFieldLattice(600, 196, 14);
+  const state = createInitialElectricFieldState(600, 196);
+  state.hovered = true;
+  state.targetX = 300;
+  state.targetY = 56;
+  state.currX = 300;
+  state.currY = 56;
+  state.lastFrameMs = 0;
+  state.lastMoveMs = 0;
+
+  for (let t = 16; t <= 2500; t += 16) {
+    stepElectricField(state, dots, t);
+  }
+
+  const backfilledTopDots = dots.filter(
+    (d) => d.homeY < 0 && d.y > 0 && Math.abs(d.x - 300) < 60
+  );
+  assert.ok(
+    backfilledTopDots.length > 0,
+    'Expected overscan dots from above the top edge to pull into the visible top strip'
+  );
+  const topmostVisibleY = Math.min(
+    ...dots
+      .filter((d) => d.y >= 0 && Math.abs(d.x - 300) < 20)
+      .map((d) => d.y)
+  );
+  assert.ok(
+    topmostVisibleY < 14,
+    `Expected no top-edge gap wider than one lattice spacing (got ${topmostVisibleY.toFixed(2)}px)`
+  );
 });
 
 test('stepElectricField pulls nearby dots toward the pointer while distant dots stay at home', () => {

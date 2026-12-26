@@ -128,6 +128,7 @@ export const DashboardElectricField = memo(function DashboardElectricField({
         const dot = dots[i];
         const drawX = staticMode ? dot.homeX : dot.x;
         const drawY = staticMode ? dot.homeY : dot.y;
+        if (drawX < -4 || drawX > width + 4 || drawY < -4 || drawY > height + 4) continue;
         const dx = state.currX - drawX;
         const dy = state.currY - drawY;
         const distSq = dx * dx + dy * dy;

@@ -5,6 +5,7 @@ import {
   groupVisibleSectionsByCourse,
   type GroupableSectionItem,
 } from './courseLedger';
+import { TERM_REGISTRY } from '../termConfig';
 
 function makeItem(
   id: string,
@@ -77,12 +78,33 @@ test('groupVisibleSectionsByCourse places GEN after dynamic future-semester cour
     makeItem('gen-1', 'GEN', [false]),
     makeItem('hum-1', 'HUM', [false]),
     makeItem('eee105-1', 'EEE105', [true]),
-    makeItem('m257-1', 'M257', [false]),
+    makeItem('math257-1', 'MATH257', [false]),
   ];
 
   const groups = groupVisibleSectionsByCourse(input);
   assert.deepEqual(
     groups.map((g) => g.course),
-    ['HUM', 'EEE105', 'M257', 'GEN']
+    ['HUM', 'EEE105', 'MATH257', 'GEN']
   );
+});
+
+test('groupVisibleSectionsByCourse follows L1-T2 configured course order with GEN last', () => {
+  const input = [
+    makeItem('gen-1', 'GEN', [false]),
+    makeItem('chem101-1', 'CHEM101', [true, false]),
+    makeItem('math257-1', 'MATH257', [false, true]),
+    makeItem('eee105-1', 'EEE105', [true]),
+  ];
+
+  const groups = groupVisibleSectionsByCourse(input, TERM_REGISTRY.l1t2);
+  assert.deepEqual(
+    groups.map((g) => g.course),
+    ['EEE105', 'MATH257', 'CHEM101', 'GEN']
+  );
+  assert.equal(groups[0].meta.displayCode, 'EEE 105');
+  assert.equal(groups[0].meta.fullTitle, 'Electrical Circuits II');
+  assert.equal(groups[1].meta.displayCode, 'MATH 257');
+  assert.equal(groups[1].meta.fullTitle, 'Ordinary & Partial Differential Equations');
+  assert.equal(groups[2].meta.displayCode, 'CHEM 101');
+  assert.equal(groups[2].meta.fullTitle, 'Chemistry I');
 });

@@ -74,15 +74,17 @@ export function usePersistedAppState({
     loadedTermConfigRef.current = termConfig;
     loadedTermDefaultsRef.current = termDefaults;
     suppressNextStorageWriteRef.current = true;
-    setPersisted(
-      safeReadStorage(
-        storageKey,
-        termDefaults,
-        undefined,
-        allowedCourseCodes,
-        termConfig
-      )
+    const loadedNextTermState = safeReadStorage(
+      storageKey,
+      termDefaults,
+      undefined,
+      allowedCourseCodes,
+      termConfig
     );
+    setPersisted({
+      ...loadedNextTermState,
+      course: 'ALL',
+    });
   }, [storageKey, allowedCourseCodes, termConfig, termDefaults]);
 
   useEffect(() => {

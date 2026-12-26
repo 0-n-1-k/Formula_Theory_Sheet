@@ -1371,7 +1371,7 @@ body[data-course="ALL"],
   --course-signal-border: rgba(76, 201, 255, 0.38);
 }
 
-[data-c="M257"], [data-course="M257"] {
+[data-c="MATH257"], [data-course="MATH257"] {
   --course-signal: #c08bff;
   --course-signal-soft: rgba(192, 139, 255, 0.14);
   --course-signal-border: rgba(192, 139, 255, 0.38);

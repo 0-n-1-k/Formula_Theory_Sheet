@@ -79,9 +79,9 @@ export const TERM_REGISTRY: Readonly<Record<TermId, TermConfig>> = {
     defaultExamDate: '',
     courses: [
       { code: 'EEE105', badge: 'EEE 105', label: 'Electrical Circuits II' },
-      { code: 'M257', badge: 'MATH 257', label: 'ODE & Linear Algebra' },
-      { code: 'PHY165', badge: 'PHY 165', label: 'EM & Modern Physics' },
-      { code: 'CHEM101', badge: 'CHEM 101', label: 'Chemistry' },
+      { code: 'MATH257', badge: 'MATH 257', label: 'Ordinary & Partial Differential Equations' },
+      { code: 'PHY165', badge: 'PHY 165', label: 'Electricity, Magnetism & Modern Physics' },
+      { code: 'CHEM101', badge: 'CHEM 101', label: 'Chemistry I' },
       { code: 'HUM277', badge: 'HUM 277', label: 'Fundamentals of Economics' },
       { code: 'GEN', badge: 'GEN', label: 'Math & Constants' },
     ],

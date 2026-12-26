@@ -35,6 +35,7 @@ export interface AppSidebarProps {
   selectedTopicId: string;
   activePracticeModule: PracticeSubModule | undefined;
   sectionById: ReadonlyMap<string, TopicSectionRecord>;
+  lazyCorpusLoading?: boolean;
   onCloseSidebar: () => void;
   onTogglePhoneTerm: () => void;
   onClosePhoneTerm: () => void;
@@ -65,6 +66,7 @@ export const AppSidebar = memo(function AppSidebar({
   selectedTopicId,
   activePracticeModule,
   sectionById,
+  lazyCorpusLoading = false,
   onCloseSidebar,
   onTogglePhoneTerm,
   onClosePhoneTerm,
@@ -74,8 +76,30 @@ export const AppSidebar = memo(function AppSidebar({
   onOpenTopicContextMenu,
   onSelectPracticeModule,
 }: AppSidebarProps) {
-  const renderTopicNavList = (groups: ReadonlyArray<SidebarNavGroup>) =>
-    groups.map((group) => {
+  const renderTopicNavList = (groups: ReadonlyArray<SidebarNavGroup>) => {
+    if (lazyCorpusLoading) {
+      return (
+        <div className="fmnavrow">
+          <b>{activeTermConfig.compactCode} INDEX</b>
+          <p className="fmnav-empty">Loading course modules...</p>
+        </div>
+      );
+    }
+
+    const hasVisibleGroup = groups.some(
+      (group) => course === 'ALL' || group.course === course
+    );
+
+    if (!hasVisibleGroup && course !== 'ALL') {
+      return (
+        <div className="fmnavrow" data-c={course}>
+          <b>{activeCourseBadge}</b>
+          <p className="fmnav-empty">No cards ingested for this course yet.</p>
+        </div>
+      );
+    }
+
+    return groups.map((group) => {
       const rowHidden = course !== 'ALL' && group.course !== course;
       return (
         <div
@@ -141,6 +165,7 @@ export const AppSidebar = memo(function AppSidebar({
         </div>
       );
     });
+  };
 
   return (
     <aside

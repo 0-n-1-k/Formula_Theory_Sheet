@@ -165,6 +165,41 @@
           "bodyText": "Parameters: $R$ in $\\Omega$, $C$ in $\\text{F}$, $\\omega = 2\\pi f$ in $\\text{rad/s}$; $\\theta$ is the phase shift of $\\mathbf{V}_o$ relative to $\\mathbf{V}_i$.",
           "useText": "Standard Sadiku Ch. 9.8 application: a single RC stage provides $0^\\circ$ to $90^\\circ$ phase shift (lag across $C$, lead across $R$). Cascade multiple buffered stages if shifts beyond $90^\\circ$ are needed.",
           "examTag": "Sadiku Ch. 9.8 · Senior Guide"
+        },
+        {
+          "id": "eee105-fm-01-11",
+          "course": "EEE105",
+          "topicId": "eee105-fm-01",
+          "topicTitle": "Phasors, Impedance & AC Circuit Theorems",
+          "title": "Phasor Diagrams & Current Locus (Varying $X_L$ in Parallel RL–RC)",
+          "keywords": "phasor diagram reference I2 current locus diagram semicircle varying XL operating points minimum current unity pf",
+          "rawLatex": "\\mathbf{I}_L(X_L) = \\frac{\\mathbf{V}}{R_L + jX_L} = \\frac{V}{R_L}\\cos\\theta_L\\,\\angle -\\theta_L, \\qquad \\text{Locus diameter} = \\frac{V}{R_L}, \\qquad \\mathbf{I} = \\mathbf{I}_C + \\mathbf{I}_L",
+          "fmmDisplayMode": true,
+          "copyText": "\\mathbf{I}_L(X_L) = \\frac{\\mathbf{V}}{R_L + jX_L} = \\frac{V}{R_L}\\cos\\theta_L\\,\\angle -\\theta_L, \\qquad \\text{Locus diameter} = \\frac{V}{R_L}, \\qquad \\mathbf{I} = \\mathbf{I}_C + \\mathbf{I}_L",
+          "bodyText": "Parameters: With supply voltage $\\mathbf{V} = V\\angle 0^\\circ$ as reference, as $X_L$ varies from $0$ to $\\infty$, $\\theta_L = \\tan^{-1}(X_L/R_L)$ sweeps $0^\\circ \\to 90^\\circ$, so the tip of $\\mathbf{I}_L$ traces a semicircle of diameter $V/R_L$ in Quadrant IV (from $(V/R_L, 0)$ to $(0, 0)$). Adding fixed capacitive current $\\mathbf{I}_C$ shifts this semicircle upward by $\\mathbf{I}_C$ to give the locus of total current $\\mathbf{I}$.",
+          "useText": "For a circuit phasor diagram using a branch current $\\mathbf{I}_2$ as reference (2014–15 Q7a), work BACKWARD from the load: draw $\\mathbf{I}_2$ along $0^\\circ$, build $\\mathbf{V}_{R2}$ (in phase) and $\\mathbf{V}_{L1}$ ($+90^\\circ$) to get $\\mathbf{V}_{C1} = \\mathbf{V}_{R2} + \\mathbf{V}_{L1}$, draw $\\mathbf{I}_1$ leading $\\mathbf{V}_{C1}$ by $90^\\circ$, sum $\\mathbf{I} = \\mathbf{I}_1 + \\mathbf{I}_2$, and add $\\mathbf{V}_{R1}$ (in phase with $\\mathbf{I}$) to get $\\mathbf{V}_s$.",
+          "examTag": "2022–23 Q1a · 2014–15 Q7a · 2013–14 Q7a",
+          "stepsSummary": "Key operating points on the shifted locus of I",
+          "steps": [
+            "At $X_L = 0$: $\\mathbf{I}_L = V/R_L\\angle 0^\\circ$ (maximum real current).",
+            "At $X_L = \\infty$: $\\mathbf{I}_L = 0$, so $\\mathbf{I} = \\mathbf{I}_C$ (purely capacitive branch).",
+            "Unity power factor (resonance): intersections of the shifted semicircle with the horizontal $\\mathbf{V}$-axis ($0, 1$, or $2$ points depending on whether $\\operatorname{Im}(\\mathbf{I}_C) \\le V/(2R_L)$).",
+            "Minimum total current $|\\mathbf{I}|_{\\min}$ (maximum $|Z|$): point on the semicircle closest to the origin (along the line from origin through the semicircle center)."
+          ]
+        },
+        {
+          "id": "eee105-fm-01-12",
+          "course": "EEE105",
+          "topicId": "eee105-fm-01",
+          "topicTitle": "Phasors, Impedance & AC Circuit Theorems",
+          "title": "Unknown-Voltage Parallel Branch Power Allocation",
+          "keywords": "total power both branches 2200 W unknown voltage conductance G1 G2 branch current power",
+          "rawLatex": "P_T = P_1 + P_2 = V_{\\text{rms}}^2\\,(G_1 + G_2) = V_{\\text{rms}}^2\\left(\\frac{R_1}{R_1^2 + X_1^2} + \\frac{R_2}{R_2^2 + X_2^2}\\right) \\implies V_{\\text{rms}} = \\sqrt{\\frac{P_T}{G_1 + G_2}}",
+          "fmmDisplayMode": true,
+          "copyText": "P_T = P_1 + P_2 = V_{\\text{rms}}^2\\,(G_1 + G_2) = V_{\\text{rms}}^2\\left(\\frac{R_1}{R_1^2 + X_1^2} + \\frac{R_2}{R_2^2 + X_2^2}\\right) \\implies V_{\\text{rms}} = \\sqrt{\\frac{P_T}{G_1 + G_2}}",
+          "bodyText": "Parameters: $G_k = \\operatorname{Re}(Y_k) = R_k/(R_k^2 + X_k^2)$ is the conductance of parallel branch $k$; $V_{\\text{rms}}$ is the common unknown terminal voltage.",
+          "useText": "Directly solves the recurring BUET problem where total power $P_T = 2200\\text{ W}$ across two parallel branches (e.g., $(6 + j8)\\,\\Omega \\parallel 20\\,\\Omega$) is given without $V$. Solve for $V_{\\text{rms}}$ from $G_1 + G_2$ first, then compute $\\mathbf{I}_1 = V/Z_1$, $\\mathbf{I}_2 = V/Z_2$, $\\mathbf{I} = \\mathbf{I}_1 + \\mathbf{I}_2$, and $P_k = V_{\\text{rms}}^2 G_k$.",
+          "examTag": "2021–22 Q7b · 2010–11 Q2a"
         }
       ]
     },
@@ -454,6 +489,41 @@
           "bodyText": "Parameters: Two identical resistive lamps ($Z_a = Z_c = R$) and a capacitor ($Z_b = -jX_C$) connected in 3-wire Y (or one $R$, one $L$, and a high-impedance voltmeter).",
           "useText": "Because the unbalanced reactive branch shifts the floating neutral $N$, the two resistive phases receive unequal voltages ($|V_{aN}| \\neq |V_{cN}|$). For a capacitive branch on phase $b$, the lamp on the phase LAGGING the capacitor ($c$ in $abc$, $a$ in $acb$) glows brighter; for an inductive branch on phase $b$, the phase LEADING the inductor reads higher voltage.",
           "examTag": "2015–16 Q8a · 2013–14 Q2b"
+        },
+        {
+          "id": "eee105-fm-03-11",
+          "course": "EEE105",
+          "topicId": "eee105-fm-03",
+          "topicTitle": "Three-Phase Circuits, Power & Wattmeter Methods",
+          "title": "Three-Origin Vector Diagram for Balanced Y and $\\Delta$ Loads",
+          "keywords": "three origin vector diagram balanced 3 phase Y delta abc acb lagging pf line voltage line current",
+          "rawLatex": "\\begin{aligned} \\text{For } abc\\text{ sequence (lag }\\theta\\text{):}\\quad & \\angle(\\mathbf{V}_{ab},\\mathbf{I}_a) = 30^\\circ + \\theta, \\qquad \\angle(\\mathbf{V}_{ac},\\mathbf{I}_a) = \\theta - 30^\\circ \\\\ \\text{For } acb\\text{ sequence (lag }\\theta\\text{):}\\quad & \\angle(\\mathbf{V}_{ab},\\mathbf{I}_a) = \\theta - 30^\\circ, \\qquad \\angle(\\mathbf{V}_{ac},\\mathbf{I}_a) = 30^\\circ + \\theta \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} \\text{For } abc\\text{ sequence (lag }\\theta\\text{):}\\quad & \\angle(\\mathbf{V}_{ab},\\mathbf{I}_a) = 30^\\circ + \\theta, \\qquad \\angle(\\mathbf{V}_{ac},\\mathbf{I}_a) = \\theta - 30^\\circ \\\\ \\text{For } acb\\text{ sequence (lag }\\theta\\text{):}\\quad & \\angle(\\mathbf{V}_{ab},\\mathbf{I}_a) = \\theta - 30^\\circ, \\qquad \\angle(\\mathbf{V}_{ac},\\mathbf{I}_a) = 30^\\circ + \\theta \\end{aligned}",
+          "bodyText": "Parameters: The three vertices $(a, b, c)$ of the closed equilateral line-voltage triangle ($\\mathbf{V}_{ab} + \\mathbf{V}_{bc} + \\mathbf{V}_{ca} = 0$) serve as THREE separate origins from which the three line currents $\\mathbf{I}_a, \\mathbf{I}_b, \\mathbf{I}_c$ are drawn.",
+          "useText": "Because line-to-line voltages and line currents have the EXACT same angular relation whether the balanced load is Y or $\\Delta$, the three-origin diagram is universal. Always orient the voltage triangle to match the requested sequence ($abc$ vs. $acb$) before drawing $\\mathbf{I}_a, \\mathbf{I}_b, \\mathbf{I}_c$ lagging their respective Y-phase directions by $\\theta = \\cos^{-1}(\\text{pf})$.",
+          "examTag": "2015–16 Q5c · 2012–13 Q2a · 2010–11 Q6a",
+          "stepsSummary": "Drawing the 3-origin vector diagram",
+          "steps": [
+            "Draw the equilateral triangle of line voltages $\\mathbf{V}_{ab}, \\mathbf{V}_{bc}, \\mathbf{V}_{ca}$ (for $abc$: $\\mathbf{V}_{ab}$ at $0^\\circ$, $\\mathbf{V}_{bc}$ at $-120^\\circ$, $\\mathbf{V}_{ca}$ at $+120^\\circ$; for $acb$: swap $-120^\\circ$ and $+120^\\circ$).",
+            "Locate the centroid (neutral $n$) and draw light dashed radial lines from $n$ to vertices $a, b, c$ representing $\\mathbf{V}_{an}, \\mathbf{V}_{bn}, \\mathbf{V}_{cn}$ ($30^\\circ$ from the triangle sides).",
+            "At each vertex ($a, b, c$ as its own origin), draw line currents $\\mathbf{I}_a, \\mathbf{I}_b, \\mathbf{I}_c$ lagging the corresponding radial direction $\\mathbf{V}_{an}, \\mathbf{V}_{bn}, \\mathbf{V}_{cn}$ by $\\theta = \\cos^{-1}(\\text{pf})$ (e.g., $36.87^\\circ$ for $0.8$ lag, $53.13^\\circ$ for $0.6$ lag).",
+            "Label the exact angles between $\\mathbf{I}_a$ and the adjacent triangle sides ($30^\\circ + \\theta$ and $\\theta - 30^\\circ$)."
+          ]
+        },
+        {
+          "id": "eee105-fm-03-12",
+          "course": "EEE105",
+          "topicId": "eee105-fm-03",
+          "topicTitle": "Three-Phase Circuits, Power & Wattmeter Methods",
+          "title": "Motor Efficiency & Combined Two-Wattmeter Readings",
+          "keywords": "motor efficiency eta input power output power two balanced loads wattmeter readings additive",
+          "rawLatex": "\\begin{aligned} P_{\\text{in}} &= \\frac{P_{\\text{out}}}{\\eta}, \\qquad I_L = \\frac{P_{\\text{in}}}{\\sqrt{3}\\,V_L\\,\\text{pf}} \\\\ \\text{Two parallel loads (same hookup):}\\quad & W_{1,\\text{tot}} = W_{1A} + W_{1B}, \\qquad W_{2,\\text{tot}} = W_{2A} + W_{2B} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} P_{\\text{in}} &= \\frac{P_{\\text{out}}}{\\eta}, \\qquad I_L = \\frac{P_{\\text{in}}}{\\sqrt{3}\\,V_L\\,\\text{pf}} \\\\ \\text{Two parallel loads (same hookup):}\\quad & W_{1,\\text{tot}} = W_{1A} + W_{1B}, \\qquad W_{2,\\text{tot}} = W_{2A} + W_{2B} \\end{aligned}",
+          "bodyText": "Parameters: $\\eta$ is motor efficiency ($0 < \\eta \\le 1$); $W_{1A}, W_{2A}$ and $W_{1B}, W_{2B}$ are individual two-wattmeter readings of two balanced loads connected across the same 3-phase supply.",
+          "useText": "Because wattmeter readings are linear in line current ($W_1 = \\operatorname{Re}\\{\\mathbf{V}_{ac}(\\mathbf{I}_{aA}^* + \\mathbf{I}_{aB}^*)\\}$), when two balanced loads are measured separately with identical wattmeter connections and then paralleled, the combined higher-range wattmeters read strictly $W_{1A} + W_{1B}$ and $W_{2A} + W_{2B}$ (2017–18 Q8b)!",
+          "examTag": "2017–18 Q8b · 2012–13 Q2b"
         }
       ]
     },
@@ -740,6 +810,35 @@
           "bodyText": "Parameters: $H_v, H_i$ are dimensionless voltage and current gains; $Z(\\omega)$ is transfer impedance (transimpedance); $Y(\\omega)$ is transfer admittance (transadmittance). Poles are roots of the denominator; zeros are roots of the numerator.",
           "useText": "Check carefully what input/output ratio the problem defines as $H(\\omega)$: e.g., 2019–20 Q3b specifies a current-driven ladder and asks for transfer impedance $H(\\omega) = \\mathbf{V}_o(\\omega)/\\mathbf{I}(\\omega)$ evaluated at $\\omega_0 = 1\\text{ rad/s}$.",
           "examTag": "2019–20 Q3b · Sadiku Ch. 14.2"
+        },
+        {
+          "id": "eee105-fm-05-10",
+          "course": "EEE105",
+          "topicId": "eee105-fm-05",
+          "topicTitle": "Resonance, Passive Filters & Scaling",
+          "title": "Parallel Resonance Varying $C$ (0, 1, or 2 Points) & Max-$|Z|$ Condition",
+          "keywords": "parallel resonance varying C two resonant points no resonance quadratic maximum impedance Rz max",
+          "rawLatex": "\\begin{aligned} (R_L + jX_L)\\parallel (R_C - jX_C):\\quad & X_C^2 - \\left(\\frac{R_L^2 + X_L^2}{X_L}\\right)X_C + R_C^2 = 0 \\\\ \\text{Roots exist iff }\\frac{R_L^2 + X_L^2}{X_L} \\ge 2R_C:\\quad & X_C = \\frac{1}{2}\\left[\\frac{R_L^2+X_L^2}{X_L} \\pm \\sqrt{\\left(\\frac{R_L^2+X_L^2}{X_L}\\right)^2 - 4R_C^2}\\right] \\\\ \\text{Maximum }|Z|\\;(\\min |Y|):\\quad & X_{C,\\max|Z|} = R_C\\cot\\!\\left(\\frac{\\alpha}{2}\\right), \\qquad \\tan\\alpha = \\frac{|B_L|}{G_L + \\frac{1}{2R_C}} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} (R_L + jX_L)\\parallel (R_C - jX_C):\\quad & X_C^2 - \\left(\\frac{R_L^2 + X_L^2}{X_L}\\right)X_C + R_C^2 = 0 \\\\ \\text{Roots exist iff }\\frac{R_L^2 + X_L^2}{X_L} \\ge 2R_C:\\quad & X_C = \\frac{1}{2}\\left[\\frac{R_L^2+X_L^2}{X_L} \\pm \\sqrt{\\left(\\frac{R_L^2+X_L^2}{X_L}\\right)^2 - 4R_C^2}\\right] \\\\ \\text{Maximum }|Z|\\;(\\min |Y|):\\quad & X_{C,\\max|Z|} = R_C\\cot\\!\\left(\\frac{\\alpha}{2}\\right), \\qquad \\tan\\alpha = \\frac{|B_L|}{G_L + \\frac{1}{2R_C}} \\end{aligned}",
+          "bodyText": "Parameters: $G_L = R_L/(R_L^2+X_L^2)$ and $B_L = -X_L/(R_L^2+X_L^2)$ are the fixed inductive branch conductance and susceptance; $R_C$ is fixed capacitive branch resistance; $X_C = 1/(\\omega C)$ is varied.",
+          "useText": "Setting total susceptance $B_T = 0$ yields a quadratic in $X_C$ that can have TWO positive resonant values (discriminant $> 0$), ONE value ($= 0$), or NO real resonance ($< 0$, e.g., 2011–12 Q3b(i)). Notice that maximum total impedance $|Z|_{\\max}$ does NOT occur at resonance when $R_C > 0$; it occurs at the closest point of the admittance semicircle to the origin ($X_C = R_C\\cot(\\alpha/2)$).",
+          "examTag": "2015–16 Q7b · 2012–13 Q7b · 2011–12 Q3b · 2010–11 Q3b",
+          "note": "In 2012–13 Q7b, for $(R + j\\omega L)\\parallel C$ as $\\omega$ varies, the equivalent series resistance component is $R_z(\\omega) = \\frac{R}{(1 - \\omega^2 LC)^2 + (\\omega RC)^2}$, which peaks when $\\frac{d}{d\\omega}[(1-\\omega^2 LC)^2 + (\\omega RC)^2] = 0 \\implies \\omega = \\sqrt{\\frac{1}{LC} - \\frac{R^2}{2L^2}}$."
+        },
+        {
+          "id": "eee105-fm-05-11",
+          "course": "EEE105",
+          "topicId": "eee105-fm-05",
+          "topicTitle": "Resonance, Passive Filters & Scaling",
+          "title": "Frequency-Selective Wave Trap Design & Per-Unit Bandwidth",
+          "keywords": "wave trap suppress 10 kHz pass 20 kHz unknown box notch filter per unit bandwidth",
+          "rawLatex": "\\begin{aligned} \\text{Series parallel-LC trap (blocks }f_1\\text{):}\\quad & L = \\frac{1}{(2\\pi f_1)^2 C} \\;\\;(\\text{infinite }Z\\text{ at }f_1,\\;\\text{low }Z\\text{ at }f_2) \\\\ \\text{Per-unit bandwidth:}\\quad & B_{\\text{pu}} = \\frac{B}{\\omega_0} = \\frac{f_2 - f_1}{f_0} = \\frac{1}{Q_s} \\implies R = B_{\\text{pu}}\\,\\omega_0 L \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} \\text{Series parallel-LC trap (blocks }f_1\\text{):}\\quad & L = \\frac{1}{(2\\pi f_1)^2 C} \\;\\;(\\text{infinite }Z\\text{ at }f_1,\\;\\text{low }Z\\text{ at }f_2) \\\\ \\text{Per-unit bandwidth:}\\quad & B_{\\text{pu}} = \\frac{B}{\\omega_0} = \\frac{f_2 - f_1}{f_0} = \\frac{1}{Q_s} \\implies R = B_{\\text{pu}}\\,\\omega_0 L \\end{aligned}",
+          "bodyText": "Parameters: $f_1$ is the unwanted frequency to suppress at detector $D$; $f_2$ is the desired pass frequency; $B_{\\text{pu}} = B/\\omega_0 = 1/Q_s$ is the fractional (per-unit) bandwidth.",
+          "useText": "To suppress a specific frequency $f_1$ at load/detector $D$ (2015–16 Q7a), place either (a) a parallel $LC$ tank tuned to $f_1$ in SERIES with $D$ (high impedance blocks $f_1$), or (b) a series $LC$ branch tuned to $f_1$ in PARALLEL with $D$ (short-circuits $f_1$ to ground). If resistors are also supplied, configure a balanced bridge (e.g., Wien or twin-RC/RL bridge) nulled at $f_1$.",
+          "examTag": "2015–16 Q7a · 2013–14 Q8b"
         }
       ]
     },
@@ -1045,6 +1144,249 @@
           "examTag": "2019–20 Q6b"
         }
       ]
+    },
+    {
+      "id": "eee105-fm-09",
+      "course": "EEE105",
+      "title": "Magnetic Circuits & B-H Curve Analysis",
+      "freqBadge": "0/5 (5/15)",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "eee105-fm-09-01",
+          "course": "EEE105",
+          "topicId": "eee105-fm-09",
+          "topicTitle": "Magnetic Circuits & B-H Curve Analysis",
+          "title": "Fundamental Magnetic Circuit Laws & Air-Gap Field Intensity",
+          "keywords": "magnetic circuit MMF NI reluctance flux density B H permeability air gap mu0 Ampere law",
+          "rawLatex": "\\begin{aligned} \\mathcal{F} &= NI = \\Phi\\mathcal{R} = \\sum_k H_k l_k, \\qquad \\mathcal{R} = \\frac{l}{\\mu A}, \\qquad B = \\frac{\\Phi}{A} = \\mu H \\\\ \\mu_0 &= 4\\pi\\times 10^{-7}\\text{ T}\\cdot\\text{m/A}, \\qquad H_g = \\frac{B_g}{\\mu_0} \\approx 7.958\\times 10^5\\,B_g\\text{ At/m} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} \\mathcal{F} &= NI = \\Phi\\mathcal{R} = \\sum_k H_k l_k, \\qquad \\mathcal{R} = \\frac{l}{\\mu A}, \\qquad B = \\frac{\\Phi}{A} = \\mu H \\\\ \\mu_0 &= 4\\pi\\times 10^{-7}\\text{ T}\\cdot\\text{m/A}, \\qquad H_g = \\frac{B_g}{\\mu_0} \\approx 7.958\\times 10^5\\,B_g\\text{ At/m} \\end{aligned}",
+          "bodyText": "Parameters: $\\mathcal{F} = NI$ is magnetomotive force ($\\text{At}$), $\\Phi$ is magnetic flux ($\\text{Wb}$), $B$ is flux density ($\\text{T}$), $H$ is magnetizing force ($\\text{At/m}$), $A$ is cross-sectional area ($\\text{m}^2$), and $l$ is mean path length ($\\text{m}$).",
+          "useText": "Exact electric-circuit analogy: $\\mathcal{F} = NI \\leftrightarrow V$, $\\Phi \\leftrightarrow I$, $\\mathcal{R} \\leftrightarrow R$, and $H_k l_k \\leftrightarrow V_k$. For ferromagnetic materials (sheet steel, cast steel, cast iron), $\\mu$ is nonlinear, so ALWAYS read $H$ directly from the attached $B\\text{--}H$ curve instead of assuming constant $\\mu_r$; use $H_g = B_g/\\mu_0$ strictly for air gaps.",
+          "examTag": "2019–20 Q8a, Q8b · 2018–19 Q5a, Q5b · 2017–18 Q4a, Q4b · 2016–17 Q4b · 2015–16 Q1a",
+          "note": "Unit trap: convert $\\text{cm}^2$ to $\\text{m}^2$ by multiplying by $10^{-4}$ (NOT $10^{-2}$), and convert $\\text{cm}$ to $\\text{m}$ by multiplying by $10^{-2}$."
+        },
+        {
+          "id": "eee105-fm-09-02",
+          "course": "EEE105",
+          "topicId": "eee105-fm-09",
+          "topicTitle": "Magnetic Circuits & B-H Curve Analysis",
+          "title": "Series Magnetic Circuits with Air Gap (Given $\\Phi$, Find $I$)",
+          "keywords": "series magnetic circuit air gap B-H curve Ampere circuital law find current I",
+          "rawLatex": "NI = \\sum_{\\text{core}} H_k l_k + H_g l_g = \\sum_{\\text{core}} H_k l_k + \\frac{\\Phi}{\\mu_0 A_g}\\,l_g \\implies I = \\frac{NI}{N}",
+          "fmmDisplayMode": true,
+          "copyText": "NI = \\sum_{\\text{core}} H_k l_k + H_g l_g = \\sum_{\\text{core}} H_k l_k + \\frac{\\Phi}{\\mu_0 A_g}\\,l_g \\implies I = \\frac{NI}{N}",
+          "bodyText": "Parameters: In a single closed series loop, the same flux $\\Phi$ passes through every core section and air gap (neglecting fringing and leakage unless specified).",
+          "useText": "Use whenever flux $\\Phi$ (or flux density $B$) is specified and coil current $I$ or turns $N$ is unknown.",
+          "examTag": "2017–18 Q4a · 2016–17 Q4b",
+          "stepsSummary": "Direct series B-H procedure",
+          "steps": [
+            "Compute $B_k = \\Phi / A_k$ for every core segment and for the air gap ($B_g = \\Phi / A_g$).",
+            "Look up $H_k$ for each ferromagnetic segment from the attached $B\\text{--}H$ curve (matching material: sheet steel, cast steel, or cast iron).",
+            "Calculate $H_g = B_g / (4\\pi\\times 10^{-7})$ analytically for the air gap.",
+            "Sum all MMF drops $NI = \\sum H_k l_k + H_g l_g$ and divide by $N$ to obtain $I$."
+          ]
+        },
+        {
+          "id": "eee105-fm-09-03",
+          "course": "EEE105",
+          "topicId": "eee105-fm-09",
+          "topicTitle": "Magnetic Circuits & B-H Curve Analysis",
+          "title": "Series-Parallel & Symmetrical Magnetic Cores (Find $I$ from $\\Phi_g$)",
+          "keywords": "series parallel magnetic circuit symmetrical core flux division Kirchhoff magnetic laws B-H curve",
+          "rawLatex": "\\begin{aligned} \\mathcal{F}_{\\text{par}} &= H_{\\text{right}} l_{\\text{right}} + H_g l_g, \\qquad H_{\\text{mid}} = \\frac{\\mathcal{F}_{\\text{par}}}{l_{\\text{mid}}} \\xrightarrow{\\text{B-H curve}} B_{\\text{mid}} \\implies \\Phi_{\\text{mid}} = B_{\\text{mid}} A_{\\text{mid}} \\\\ \\Phi_T &= \\Phi_g + \\Phi_{\\text{mid}}, \\qquad B_{\\text{left}} = \\frac{\\Phi_T}{A_{\\text{left}}} \\xrightarrow{\\text{B-H curve}} H_{\\text{left}} \\implies NI = H_{\\text{left}} l_{\\text{left}} + \\mathcal{F}_{\\text{par}} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} \\mathcal{F}_{\\text{par}} &= H_{\\text{right}} l_{\\text{right}} + H_g l_g, \\qquad H_{\\text{mid}} = \\frac{\\mathcal{F}_{\\text{par}}}{l_{\\text{mid}}} \\xrightarrow{\\text{B-H curve}} B_{\\text{mid}} \\implies \\Phi_{\\text{mid}} = B_{\\text{mid}} A_{\\text{mid}} \\\\ \\Phi_T &= \\Phi_g + \\Phi_{\\text{mid}}, \\qquad B_{\\text{left}} = \\frac{\\Phi_T}{A_{\\text{left}}} \\xrightarrow{\\text{B-H curve}} H_{\\text{left}} \\implies NI = H_{\\text{left}} l_{\\text{left}} + \\mathcal{F}_{\\text{par}} \\end{aligned}",
+          "bodyText": "Parameters: $\\Phi_g$ is flux in the gapped branch, $\\Phi_{\\text{mid}}$ is flux in the parallel ungapped leg ($bg$), and $\\Phi_T = \\Phi_g + \\Phi_{\\text{mid}}$ is total flux in the coil leg. For a symmetric center-wound core (2017–18 Q4a), the two identical outer legs carry equal flux ($\\Phi_1 = \\Phi_2$) and the center leg carries $\\Phi_c = 2\\Phi_2$.",
+          "useText": "Exact step-by-step recipe for the #1 BUET magnetic circuit exam problem (Boylestad Fig. 12.23 / sheet-steel & cast-steel 2-window core appearing in 2015–16, 2016–17, 2018–19, and 2019–20)!",
+          "examTag": "2019–20 Q8a · 2018–19 Q5b · 2017–18 Q4a · 2016–17 Q4b · 2015–16 Q1a",
+          "stepsSummary": "2-window series-parallel algorithm",
+          "steps": [
+            "Right branch (with air gap): compute $B_g = \\Phi_g/A_g$, $H_g = B_g/\\mu_0$, and read $H_{\\text{right}}$ at $B_{\\text{right}} = \\Phi_g/A_{\\text{right}}$ from the B-H curve.",
+            "Find parallel MMF drop $\\mathcal{F}_{bg} = H_{\\text{right}} l_{\\text{right}} + H_g l_g$ (subtract $l_g$ from total outer-leg path if not already excluded).",
+            "Middle leg ($bg$): compute $H_{bg} = \\mathcal{F}_{bg}/l_{bg}$, read $B_{bg}$ vertically from the B-H curve, and get $\\Phi_2 = B_{bg} A_{bg}$.",
+            "Left coil leg ($habg$): sum $\\Phi_T = \\Phi_g + \\Phi_2$, compute $B_{\\text{left}} = \\Phi_T/A_{\\text{left}}$, read $H_{\\text{left}}$ from the B-H curve.",
+            "Apply Ampere's law around Window 1: $NI = H_{\\text{left}} l_{\\text{left}} + \\mathcal{F}_{bg} \\implies I = NI / N$."
+          ],
+          "note": "Use the expanded low-$H$ B-H graph ($0\\text{--}700\\text{ At/m}$) whenever $B < 1.3\\text{ T}$ for sheet steel or $B < 0.95\\text{ T}$ for cast steel to minimize reading error."
+        },
+        {
+          "id": "eee105-fm-09-04",
+          "course": "EEE105",
+          "topicId": "eee105-fm-09",
+          "topicTitle": "Magnetic Circuits & B-H Curve Analysis",
+          "title": "Inverse Magnetic Circuit Problem (Given $NI$, Find Flux $\\Phi$)",
+          "keywords": "inverse magnetic circuit find flux given NI load line air gap 90 percent mmf trial and error",
+          "rawLatex": "\\begin{aligned} \\text{Exact Load-Line on B-H Curve:}\\quad & B = \\frac{\\mu_0 NI}{l_g} - \\frac{\\mu_0 l_c}{l_g}\\,H_c \\quad\\left(\\text{intercepts: } B_{\\max} = \\frac{\\mu_0 NI}{l_g},\\;\\; H_{c,\\max} = \\frac{NI}{l_c}\\right) \\\\ \\text{90\\% Air-Gap MMF Estimate:}\\quad & H_g l_g \\approx 0.9\\,NI \\implies B_0 = \\frac{0.9\\,\\mu_0 NI}{l_g} \\implies \\Phi \\approx B_0 A \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} \\text{Exact Load-Line on B-H Curve:}\\quad & B = \\frac{\\mu_0 NI}{l_g} - \\frac{\\mu_0 l_c}{l_g}\\,H_c \\quad\\left(\\text{intercepts: } B_{\\max} = \\frac{\\mu_0 NI}{l_g},\\;\\; H_{c,\\max} = \\frac{NI}{l_c}\\right) \\\\ \\text{90\\% Air-Gap MMF Estimate:}\\quad & H_g l_g \\approx 0.9\\,NI \\implies B_0 = \\frac{0.9\\,\\mu_0 NI}{l_g} \\implies \\Phi \\approx B_0 A \\end{aligned}",
+          "bodyText": "Parameters: $NI$ is total applied MMF, $l_c$ is core mean length, $l_g$ is air-gap length, and $A$ is uniform cross-sectional area ($B_c = B_g = B$).",
+          "useText": "Because the B-H curve is nonlinear, finding $\\Phi$ from a given $NI$ (2019–20 Q8b) cannot be solved in one algebraic step. Use either (1) the Graphical Load-Line Method (draw the straight line between $(0, \\mu_0 NI/l_g)$ and $(NI/l_c, 0)$ on the B-H curve; the intersection gives exact $B$!), or (2) Trial-and-Error starting from the 90% air-gap MMF estimate (2017–18 Q4b).",
+          "examTag": "2019–20 Q8b · 2017–18 Q4b",
+          "stepsSummary": "Trial-and-error refinement (for 2019–20 Q8b)",
+          "steps": [
+            "Initial guess: assume $85\\%\\text{--}90\\%$ of $NI$ drops across the air gap to get $B_1 = \\frac{0.9\\,\\mu_0 NI}{l_g}$ (or compute the load-line intercepts).",
+            "Read $H_{c1}$ at $B_1$ from the material B-H curve and compute total MMF required: $(NI)_1 = H_{c1} l_c + (B_1/\\mu_0) l_g$.",
+            "If $(NI)_1 > NI$, lower $B$ slightly; if $(NI)_1 < NI$, raise $B$ slightly, and repeat until $(NI)_k \\approx NI$ within $1\\text{--}2\\%$.",
+            "Compute final flux $\\Phi = B A$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eee105-fm-10",
+      "course": "EEE105",
+      "title": "Second-Order RLC Transient Analysis",
+      "freqBadge": "0/5 (4/15)",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "eee105-fm-10-01",
+          "course": "EEE105",
+          "topicId": "eee105-fm-10",
+          "topicTitle": "Second-Order RLC Transient Analysis",
+          "title": "Series & Parallel RLC Characteristic Roots ($\\alpha, \\omega_0$)",
+          "keywords": "second order RLC transient characteristic equation Neper frequency alpha resonant omega0 damping",
+          "rawLatex": "\\begin{aligned} \\text{Series RLC:}\\quad & \\alpha = \\frac{R}{2L}, \\qquad \\text{Parallel RLC:}\\quad \\alpha = \\frac{1}{2RC}, \\qquad \\omega_0 = \\frac{1}{\\sqrt{LC}} \\\\ s_{1,2} &= -\\alpha \\pm \\sqrt{\\alpha^2 - \\omega_0^2} \\quad \\begin{cases} \\alpha > \\omega_0 & \\text{overdamped} \\\\ \\alpha = \\omega_0 & \\text{critically damped} \\\\ \\alpha < \\omega_0 & \\text{underdamped } (\\omega_d = \\sqrt{\\omega_0^2 - \\alpha^2}) \\end{cases} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} \\text{Series RLC:}\\quad & \\alpha = \\frac{R}{2L}, \\qquad \\text{Parallel RLC:}\\quad \\alpha = \\frac{1}{2RC}, \\qquad \\omega_0 = \\frac{1}{\\sqrt{LC}} \\\\ s_{1,2} &= -\\alpha \\pm \\sqrt{\\alpha^2 - \\omega_0^2} \\quad \\begin{cases} \\alpha > \\omega_0 & \\text{overdamped} \\\\ \\alpha = \\omega_0 & \\text{critically damped} \\\\ \\alpha < \\omega_0 & \\text{underdamped } (\\omega_d = \\sqrt{\\omega_0^2 - \\alpha^2}) \\end{cases} \\end{aligned}",
+          "bodyText": "Parameters: $\\alpha$ is the Neper (damping) frequency ($\\text{Np/s}$), $\\omega_0$ is undamped natural frequency ($\\text{rad/s}$), and $\\omega_d = \\sqrt{\\omega_0^2 - \\alpha^2}$ is damped oscillation frequency ($\\text{rad/s}$).",
+          "useText": "For non-standard 2nd-order RLC topologies (such as 2017–18 Q1b, 2019–20 Q6a, or 2016–17 Q2a with extra series/parallel resistors), derive the 2nd-order ODE directly via KCL/KVL (or set the $s$-domain denominator of $Z(s)$ or $Y(s)$ to zero) instead of blindly applying $R/(2L)$ or $1/(2RC)$!",
+          "examTag": "2019–20 Q6a · 2017–18 Q1b · 2016–17 Q2a · 2012–13 Q4b"
+        },
+        {
+          "id": "eee105-fm-10-02",
+          "course": "EEE105",
+          "topicId": "eee105-fm-10",
+          "topicTitle": "Second-Order RLC Transient Analysis",
+          "title": "Complete Second-Order RLC Responses (All 3 Damping Cases)",
+          "keywords": "overdamped critically damped underdamped complete response step response RLC natural forced",
+          "rawLatex": "\\begin{aligned} x(t) &= x_f(t) + x_n(t) \\\\ x_n(t) &= \\begin{cases} A_1 e^{s_1 t} + A_2 e^{s_2 t} & (\\alpha > \\omega_0,\\text{ overdamped}) \\\\ (A_1 + A_2 t)\\,e^{-\\alpha t} & (\\alpha = \\omega_0,\\text{ critically damped}) \\\\ e^{-\\alpha t}\\left(B_1\\cos\\omega_d t + B_2\\sin\\omega_d t\\right) & (\\alpha < \\omega_0,\\text{ underdamped}) \\end{cases} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} x(t) &= x_f(t) + x_n(t) \\\\ x_n(t) &= \\begin{cases} A_1 e^{s_1 t} + A_2 e^{s_2 t} & (\\alpha > \\omega_0,\\text{ overdamped}) \\\\ (A_1 + A_2 t)\\,e^{-\\alpha t} & (\\alpha = \\omega_0,\\text{ critically damped}) \\\\ e^{-\\alpha t}\\left(B_1\\cos\\omega_d t + B_2\\sin\\omega_d t\\right) & (\\alpha < \\omega_0,\\text{ underdamped}) \\end{cases} \\end{aligned}",
+          "bodyText": "Parameters: $x_f(t)$ is the post-switch steady-state response ($x(\\infty)$ for DC sources, or the steady-state AC phasor response for sinusoidal sources); $A_1, A_2$ (or $B_1, B_2$) are found from $x(0^+)$ and $x'(0^+)$.",
+          "useText": "For a DC source-free circuit (like 2019–20 Q6a where the $100\\text{ V}$ source disconnects at $t = 0$), $x_f = 0$. For a DC step circuit (2016–17 Q2a, 2017–18 Q1b), find $x(\\infty)$ by treating $L$ as short and $C$ as open as $t \\to \\infty$.",
+          "examTag": "2019–20 Q6a · 2017–18 Q1b · 2016–17 Q2a · 2012–13 Q4b"
+        },
+        {
+          "id": "eee105-fm-10-03",
+          "course": "EEE105",
+          "topicId": "eee105-fm-10",
+          "topicTitle": "Second-Order RLC Transient Analysis",
+          "title": "Extracting Initial Conditions ($x(0^+), x'(0^+)$) & AC RLC Transients",
+          "keywords": "initial conditions dv/dt di/dt t=0+ series RLC AC transient sinusoidal energization",
+          "rawLatex": "\\begin{aligned} i_L(0^+) &= i_L(0^-), \\qquad v_C(0^+) = v_C(0^-) \\\\ \\frac{dv_C(0^+)}{dt} &= \\frac{i_C(0^+)}{C}, \\qquad \\frac{di_L(0^+)}{dt} = \\frac{v_L(0^+)}{L} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} i_L(0^+) &= i_L(0^-), \\qquad v_C(0^+) = v_C(0^-) \\\\ \\frac{dv_C(0^+)}{dt} &= \\frac{i_C(0^+)}{C}, \\qquad \\frac{di_L(0^+)}{dt} = \\frac{v_L(0^+)}{L} \\end{aligned}",
+          "bodyText": "Parameters: At $t = 0^+$, replace the inductor by a constant current source $i_L(0^-)$ and the capacitor by a constant voltage source $v_C(0^-)$ to solve algebraically for $v_L(0^+)$ and $i_C(0^+)$.",
+          "useText": "Directly solves AC-energized series RLC problems (2012–13 Q4b: $e = 141\\sin(377t - 45^\\circ)$, $i(0^-) = 0, v_C(0^-) = 0 \\implies v_L(0^+) = e(0^+) = 141\\sin(-45^\\circ) \\implies i'(0^+) = e(0^+)/L$), as well as DC-switched 2nd-order RLC circuits (2016–17 Q2a, 2017–18 Q1b, 2019–20 Q6a).",
+          "examTag": "2019–20 Q6a · 2017–18 Q1b · 2016–17 Q2a · 2012–13 Q4b",
+          "stepsSummary": "Universal 2nd-order transient workflow",
+          "steps": [
+            "At $t = 0^-$ (pre-switch steady state): treat $L$ as short, $C$ as open (for DC) and find BOTH $i_L(0^-)$ and $v_C(0^-)$.",
+            "At $t = 0^+$: freeze $i_L(0^+) = i_L(0^-)$ and $v_C(0^+) = v_C(0^-)$, apply KVL/KCL on the $t > 0$ circuit to compute $v_L(0^+)$ and $i_C(0^+)$, giving $i_L'(0^+) = v_L(0^+)/L$ and $v_C'(0^+) = i_C(0^+)/C$.",
+            "Write the $t > 0$ differential equation, find characteristic roots $s_1, s_2$ (damping regime), and compute forced response $x_f(t)$.",
+            "Plug $t = 0$ into $x(t) = x_f(t) + x_n(t)$ and $x'(t) = x_f'(t) + x_n'(t)$ to solve the $2\\times 2$ linear system for $A_1, A_2$ (or $B_1, B_2$)."
+          ]
+        },
+        {
+          "id": "eee105-fm-10-04",
+          "course": "EEE105",
+          "topicId": "eee105-fm-10",
+          "topicTitle": "Second-Order RLC Transient Analysis",
+          "title": "Time-Domain Coupled-Coil Transients for Non-Sinusoidal Inputs",
+          "keywords": "coupled coils time domain non sinusoidal transient v2 M/L1 v1 capacitor current quotient rule",
+          "rawLatex": "\\text{Open secondary }(i_2 = 0):\\quad v_1(t) = L_1\\frac{di_1}{dt},\\quad v_2(t) = \\pm M\\frac{di_1}{dt} = \\pm\\frac{M}{L_1}\\,v_1(t), \\qquad i_C(t) = C\\frac{dv_C}{dt}",
+          "fmmDisplayMode": true,
+          "copyText": "\\text{Open secondary }(i_2 = 0):\\quad v_1(t) = L_1\\frac{di_1}{dt},\\quad v_2(t) = \\pm M\\frac{di_1}{dt} = \\pm\\frac{M}{L_1}\\,v_1(t), \\qquad i_C(t) = C\\frac{dv_C}{dt}",
+          "bodyText": "Parameters: When the secondary coil is open-circuited ($i_2 = 0$) and the primary is driven directly by an arbitrary time-domain voltage $v_s(t)$ (e.g., $10t^2 u(t)/(t^2 + 0.01)$), $di_1/dt = v_s/L_1$ eliminates $i_1$ immediately.",
+          "useText": "Directly solves 2016–17 Q1a without needing Laplace transforms or phasors! Check dot polarity: if $+$ of $v_1$ and $+$ of $v_2$ are both at dotted terminals, $v_2 = +(M/L_1)v_1$; if opposite, $v_2 = -(M/L_1)v_1$. Then apply $i_C(t) = C\\frac{d}{dt}(100 v_x)$ via the quotient rule.",
+          "examTag": "2016–17 Q1a"
+        }
+      ]
+    },
+    {
+      "id": "eee105-fm-11",
+      "course": "EEE105",
+      "title": "Classical Constant-k Filters (T- & π-Sections & Transmission Parameters)",
+      "freqBadge": "0/5 (7/15)",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "eee105-fm-11-01",
+          "course": "EEE105",
+          "topicId": "eee105-fm-11",
+          "topicTitle": "Classical Constant-k Filters (T- & π-Sections & Transmission Parameters)",
+          "title": "Characteristic Impedance of Symmetrical T- and $\\pi$-Sections",
+          "keywords": "characteristic impedance image impedance T section pi section Z0T Z0pi Zoc Zsc geometric mean",
+          "rawLatex": "\\begin{aligned} Z_{0T} &= \\sqrt{\\frac{Z_1^2}{4} + Z_1 Z_2} = \\sqrt{Z_1 Z_2\\left(1 + \\frac{Z_1}{4Z_2}\\right)}, \\qquad Z_{0\\pi} = \\frac{Z_1 Z_2}{Z_{0T}} = \\frac{\\sqrt{Z_1 Z_2}}{\\sqrt{1 + \\frac{Z_1}{4Z_2}}} \\\\ Z_{0T} &= \\sqrt{Z_{oc,T}\\,Z_{sc,T}}, \\qquad Z_{0\\pi} = \\sqrt{Z_{oc,\\pi}\\,Z_{sc,\\pi}}, \\qquad Z_{0T}\\,Z_{0\\pi} = Z_1 Z_2 \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} Z_{0T} &= \\sqrt{\\frac{Z_1^2}{4} + Z_1 Z_2} = \\sqrt{Z_1 Z_2\\left(1 + \\frac{Z_1}{4Z_2}\\right)}, \\qquad Z_{0\\pi} = \\frac{Z_1 Z_2}{Z_{0T}} = \\frac{\\sqrt{Z_1 Z_2}}{\\sqrt{1 + \\frac{Z_1}{4Z_2}}} \\\\ Z_{0T} &= \\sqrt{Z_{oc,T}\\,Z_{sc,T}}, \\qquad Z_{0\\pi} = \\sqrt{Z_{oc,\\pi}\\,Z_{sc,\\pi}}, \\qquad Z_{0T}\\,Z_{0\\pi} = Z_1 Z_2 \\end{aligned}",
+          "bodyText": "Parameters: $Z_1$ is the FULL series-arm impedance (each series arm of a T-section is $Z_1/2$); $Z_2$ is the FULL shunt-arm impedance (each shunt arm of a $\\pi$-section is $2Z_2$).",
+          "useText": "Characteristic impedance $Z_0$ is the load impedance that makes the input impedance of a symmetrical two-port equal to $Z_0$ itself ($Z_{\\text{in}} = Z_0$). For an asymmetric network, image impedances $Z_{I1}, Z_{I2}$ satisfy $Z_{\\text{in},1}|_{Z_{I2}} = Z_{I1}$ and $Z_{\\text{in},2}|_{Z_{I1}} = Z_{I2}$.",
+          "examTag": "2017–18 Q6a · 2015–16 Q2a · 2014–15 Q3a · 2013–14 Q3a, Q3b · 2012–13 Q3a, Q3b · 2010–11 Q7a",
+          "note": "In a $\\pi$-section numerical problem (2015–16 Q2a), read carefully whether the given shunt value is $Z_2$ or $2Z_2$ (e.g., 'in shunt arms $2Z_2 = j400\\,\\Omega$' means $Z_2 = j200\\,\\Omega$!)."
+        },
+        {
+          "id": "eee105-fm-11-02",
+          "course": "EEE105",
+          "topicId": "eee105-fm-11",
+          "topicTitle": "Classical Constant-k Filters (T- & π-Sections & Transmission Parameters)",
+          "title": "Campbell's Equation, Passband/Stopband & Attenuation/Phase ($\\alpha, \\beta$)",
+          "keywords": "Campbell equation fundamental filter equation transmission constant gamma alpha nepers dB beta phase shift passband stopband",
+          "rawLatex": "\\begin{aligned} \\cosh\\gamma &= 1 + \\frac{Z_1}{2Z_2}, \\qquad \\sinh\\frac{\\gamma}{2} = \\sqrt{\\frac{Z_1}{4Z_2}}, \\qquad \\gamma = \\alpha + j\\beta = 2\\ln\\!\\left(\\sqrt{1 + \\frac{Z_1}{4Z_2}} + \\sqrt{\\frac{Z_1}{4Z_2}}\\right) \\\\ \\text{Passband }\\left(-1 \\le \\frac{Z_1}{4Z_2} \\le 0\\right):\\quad & \\alpha = 0, \\qquad \\beta = 2\\sin^{-1}\\!\\sqrt{\\left|\\frac{Z_1}{4Z_2}\\right|}\\text{ rad} \\\\ \\text{Stopband }\\left(\\frac{Z_1}{4Z_2} < -1\\right):\\quad & \\alpha = 2\\cosh^{-1}\\!\\sqrt{\\left|\\frac{Z_1}{4Z_2}\\right|}\\text{ Np}, \\qquad \\beta = \\pm\\pi\\text{ rad} \\quad (1\\text{ Np} = 8.686\\text{ dB}) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} \\cosh\\gamma &= 1 + \\frac{Z_1}{2Z_2}, \\qquad \\sinh\\frac{\\gamma}{2} = \\sqrt{\\frac{Z_1}{4Z_2}}, \\qquad \\gamma = \\alpha + j\\beta = 2\\ln\\!\\left(\\sqrt{1 + \\frac{Z_1}{4Z_2}} + \\sqrt{\\frac{Z_1}{4Z_2}}\\right) \\\\ \\text{Passband }\\left(-1 \\le \\frac{Z_1}{4Z_2} \\le 0\\right):\\quad & \\alpha = 0, \\qquad \\beta = 2\\sin^{-1}\\!\\sqrt{\\left|\\frac{Z_1}{4Z_2}\\right|}\\text{ rad} \\\\ \\text{Stopband }\\left(\\frac{Z_1}{4Z_2} < -1\\right):\\quad & \\alpha = 2\\cosh^{-1}\\!\\sqrt{\\left|\\frac{Z_1}{4Z_2}\\right|}\\text{ Np}, \\qquad \\beta = \\pm\\pi\\text{ rad} \\quad (1\\text{ Np} = 8.686\\text{ dB}) \\end{aligned}",
+          "bodyText": "Parameters: $\\gamma = \\alpha + j\\beta = \\ln(I_1/I_2) = \\ln(V_1/V_2)$ is the propagation/transmission constant (identical for both T and $\\pi$ sections); $\\alpha$ is attenuation constant in nepers ($\\text{Np}$); $\\beta$ is phase shift constant in radians.",
+          "useText": "First compute the single dimensionless ratio $x = \\frac{Z_1}{4Z_2}$! If $-1 \\le x \\le 0$, the frequency is in the PASSBAND ($\\alpha = 0$, $Z_0$ is purely resistive); if $x < -1$ or $x > 0$, it is in the STOPBAND ($\\alpha > 0$, $Z_0$ is purely reactive). For LP filters $\\beta > 0$ ($+\\pi$ in stopband); for HP filters $\\beta < 0$ ($-\\pi$ in stopband).",
+          "examTag": "2017–18 Q6a · 2015–16 Q2a, Q3b · 2014–15 Q3b, Q3c · 2013–14 Q4a · 2012–13 Q3c"
+        },
+        {
+          "id": "eee105-fm-11-03",
+          "course": "EEE105",
+          "topicId": "eee105-fm-11",
+          "topicTitle": "Classical Constant-k Filters (T- & π-Sections & Transmission Parameters)",
+          "title": "Constant-$k$ Low-Pass Filter Design ($T$ and $\\pi$ Sections)",
+          "keywords": "constant k low pass filter design Rk zero frequency characteristic impedance fc L1k C2k T pi",
+          "rawLatex": "\\begin{aligned} R_k &= \\sqrt{\\frac{L_{1k}}{C_{2k}}}, \\qquad f_c = \\frac{1}{\\pi\\sqrt{L_{1k} C_{2k}}}, \\qquad L_{1k} = \\frac{R_k}{\\pi f_c}, \\qquad C_{2k} = \\frac{1}{\\pi f_c R_k} \\\\ Z_{0T} &= R_k\\sqrt{1 - \\left(\\frac{f}{f_c}\\right)^2}, \\qquad Z_{0\\pi} = \\frac{R_k}{\\sqrt{1 - \\left(\\frac{f}{f_c}\\right)^2}} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} R_k &= \\sqrt{\\frac{L_{1k}}{C_{2k}}}, \\qquad f_c = \\frac{1}{\\pi\\sqrt{L_{1k} C_{2k}}}, \\qquad L_{1k} = \\frac{R_k}{\\pi f_c}, \\qquad C_{2k} = \\frac{1}{\\pi f_c R_k} \\\\ Z_{0T} &= R_k\\sqrt{1 - \\left(\\frac{f}{f_c}\\right)^2}, \\qquad Z_{0\\pi} = \\frac{R_k}{\\sqrt{1 - \\left(\\frac{f}{f_c}\\right)^2}} \\end{aligned}",
+          "bodyText": "Parameters: $R_k = Z_0(f=0)$ is the zero-frequency (nominal) characteristic impedance; $f_c$ is cutoff frequency ($\\text{Hz}$); $L_{1k}$ and $C_{2k}$ are the full series inductance and full shunt capacitance.",
+          "useText": "Circuit element placement: for a T-section LP filter, put $L_{1k}/2$ in each of the two series arms and $C_{2k}$ in the center shunt arm. For a $\\pi$-section LP filter, put $L_{1k}$ in the single series arm and $C_{2k}/2$ in each of the two outer shunt arms.",
+          "examTag": "2014–15 Q3c · 2013–14 Q4a · 2011–12 Q7a",
+          "note": "In a $\\pi$-section, shunt arm impedance is $2Z_2 = \\frac{2}{j\\omega C_{2k}} = \\frac{1}{j\\omega (C_{2k}/2)}$, so each shunt capacitor is $C_{2k}/2$ (NOT $2C_{2k}$!)."
+        },
+        {
+          "id": "eee105-fm-11-04",
+          "course": "EEE105",
+          "topicId": "eee105-fm-11",
+          "topicTitle": "Classical Constant-k Filters (T- & π-Sections & Transmission Parameters)",
+          "title": "Constant-$k$ High-Pass Filter Design ($T$ and $\\pi$ Sections)",
+          "keywords": "constant k high pass filter design Rk infinite frequency characteristic impedance fc C1k L2k T pi",
+          "rawLatex": "\\begin{aligned} R_k &= \\sqrt{\\frac{L_{2k}}{C_{1k}}}, \\qquad f_c = \\frac{1}{4\\pi\\sqrt{L_{2k} C_{1k}}}, \\qquad L_{2k} = \\frac{R_k}{4\\pi f_c}, \\qquad C_{1k} = \\frac{1}{4\\pi f_c R_k} \\\\ Z_{0T} &= R_k\\sqrt{1 - \\left(\\frac{f_c}{f}\\right)^2}, \\qquad Z_{0\\pi} = \\frac{R_k}{\\sqrt{1 - \\left(\\frac{f_c}{f}\\right)^2}} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} R_k &= \\sqrt{\\frac{L_{2k}}{C_{1k}}}, \\qquad f_c = \\frac{1}{4\\pi\\sqrt{L_{2k} C_{1k}}}, \\qquad L_{2k} = \\frac{R_k}{4\\pi f_c}, \\qquad C_{1k} = \\frac{1}{4\\pi f_c R_k} \\\\ Z_{0T} &= R_k\\sqrt{1 - \\left(\\frac{f_c}{f}\\right)^2}, \\qquad Z_{0\\pi} = \\frac{R_k}{\\sqrt{1 - \\left(\\frac{f_c}{f}\\right)^2}} \\end{aligned}",
+          "bodyText": "Parameters: $R_k = Z_0(f \\to \\infty)$ is the infinite-frequency characteristic impedance; $f_c$ is the lower cutoff frequency ($\\text{Hz}$); $C_{1k}$ is the full series capacitance ($Z_1 = 1/(j\\omega C_{1k})$) and $L_{2k}$ is the full shunt inductance ($Z_2 = j\\omega L_{2k}$).",
+          "useText": "Circuit element placement: for a T-section HP filter, each series arm has impedance $Z_1/2 = \\frac{1}{j\\omega(2C_{1k})}$, so place $2C_{1k}$ in EACH series arm and $L_{2k}$ in the center shunt arm. For a $\\pi$-section HP filter, place $C_{1k}$ in the center series arm and $2L_{2k}$ in EACH outer shunt arm.",
+          "examTag": "2015–16 Q3a · 2013–14 Q4a, Q4b",
+          "note": "Double-check capacitance halving/doubling! Two capacitors of value $2C_{1k}$ in series combine to $C_{1k}$, whereas two inductors of value $2L_{2k}$ in parallel combine to $L_{2k}$."
+        },
+        {
+          "id": "eee105-fm-11-05",
+          "course": "EEE105",
+          "topicId": "eee105-fm-11",
+          "topicTitle": "Classical Constant-k Filters (T- & π-Sections & Transmission Parameters)",
+          "title": "Cascaded Filter Sections & Loaded RC Bandpass Coupling",
+          "keywords": "cascaded T sections nine sections output voltage current attenuation dB cascaded RC bandpass coupling",
+          "rawLatex": "\\begin{aligned} \\text{Cascaded } n \\text{ identical sections (terminated in }Z_0\\text{):}\\quad & \\mathbf{V}_n = \\mathbf{V}_0\\,e^{-n\\gamma} = \\mathbf{V}_0\\,e^{-n\\alpha}\\angle(-n\\beta), \\qquad \\mathbf{I}_n = \\frac{\\mathbf{V}_n}{Z_0} \\\\ \\text{Loaded } R_1 C_1 \\text{ (LP)} + C_2 R_2 \\text{ (HP):}\\quad & H(s) = \\frac{s R_2 C_2}{s^2 R_1 R_2 C_1 C_2 + s(R_1 C_1 + R_2 C_2 + R_1 C_2) + 1} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} \\text{Cascaded } n \\text{ identical sections (terminated in }Z_0\\text{):}\\quad & \\mathbf{V}_n = \\mathbf{V}_0\\,e^{-n\\gamma} = \\mathbf{V}_0\\,e^{-n\\alpha}\\angle(-n\\beta), \\qquad \\mathbf{I}_n = \\frac{\\mathbf{V}_n}{Z_0} \\\\ \\text{Loaded } R_1 C_1 \\text{ (LP)} + C_2 R_2 \\text{ (HP):}\\quad & H(s) = \\frac{s R_2 C_2}{s^2 R_1 R_2 C_1 C_2 + s(R_1 C_1 + R_2 C_2 + R_1 C_2) + 1} \\end{aligned}",
+          "bodyText": "Parameters: When $n$ identical T- or $\\pi$-sections are cascaded and terminated in $Z_0$, total propagation constant is $n\\gamma = n\\alpha + jn\\beta$ (total dB loss $= 8.686\\,n\\alpha$). For a direct (unbuffered) cascade of an $R_1 C_1$ LP stage and a $C_2 R_2$ HP stage, the loading term $R_1 C_2$ shifts the poles unless $Z_{\\text{in,2}} \\gg Z_{\\text{out,1}}$ (good voltage coupling requires $R_2 \\ge 10 R_1$ and $C_2 \\le 0.1 C_1$).",
+          "useText": "Directly solves 2015–16 Q2b (9 cascaded T-sections with $V_0 = 90\\text{ V}$), 2010–11 Q7b (loaded $R_1 C_1$ + $C_2 R_2$ with $R_2 = 2R_1, C_2 = 2C_1$: substituting into $H(s)$ gives $B = \\frac{7}{4 R_1 C_1}$, $\\omega_0 = \\frac{1}{2 R_1 C_1}$, and exact cutoff frequencies from $\\omega_{1,2} = \\mp\\frac{B}{2} + \\sqrt{(B/2)^2 + \\omega_0^2}$!), and 2011–12 Q6c (good voltage coupling condition).",
+          "examTag": "2015–16 Q2b · 2011–12 Q6c · 2010–11 Q7b"
+        }
+      ]
     }
   ],
   "thm": [
@@ -1158,6 +1500,49 @@
           "useText": "3-wire Y-system: There is no return path for zero-sequence currents, and KCL at the floating neutral enforces $i_{a3}+i_{b3}+i_{c3}=0$, which forces $i_{a3}=i_{b3}=i_{c3}=0$ (triplen currents cannot flow, and triplen voltages cancel in line-to-line voltages $v_{ab3}=0$). 4-wire Y-system: The neutral wire provides a return path, so all three in-phase triplen currents ADD constructively in the neutral ($I_{n3} = 3 I_{a3}$), risking neutral conductor overheating.",
           "examTag": "2024–25 Q8b",
           "badge": "CONCEPT"
+        },
+        {
+          "id": "eee105-thm-01-06",
+          "course": "EEE105",
+          "topicId": "eee105-thm-01",
+          "topicTitle": "Three-Phase Proofs & System Theory",
+          "title": "Two-VAR-Meter Method Proof for Total 3-Phase Reactive Power",
+          "keywords": "two reactive volt ampere meters VAR meter proof total reactive power three wire three phase",
+          "rawLatex": "\\mathbf{S}_T = \\mathbf{V}_{ac}\\mathbf{I}_a^* + \\mathbf{V}_{bc}\\mathbf{I}_b^* \\implies Q_T = \\operatorname{Im}(\\mathbf{S}_T) = \\operatorname{Im}(\\mathbf{V}_{ac}\\mathbf{I}_a^*) + \\operatorname{Im}(\\mathbf{V}_{bc}\\mathbf{I}_b^*) = Q_1 + Q_2",
+          "fmmDisplayMode": true,
+          "copyText": "\\mathbf{S}_T = \\mathbf{V}_{ac}\\mathbf{I}_a^* + \\mathbf{V}_{bc}\\mathbf{I}_b^* \\implies Q_T = \\operatorname{Im}(\\mathbf{S}_T) = \\operatorname{Im}(\\mathbf{V}_{ac}\\mathbf{I}_a^*) + \\operatorname{Im}(\\mathbf{V}_{bc}\\mathbf{I}_b^*) = Q_1 + Q_2",
+          "bodyText": "Theorem: The total reactive power $Q_T$ of ANY three-wire, three-phase load (balanced or unbalanced) equals the algebraic sum of the readings of two reactive volt-ampere (VAR) meters connected exactly like the two-wattmeter arrangement.",
+          "useText": "Each VAR meter measures $V I \\sin(\\theta_v - \\theta_i) = \\operatorname{Im}(\\mathbf{V}\\mathbf{I}^*)$ (achieved internally by shifting its potential-coil flux by $90^\\circ$).",
+          "examTag": "2014–15 Q2a",
+          "badge": "DERIVATION",
+          "stepsSummary": "Complex power proof",
+          "steps": [
+            "Write total complex power relative to any arbitrary reference point $n$: $\\mathbf{S}_T = \\mathbf{V}_{an}\\mathbf{I}_a^* + \\mathbf{V}_{bn}\\mathbf{I}_b^* + \\mathbf{V}_{cn}\\mathbf{I}_c^*$.",
+            "In a 3-wire system, KCL gives $\\mathbf{I}_a + \\mathbf{I}_b + \\mathbf{I}_c = 0 \\implies \\mathbf{I}_c^* = -(\\mathbf{I}_a^* + \\mathbf{I}_b^*)$.",
+            "Substitute $\\mathbf{I}_c^*$: $\\mathbf{S}_T = (\\mathbf{V}_{an} - \\mathbf{V}_{cn})\\mathbf{I}_a^* + (\\mathbf{V}_{bn} - \\mathbf{V}_{cn})\\mathbf{I}_b^* = \\mathbf{V}_{ac}\\mathbf{I}_a^* + \\mathbf{V}_{bc}\\mathbf{I}_b^*$.",
+            "Take the imaginary part of both sides: $Q_T = \\operatorname{Im}(\\mathbf{S}_T) = V_{ac}I_a\\sin(\\angle\\mathbf{V}_{ac} - \\angle\\mathbf{I}_a) + V_{bc}I_b\\sin(\\angle\\mathbf{V}_{bc} - \\angle\\mathbf{I}_b) = Q_1 + Q_2$."
+          ]
+        },
+        {
+          "id": "eee105-thm-01-07",
+          "course": "EEE105",
+          "topicId": "eee105-thm-01",
+          "topicTitle": "Three-Phase Proofs & System Theory",
+          "title": "Proof That Line Voltage–Current Phase Relation Is Identical for Y & $\\Delta$ Loads",
+          "keywords": "phase relation line voltage line current identical Y delta three origin vector diagram proof",
+          "rawLatex": "\\angle(\\mathbf{V}_{ab},\\mathbf{I}_a)_Y = 30^\\circ + \\theta, \\qquad \\angle(\\mathbf{V}_{ab},\\mathbf{I}_a)_\\Delta = \\angle\\mathbf{V}_{ab} - (\\angle\\mathbf{I}_{ab} - 30^\\circ) = \\theta + 30^\\circ",
+          "fmmDisplayMode": true,
+          "copyText": "\\angle(\\mathbf{V}_{ab},\\mathbf{I}_a)_Y = 30^\\circ + \\theta, \\qquad \\angle(\\mathbf{V}_{ab},\\mathbf{I}_a)_\\Delta = \\angle\\mathbf{V}_{ab} - (\\angle\\mathbf{I}_{ab} - 30^\\circ) = \\theta + 30^\\circ",
+          "bodyText": "Theorem: For a balanced 3-phase system with load power-factor angle $\\theta$, the phase angle between every line-to-line voltage and every line current is strictly identical whether the load is Y-connected or $\\Delta$-connected, enabling representation by a single universal three-origin vector diagram.",
+          "useText": "Directly answers 2010–11 Q6a and 2012–13 Q2a before sketching the three-origin vector diagram.",
+          "examTag": "2012–13 Q2a · 2010–11 Q6a",
+          "badge": "THEOREM",
+          "stepsSummary": "Side-by-side angular proof (abc sequence)",
+          "steps": [
+            "Y-load: Take $\\mathbf{V}_{an} = V_p\\angle 0^\\circ$. Then $\\mathbf{V}_{ab} = \\sqrt{3}V_p\\angle +30^\\circ$ and $\\mathbf{I}_a = \\mathbf{I}_{an} = I_L\\angle -\\theta$. Thus $\\mathbf{I}_a$ lags $\\mathbf{V}_{ab}$ by $30^\\circ + \\theta$.",
+            "$\\Delta$-load: Keep the same line voltage $\\mathbf{V}_{ab} = V_L\\angle +30^\\circ$. Phase current is $\\mathbf{I}_{ab} = I_p\\angle(30^\\circ - \\theta)$, and line current lags $\\mathbf{I}_{ab}$ by $30^\\circ$: $\\mathbf{I}_a = \\sqrt{3}I_p\\angle(30^\\circ - \\theta - 30^\\circ) = I_L\\angle -\\theta$.",
+            "Thus in BOTH Y and $\\Delta$ loads, $\\mathbf{I}_a$ lags $\\mathbf{V}_{ab}$ by $30^\\circ + \\theta$ (and lags $\\mathbf{V}_{ac}$ by $\\theta - 30^\\circ$), proving the line-level phasor geometry is connection-independent."
+          ]
         }
       ]
     },
@@ -1347,6 +1732,28 @@
             "Divide by $2X_L > 0$: $R^2 + X_L^2 - 2X_L X_C + X_C^2 - X_L^2 + X_L X_C = 0 \\implies R^2 + X_C^2 - X_L X_C = 0 \\implies X_L = X_C + \\frac{R^2}{X_C} > X_C$, hence $L_{\\max} > L_0$.",
             "By exact symmetry for $|V_C|^2 = \\frac{V_s^2 X_C^2}{R^2 + (X_L - X_C)^2}$, setting $\\frac{d|V_C|^2}{dX_C} = 0$ yields $X_C = X_L + \\frac{R^2}{X_L} > X_L$; since $X_C = 1/(\\omega C)$, larger $X_C$ implies $C_{\\max} < C_0$."
           ]
+        },
+        {
+          "id": "eee105-thm-03-07",
+          "course": "EEE105",
+          "topicId": "eee105-thm-03",
+          "topicTitle": "Resonance, Filters & AC Power Concepts",
+          "title": "Proof of All-Frequency Parallel Resonance ($R_L = R_C = \\sqrt{L/C}$) & Effect of $R_s, R_c$",
+          "keywords": "resonance for all frequencies independent of frequency RL equals RC equals root L/C constant impedance Rs Rc effect",
+          "rawLatex": "Y(j\\omega) = \\frac{R_L - j\\omega L}{R_L^2 + \\omega^2 L^2} + \\frac{R_C + j/(\\omega C)}{R_C^2 + 1/(\\omega^2 C^2)}, \\qquad R_L = R_C = \\sqrt{\\frac{L}{C}} \\implies Y(j\\omega) = \\sqrt{\\frac{C}{L}},\\;\\; Z(j\\omega) = \\sqrt{\\frac{L}{C}}",
+          "fmmDisplayMode": true,
+          "copyText": "Y(j\\omega) = \\frac{R_L - j\\omega L}{R_L^2 + \\omega^2 L^2} + \\frac{R_C + j/(\\omega C)}{R_C^2 + 1/(\\omega^2 C^2)}, \\qquad R_L = R_C = \\sqrt{\\frac{L}{C}} \\implies Y(j\\omega) = \\sqrt{\\frac{C}{L}},\\;\\; Z(j\\omega) = \\sqrt{\\frac{L}{C}}",
+          "bodyText": "Theorem: A two-branch parallel circuit $(R_L + j\\omega L) \\parallel (R_C + 1/(j\\omega C))$ is in unity-power-factor resonance at ALL frequencies $\\omega$ and presents a constant purely resistive impedance $Z = \\sqrt{L/C}$ whenever $R_L = R_C = \\sqrt{L/C}$. In a general circuit with series source resistor $R_s$ and branch resistor $R_c$ (2017–18 Q5b), $R_s$ does NOT affect the resonant frequency $\\omega_0$ (it only reduces current/power), whereas $R_c$ inside the reactive branch directly shifts $\\omega_0 = \\frac{1}{\\sqrt{LC}}\\sqrt{1 - \\frac{R_c^2 C}{L}}$ (or $\\frac{1}{\\sqrt{LC}}\\sqrt{\\frac{L - R_L^2 C}{L - R_C^2 C}}$).",
+          "useText": "Directly answers 2013–14 Q8a and 2017–18 Q5b. Note that when $R_C = 0$ (as in 2012–13 Q7b(iv)), $\\omega_0^2 = \\frac{1}{LC} - \\frac{R^2}{L^2}$ cannot hold for all $\\omega$ unless $R_C = R_L = \\sqrt{L/C}$ is also present; $R = \\sqrt{L/C}$ is instead the threshold above which parallel resonance ceases to exist.",
+          "examTag": "2017–18 Q5b · 2013–14 Q8a · 2012–13 Q7b",
+          "badge": "DERIVATION",
+          "stepsSummary": "All-frequency proof",
+          "steps": [
+            "Write total admittance $Y(j\\omega) = \\frac{R_L}{R_L^2 + \\omega^2 L^2} + \\frac{R_C}{R_C^2 + 1/(\\omega^2 C^2)} + j\\left(\\frac{1/(\\omega C)}{R_C^2 + 1/(\\omega^2 C^2)} - \\frac{\\omega L}{R_L^2 + \\omega^2 L^2}\\right)$.",
+            "Set $\\operatorname{Im}(Y) = 0$: $\\frac{\\omega C}{\\omega^2 C^2 R_C^2 + 1} = \\frac{\\omega L}{R_L^2 + \\omega^2 L^2} \\implies \\omega^2 = \\frac{1}{LC}\\cdot\\frac{R_L^2 - L/C}{R_C^2 - L/C}$.",
+            "When $R_L^2 = R_C^2 = L/C$, both numerator and denominator vanish identically ($0/0$), so $\\operatorname{Im}(Y) = 0$ for EVERY $\\omega > 0$!",
+            "Substitute $R_L = R_C = R = \\sqrt{L/C}$ (so $L = R^2 C$) into $\\operatorname{Re}(Y)$: $G = \\frac{R}{R^2 + \\omega^2 R^4 C^2} + \\frac{R\\omega^2 C^2}{\\omega^2 C^2 R^2 + 1} = \\frac{1}{R}\\frac{1 + \\omega^2 R^2 C^2}{1 + \\omega^2 R^2 C^2} = \\frac{1}{R} = \\sqrt{\\frac{C}{L}}$, hence $Z = \\sqrt{\\frac{L}{C}}$."
+          ]
         }
       ]
     },
@@ -1462,6 +1869,189 @@
             "Homogeneous solution: $L\\frac{di_n}{dt} + R i_n = 0 \\implies i_n(t) = A e^{-(R/L)t}$.",
             "Particular (steady-state) solution: $Z = R + j\\omega L = \\sqrt{R^2 + (\\omega L)^2}\\angle\\phi$ with $\\phi = \\tan^{-1}(\\omega L/R)$, giving $i_f(t) = \\frac{E_m}{Z}\\sin(\\omega t + \\theta - \\phi)$.",
             "Enforce inductor current continuity $i(0^+) = i(0^-) = A + \\frac{E_m}{Z}\\sin(\\theta - \\phi) \\implies A = i(0^-) - \\frac{E_m}{Z}\\sin(\\theta - \\phi)$."
+          ]
+        },
+        {
+          "id": "eee105-thm-05-03",
+          "course": "EEE105",
+          "topicId": "eee105-thm-05",
+          "topicTitle": "AC Transient Complete-Response Proofs",
+          "title": "Physical Origin of Transient Voltages & Currents in Electrical Systems",
+          "keywords": "what is transient voltage current how transient arises energy storage continuity inductor capacitor switching",
+          "rawLatex": "w_L = \\frac{1}{2}L i_L^2 \\;(\\text{continuous }i_L), \\qquad w_C = \\frac{1}{2}C v_C^2 \\;(\\text{continuous }v_C)",
+          "fmmDisplayMode": true,
+          "copyText": "w_L = \\frac{1}{2}L i_L^2 \\;(\\text{continuous }i_L), \\qquad w_C = \\frac{1}{2}C v_C^2 \\;(\\text{continuous }v_C)",
+          "bodyText": "Definition & Origin: A transient voltage or current is the temporary, time-decaying component of a circuit's response that exists during the transition from one steady-state operating condition to another. Transients arise whenever a sudden change occurs in a circuit containing energy-storage elements ($L$ and/or $C$)—such as switching operations, load changes, short-circuit faults, or lightning surges—because stored magnetic energy ($\\frac{1}{2}Li_L^2$) and electric energy ($\\frac{1}{2}Cv_C^2$) CANNOT change instantaneously (doing so would require infinite power $p = dw/dt$). Purely resistive networks have no energy storage and therefore exhibit zero transients.",
+          "useText": "Directly answers 2011–12 Q5a ('What is a transient voltage or a transient current? How do transient conditions arise in a system?').",
+          "examTag": "2011–12 Q5a",
+          "badge": "CONCEPT"
+        }
+      ]
+    },
+    {
+      "id": "eee105-thm-06",
+      "course": "EEE105",
+      "title": "Single-Phase RL, RC, LC & RLC Analytical Power Derivations",
+      "freqBadge": "0/5 (4/15)",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "eee105-thm-06-01",
+          "course": "EEE105",
+          "topicId": "eee105-thm-06",
+          "topicTitle": "Single-Phase RL, RC, LC & RLC Analytical Power Derivations",
+          "title": "Series RL & RC Circuits: Applied Voltage, Instantaneous, Real & Reactive Power",
+          "keywords": "series RC series RL derive applied voltage instantaneous power real power reactive power waveshape",
+          "rawLatex": "\\begin{aligned} i(t) &= I_m\\sin\\omega t \\implies v(t) = I_m Z\\sin(\\omega t \\pm \\theta) = V_m\\sin(\\omega t \\pm \\theta) \\quad (+\\text{ for RL, }-\\text{ for RC}) \\\\ p(t) &= v(t)i(t) = \\underbrace{VI\\cos\\theta\\,(1 - \\cos 2\\omega t)}_{p_R(t)\\text{ (always }\\ge 0\\text{)}} \\pm \\underbrace{VI\\sin\\theta\\,\\sin 2\\omega t}_{p_X(t)\\text{ (zero average)}} \\\\ P &= VI\\cos\\theta = I^2 R, \\qquad Q = VI\\sin\\theta = I^2 X \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} i(t) &= I_m\\sin\\omega t \\implies v(t) = I_m Z\\sin(\\omega t \\pm \\theta) = V_m\\sin(\\omega t \\pm \\theta) \\quad (+\\text{ for RL, }-\\text{ for RC}) \\\\ p(t) &= v(t)i(t) = \\underbrace{VI\\cos\\theta\\,(1 - \\cos 2\\omega t)}_{p_R(t)\\text{ (always }\\ge 0\\text{)}} \\pm \\underbrace{VI\\sin\\theta\\,\\sin 2\\omega t}_{p_X(t)\\text{ (zero average)}} \\\\ P &= VI\\cos\\theta = I^2 R, \\qquad Q = VI\\sin\\theta = I^2 X \\end{aligned}",
+          "bodyText": "Statement: When sinusoidal current $i = I_m\\sin\\omega t$ flows through a series RL or RC circuit, instantaneous power $p(t)$ decomposes into a non-negative double-frequency real-power component $p_R(t) = P(1 - \\cos 2\\omega t)$ and a zero-mean double-frequency reactive-power exchange $p_X(t) = \\pm Q\\sin 2\\omega t$.",
+          "useText": "Power waveshape sketch (required in 2010–11 Q1a and 2014–15 Q5a): draw $v(t)$, $i(t)$, and $p(t) = v(t)i(t)$ on the same $\\omega t$ axis; $p(t)$ oscillates at $2\\omega$ about mean line $+P$, going NEGATIVE twice per cycle during the intervals where $v$ and $i$ have opposite signs (energy returning from $L$ or $C$ to the source).",
+          "examTag": "2014–15 Q5a · 2010–11 Q1a",
+          "badge": "DERIVATION",
+          "stepsSummary": "Step-by-step derivation (RC shown; flip sign for RL)",
+          "steps": [
+            "For series RC with $i = I_m\\sin\\omega t$: $v_R = R I_m\\sin\\omega t$ and $v_C = \\frac{1}{C}\\int I_m\\sin\\omega t\\,dt = -\\frac{I_m}{\\omega C}\\cos\\omega t$.",
+            "Combine using $a\\sin\\omega t - b\\cos\\omega t = \\sqrt{a^2+b^2}\\sin(\\omega t - \\theta)$: $v(t) = I_m\\sqrt{R^2 + X_C^2}\\sin(\\omega t - \\theta) = V_m\\sin(\\omega t - \\theta)$, where $Z = \\sqrt{R^2 + X_C^2}$ and $\\theta = \\tan^{-1}(X_C/R)$.",
+            "Multiply: $p(t) = V_m I_m\\sin\\omega t\\sin(\\omega t - \\theta) = \\frac{V_m I_m}{2}[\\cos\\theta - \\cos(2\\omega t - \\theta)]$.",
+            "Expand $\\cos(2\\omega t - \\theta) = \\cos 2\\omega t\\cos\\theta + \\sin 2\\omega t\\sin\\theta$ and set $V_m I_m/2 = V_{\\text{rms}} I_{\\text{rms}} = VI$: $p(t) = VI\\cos\\theta(1 - \\cos 2\\omega t) - VI\\sin\\theta\\sin 2\\omega t$.",
+            "Average over one period $T = 2\\pi/\\omega$: $\\cos 2\\omega t$ and $\\sin 2\\omega t$ average to $0$, giving real power $P = VI\\cos\\theta$ and reactive power amplitude $Q = VI\\sin\\theta$."
+          ]
+        },
+        {
+          "id": "eee105-thm-06-02",
+          "course": "EEE105",
+          "topicId": "eee105-thm-06",
+          "topicTitle": "Single-Phase RL, RC, LC & RLC Analytical Power Derivations",
+          "title": "Series LC Branch: Zero Real Power Proof & Quarter-Cycle Energy",
+          "keywords": "series LC branch zero real power quarter cycle energy delivered received proof",
+          "rawLatex": "p(t) = \\frac{1}{2}I_m^2\\!\\left(\\omega L - \\frac{1}{\\omega C}\\right)\\sin(2\\omega t) \\implies P = 0, \\qquad W_{T/4} = \\int_0^{\\pi/(2\\omega)} p(t)\\,dt = \\frac{1}{2}I_m^2\\!\\left(L - \\frac{1}{\\omega^2 C}\\right) = \\frac{I_{\\text{rms}}^2 X}{\\omega}",
+          "fmmDisplayMode": true,
+          "copyText": "p(t) = \\frac{1}{2}I_m^2\\!\\left(\\omega L - \\frac{1}{\\omega C}\\right)\\sin(2\\omega t) \\implies P = 0, \\qquad W_{T/4} = \\int_0^{\\pi/(2\\omega)} p(t)\\,dt = \\frac{1}{2}I_m^2\\!\\left(L - \\frac{1}{\\omega^2 C}\\right) = \\frac{I_{\\text{rms}}^2 X}{\\omega}",
+          "bodyText": "Statement: A lossless series LC branch carrying $i = I_m\\sin\\omega t$ absorbs ZERO net real power over any full cycle, exchanging equal packets of reactive energy $|W_{T/4}| = \\frac{I_{\\text{rms}}^2 |X|}{\\omega} = \\frac{Q}{\\omega}$ back and forth with the source during each quarter-cycle.",
+          "useText": "Directly answers 2012–13 Q5b. Note that if $\\omega L > 1/(\\omega C)$, the branch absorbs energy during $0 < \\omega t < \\pi/2$ and returns it during $\\pi/2 < \\omega t < \\pi$; at resonance ($\\omega L = 1/(\\omega C)$), $W_{T/4} = 0$ because energy circulates purely between $L$ and $C$.",
+          "examTag": "2012–13 Q5b",
+          "badge": "DERIVATION",
+          "stepsSummary": "Step-by-step LC energy proof",
+          "steps": [
+            "For $i = I_m\\sin\\omega t$, compute $v_L = L\\frac{di}{dt} = \\omega L I_m\\cos\\omega t$ and $v_C = \\frac{1}{C}\\int i\\,dt = -\\frac{I_m}{\\omega C}\\cos\\omega t$.",
+            "Sum voltages: $v(t) = I_m\\left(\\omega L - \\frac{1}{\\omega C}\\right)\\cos\\omega t = I_m X\\cos\\omega t$.",
+            "Instantaneous power: $p(t) = v(t)i(t) = I_m^2 X\\sin\\omega t\\cos\\omega t = \\frac{1}{2}I_m^2 X\\sin(2\\omega t)$.",
+            "Average power over $T = 2\\pi/\\omega$: $P = \\frac{1}{T}\\int_0^T \\frac{1}{2}I_m^2 X\\sin(2\\omega t)\\,dt = 0$.",
+            "Quarter-cycle energy ($0 \\to T/4 = \\frac{\\pi}{2\\omega}$): $W_{T/4} = \\frac{I_m^2 X}{2}\\left[-\\frac{\\cos 2\\omega t}{2\\omega}\\right]_0^{\\pi/(2\\omega)} = \\frac{I_m^2 X}{2\\omega} = \\frac{1}{2}I_m^2\\left(L - \\frac{1}{\\omega^2 C}\\right)$."
+          ]
+        },
+        {
+          "id": "eee105-thm-06-03",
+          "course": "EEE105",
+          "topicId": "eee105-thm-06",
+          "topicTitle": "Single-Phase RL, RC, LC & RLC Analytical Power Derivations",
+          "title": "Series RLC Voltage & Impedance Derivation from $i = I_m\\cos\\omega t$",
+          "keywords": "series RLC derive voltage impedance angle theta i equals Im cos omega t",
+          "rawLatex": "v(t) = R I_m\\cos\\omega t - I_m\\!\\left(\\omega L - \\frac{1}{\\omega C}\\right)\\sin\\omega t = I_m Z\\cos(\\omega t + \\theta), \\qquad Z = \\sqrt{R^2 + \\left(\\omega L - \\frac{1}{\\omega C}\\right)^2},\\quad \\theta = \\tan^{-1}\\!\\left(\\frac{\\omega L - \\frac{1}{\\omega C}}{R}\\right)",
+          "fmmDisplayMode": true,
+          "copyText": "v(t) = R I_m\\cos\\omega t - I_m\\!\\left(\\omega L - \\frac{1}{\\omega C}\\right)\\sin\\omega t = I_m Z\\cos(\\omega t + \\theta), \\qquad Z = \\sqrt{R^2 + \\left(\\omega L - \\frac{1}{\\omega C}\\right)^2},\\quad \\theta = \\tan^{-1}\\!\\left(\\frac{\\omega L - \\frac{1}{\\omega C}}{R}\\right)",
+          "bodyText": "Statement: Directly differentiating and integrating $i(t) = I_m\\cos\\omega t$ across a series RLC branch proves the steady-state voltage-current amplitude ratio $Z$ and phase shift $\\theta$ purely in the time domain.",
+          "useText": "Directly answers 2013–14 Q5a. Watch the trig sign identity: $a\\cos\\omega t - b\\sin\\omega t = \\sqrt{a^2+b^2}\\cos(\\omega t + \\theta)$ with $\\tan\\theta = b/a$!",
+          "examTag": "2013–14 Q5a",
+          "badge": "DERIVATION",
+          "stepsSummary": "Time-domain KVL derivation",
+          "steps": [
+            "Compute each element voltage for $i(t) = I_m\\cos\\omega t$: $v_R = R I_m\\cos\\omega t$, $v_L = L\\frac{di}{dt} = -\\omega L I_m\\sin\\omega t$, and $v_C = \\frac{1}{C}\\int i\\,dt = +\\frac{I_m}{\\omega C}\\sin\\omega t$.",
+            "Sum by KVL: $v(t) = I_m\\left[R\\cos\\omega t - \\left(\\omega L - \\frac{1}{\\omega C}\\right)\\sin\\omega t\\right]$.",
+            "Define $Z = \\sqrt{R^2 + \\left(\\omega L - \\frac{1}{\\omega C}\\right)^2}$, $\\cos\\theta = \\frac{R}{Z}$, and $\\sin\\theta = \\frac{\\omega L - 1/(\\omega C)}{Z}$.",
+            "Apply $\\cos\\omega t\\cos\\theta - \\sin\\omega t\\sin\\theta = \\cos(\\omega t + \\theta)$ to obtain $v(t) = I_m Z\\cos(\\omega t + \\theta) = V_m\\cos(\\omega t + \\theta)$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eee105-thm-07",
+      "course": "EEE105",
+      "title": "Magnetic Circuits, Dot-Marking & Classical Filter Proofs",
+      "freqBadge": "0/5 (9/15)",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "eee105-thm-07-01",
+          "course": "EEE105",
+          "topicId": "eee105-thm-07",
+          "topicTitle": "Magnetic Circuits, Dot-Marking & Classical Filter Proofs",
+          "title": "Physical Significance of Dot Mark & Winding-to-Dot Conversion",
+          "keywords": "physical significance dot mark coupled windings right hand rule dot marked equivalent mesh analysis",
+          "rawLatex": "\\text{Same flux direction in core} \\iff \\text{Currents enter identically dotted terminals} \\implies +j\\omega M",
+          "fmmDisplayMode": true,
+          "copyText": "\\text{Same flux direction in core} \\iff \\text{Currents enter identically dotted terminals} \\implies +j\\omega M",
+          "bodyText": "Physical Significance: Dot marks encode the physical winding sense (clockwise vs. counterclockwise) of magnetically coupled coils on a shared core without drawing the core geometry. Currents entering dotted terminals of two coils produce aiding (additive) magnetic fluxes in the core, so their self and mutual voltages share the same sign.",
+          "useText": "Directly answers 2010–11 Q5a: cover (1) physical significance, (2) procedure to place dots from physical windings via the Right-Hand Grip Rule, and (3) procedure to write mesh equations using the dot-marked equivalent circuit.",
+          "examTag": "2010–11 Q5a",
+          "badge": "CONCEPT",
+          "stepsSummary": "Winding-to-dot & mesh procedure",
+          "steps": [
+            "Obtaining dots from windings: Pick one terminal of Coil 1 arbitrarily and place a dot there; assume a test current enters that dotted terminal.",
+            "Curl fingers of the right hand in the physical direction of that test current around the core—your thumb gives the reference flux direction $\\Phi_1$ in the core.",
+            "On Coil 2, choose the terminal into which a current would produce flux $\\Phi_2$ in the SAME core direction as $\\Phi_1$ (by Right-Hand Rule), and place the matching dot on that terminal.",
+            "Mesh analysis with dots: Assign mesh currents, write self-impedance drops around each mesh, then for each coupled coil add $+j\\omega M\\mathbf{I}_k$ if both mesh currents enter (or both leave) their dotted terminals, or $-j\\omega M\\mathbf{I}_k$ if one enters and one leaves."
+          ]
+        },
+        {
+          "id": "eee105-thm-07-02",
+          "course": "EEE105",
+          "topicId": "eee105-thm-07",
+          "topicTitle": "Magnetic Circuits, Dot-Marking & Classical Filter Proofs",
+          "title": "Electromagnet Definition, Flux Lines & Right-Hand Pole Rule",
+          "keywords": "electromagnet definition magnetic flux lines north pole south pole right hand rule core flux density",
+          "rawLatex": "B = \\frac{\\Phi}{A} \\;(\\text{T}), \\qquad \\text{Right-Hand Rule: fingers along coil current } I \\implies \\text{thumb points to North (N) pole}",
+          "fmmDisplayMode": true,
+          "copyText": "B = \\frac{\\Phi}{A} \\;(\\text{T}), \\qquad \\text{Right-Hand Rule: fingers along coil current } I \\implies \\text{thumb points to North (N) pole}",
+          "bodyText": "Concept: An electromagnet is a temporary magnet formed by winding a current-carrying coil of $N$ turns around a high-permeability ferromagnetic core (e.g., soft iron or steel); its magnetic field strength is proportional to $NI$ and vanishes (except for small residual magnetism) when current is switched off. Magnetic flux lines always form continuous closed loops: exiting the North (N) pole, curving through air to enter the South (S) pole, and returning from S to N inside the core.",
+          "useText": "Directly answers 2018–19 Q5a: compute $B = \\Phi/A$, curl right-hand fingers in the visible front-side current direction of the solenoid coil so your thumb identifies the N pole (flux exits N, enters S externally).",
+          "examTag": "2018–19 Q5a",
+          "badge": "CONCEPT"
+        },
+        {
+          "id": "eee105-thm-07-03",
+          "course": "EEE105",
+          "topicId": "eee105-thm-07",
+          "topicTitle": "Magnetic Circuits, Dot-Marking & Classical Filter Proofs",
+          "title": "Derivation of $Z_{0T}$, $Z_{0\\pi}$ & Proof That $Z_0 = \\sqrt{Z_{oc} Z_{sc}}$",
+          "keywords": "derive characteristic impedance T section pi section geometric mean open circuit short circuit proof",
+          "rawLatex": "\\begin{aligned} Z_{oc,T} &= \\frac{Z_1}{2} + Z_2, \\qquad Z_{sc,T} = \\frac{Z_1}{2} + \\frac{(Z_1/2)Z_2}{Z_1/2 + Z_2} = \\frac{Z_1^2/4 + Z_1 Z_2}{Z_1/2 + Z_2} \\implies Z_{0T} = \\sqrt{Z_{oc,T} Z_{sc,T}} = \\sqrt{\\frac{Z_1^2}{4} + Z_1 Z_2} \\\\ Z_{oc,\\pi} &= \\frac{2Z_2(Z_1 + 2Z_2)}{Z_1 + 4Z_2}, \\qquad Z_{sc,\\pi} = \\frac{2Z_2 Z_1}{Z_1 + 2Z_2} \\implies Z_{0\\pi} = \\sqrt{Z_{oc,\\pi} Z_{sc,\\pi}} = \\sqrt{\\frac{4 Z_1 Z_2^2}{Z_1 + 4Z_2}} = \\frac{Z_1 Z_2}{Z_{0T}} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} Z_{oc,T} &= \\frac{Z_1}{2} + Z_2, \\qquad Z_{sc,T} = \\frac{Z_1}{2} + \\frac{(Z_1/2)Z_2}{Z_1/2 + Z_2} = \\frac{Z_1^2/4 + Z_1 Z_2}{Z_1/2 + Z_2} \\implies Z_{0T} = \\sqrt{Z_{oc,T} Z_{sc,T}} = \\sqrt{\\frac{Z_1^2}{4} + Z_1 Z_2} \\\\ Z_{oc,\\pi} &= \\frac{2Z_2(Z_1 + 2Z_2)}{Z_1 + 4Z_2}, \\qquad Z_{sc,\\pi} = \\frac{2Z_2 Z_1}{Z_1 + 2Z_2} \\implies Z_{0\\pi} = \\sqrt{Z_{oc,\\pi} Z_{sc,\\pi}} = \\sqrt{\\frac{4 Z_1 Z_2^2}{Z_1 + 4Z_2}} = \\frac{Z_1 Z_2}{Z_{0T}} \\end{aligned}",
+          "bodyText": "Theorem: For ANY symmetrical two-port network (both T- and $\\pi$-sections), the characteristic impedance $Z_0$ equals the geometric mean of its open-circuit and short-circuit driving-point impedances: $Z_0 = \\sqrt{Z_{oc} Z_{sc}}$.",
+          "useText": "Directly answers 2010–11 Q7a, 2012–13 Q3a,b, 2013–14 Q3b, 2014–15 Q3a, and 2017–18 Q6a!",
+          "examTag": "2017–18 Q6a · 2014–15 Q3a · 2013–14 Q3b · 2012–13 Q3a, Q3b · 2010–11 Q7a",
+          "badge": "DERIVATION",
+          "stepsSummary": "Direct self-termination & geometric mean proof",
+          "steps": [
+            "T-section: Terminate output in $Z_{0T}$ and set $Z_{\\text{in}} = Z_{0T}$: $Z_{0T} = \\frac{Z_1}{2} + \\frac{Z_2(Z_1/2 + Z_{0T})}{Z_2 + Z_1/2 + Z_{0T}}$. Clearing the denominator cancels the $Z_{0T}$ linear terms, leaving $Z_{0T}^2 = \\frac{Z_1^2}{4} + Z_1 Z_2$.",
+            "Compute $Z_{oc,T} = \\frac{Z_1}{2} + Z_2$ and $Z_{sc,T} = \\frac{Z_1}{2} + (\\frac{Z_1}{2} \\parallel Z_2) = \\frac{Z_1^2/4 + Z_1 Z_2}{Z_1/2 + Z_2}$; multiplying cancels $(Z_1/2 + Z_2)$, proving $Z_{oc,T} Z_{sc,T} = Z_{0T}^2$.",
+            "$\\pi$-section: Terminate output in $Z_{0\\pi}$ and set $Z_{\\text{in}} = Z_{0\\pi}$: $Z_{0\\pi} = 2Z_2 \\parallel [Z_1 + (2Z_2 \\parallel Z_{0\\pi})]$, which simplifies directly to $Z_{0\\pi}^2 = \\frac{4 Z_1 Z_2^2}{Z_1 + 4Z_2} = \\frac{Z_1 Z_2}{1 + Z_1/(4Z_2)}$.",
+            "Compute $Z_{oc,\\pi} = 2Z_2 \\parallel (Z_1 + 2Z_2) = \\frac{2Z_2(Z_1+2Z_2)}{Z_1+4Z_2}$ and $Z_{sc,\\pi} = 2Z_2 \\parallel Z_1 = \\frac{2Z_1 Z_2}{Z_1+2Z_2}$; multiplying cancels $(Z_1+2Z_2)$, proving $Z_{oc,\\pi} Z_{sc,\\pi} = Z_{0\\pi}^2$."
+          ]
+        },
+        {
+          "id": "eee105-thm-07-04",
+          "course": "EEE105",
+          "topicId": "eee105-thm-07",
+          "topicTitle": "Magnetic Circuits, Dot-Marking & Classical Filter Proofs",
+          "title": "Derivation of Campbell's Filter Equation, Zero Passband Attenuation & $\\gamma$ Log Form",
+          "keywords": "derive Campbell equation fundamental filter equation zero attenuation passband gamma log form sinh cosh proof",
+          "rawLatex": "\\begin{aligned} e^\\gamma &= \\frac{\\mathbf{I}_1}{\\mathbf{I}_2} = 1 + \\frac{Z_1}{2Z_2} + \\frac{Z_{0T}}{Z_2} \\implies \\cosh\\gamma = 1 + \\frac{Z_1}{2Z_2}, \\qquad \\sinh\\frac{\\gamma}{2} = \\sqrt{\\frac{Z_1}{4Z_2}} \\\\ \\gamma &= 2\\ln\\!\\left(\\sqrt{1 + \\frac{Z_1}{4Z_2}} + \\sqrt{\\frac{Z_1}{4Z_2}}\\right), \\qquad -1 \\le \\frac{Z_1}{4Z_2} \\le 0 \\implies \\alpha = 0 \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} e^\\gamma &= \\frac{\\mathbf{I}_1}{\\mathbf{I}_2} = 1 + \\frac{Z_1}{2Z_2} + \\frac{Z_{0T}}{Z_2} \\implies \\cosh\\gamma = 1 + \\frac{Z_1}{2Z_2}, \\qquad \\sinh\\frac{\\gamma}{2} = \\sqrt{\\frac{Z_1}{4Z_2}} \\\\ \\gamma &= 2\\ln\\!\\left(\\sqrt{1 + \\frac{Z_1}{4Z_2}} + \\sqrt{\\frac{Z_1}{4Z_2}}\\right), \\qquad -1 \\le \\frac{Z_1}{4Z_2} \\le 0 \\implies \\alpha = 0 \\end{aligned}",
+          "bodyText": "Theorem: For both symmetrical T- and $\\pi$-sections terminated in $Z_0$, the propagation constant $\\gamma = \\alpha + j\\beta$ satisfies Campbell's equation $\\cosh\\gamma = 1 + \\frac{Z_1}{2Z_2}$ (equivalently $\\sinh\\frac{\\gamma}{2} = \\sqrt{\\frac{Z_1}{4Z_2}}$). Whenever $-1 \\le \\frac{Z_1}{4Z_2} \\le 0$, the attenuation constant $\\alpha$ is identically ZERO (ideal lossless passband).",
+          "useText": "Covers all four recurring classical-filter proof questions: Campbell's equation (2015–16 Q3b, 2012–13 Q3c), the $2\\ln(\\dots)$ form of $\\gamma$ (2014–15 Q3b, 2017–18 Q6a), and zero passband attenuation (2011–12 Q7b)!",
+          "examTag": "2017–18 Q6a · 2015–16 Q3b · 2014–15 Q3b · 2012–13 Q3c · 2011–12 Q7b",
+          "badge": "DERIVATION",
+          "stepsSummary": "Complete Campbell, log-form & zero-attenuation proof",
+          "steps": [
+            "Terminate a T-section in $Z_{0T}$. By current division at the shunt arm $Z_2$: $e^\\gamma = \\frac{\\mathbf{I}_1}{\\mathbf{I}_2} = \\frac{Z_2 + Z_1/2 + Z_{0T}}{Z_2} = 1 + \\frac{Z_1}{2Z_2} + \\frac{Z_{0T}}{Z_2}$.",
+            "Compute $e^{-\\gamma} = \\frac{1}{1 + \\frac{Z_1}{2Z_2} + \\frac{Z_{0T}}{Z_2}}$: rationalize by multiplying top and bottom by $(1 + \\frac{Z_1}{2Z_2} - \\frac{Z_{0T}}{Z_2})$ and use $(1 + \\frac{Z_1}{2Z_2})^2 - \\frac{Z_{0T}^2}{Z_2^2} = 1$ to get $e^{-\\gamma} = 1 + \\frac{Z_1}{2Z_2} - \\frac{Z_{0T}}{Z_2}$.",
+            "Add $e^\\gamma + e^{-\\gamma} = 2\\cosh\\gamma = 2\\left(1 + \\frac{Z_1}{2Z_2}\\right) \\implies \\cosh\\gamma = 1 + \\frac{Z_1}{2Z_2}$ (Campbell's equation).",
+            "Using $\\cosh\\gamma = 1 + 2\\sinh^2(\\gamma/2)$ gives $\\sinh\\frac{\\gamma}{2} = \\sqrt{\\frac{Z_1}{4Z_2}}$ and $\\cosh\\frac{\\gamma}{2} = \\sqrt{1 + \\frac{Z_1}{4Z_2}}$. Since $e^{\\gamma/2} = \\cosh\\frac{\\gamma}{2} + \\sinh\\frac{\\gamma}{2}$, taking $2\\ln$ proves $\\gamma = 2\\ln\\left(\\sqrt{1 + \\frac{Z_1}{4Z_2}} + \\sqrt{\\frac{Z_1}{4Z_2}}\\right)$.",
+            "Zero passband attenuation: expand $\\sinh\\left(\\frac{\\alpha + j\\beta}{2}\\right) = \\sinh\\frac{\\alpha}{2}\\cos\\frac{\\beta}{2} + j\\cosh\\frac{\\alpha}{2}\\sin\\frac{\\beta}{2} = \\sqrt{\\frac{Z_1}{4Z_2}}$. When $-1 \\le \\frac{Z_1}{4Z_2} \\le 0$, the RHS is purely imaginary with magnitude $\\le 1$, forcing $\\sinh\\frac{\\alpha}{2}\\cos\\frac{\\beta}{2} = 0$ and $\\cosh\\frac{\\alpha}{2}\\sin\\frac{\\beta}{2} = \\sqrt{|Z_1/(4Z_2)|} \\le 1$. Since $\\cos\\frac{\\beta}{2} \\neq 0$ inside the band, $\\sinh\\frac{\\alpha}{2} = 0 \\implies \\alpha = 0$."
           ]
         }
       ]

@@ -14,9 +14,11 @@ export interface CourseCorpusPayload {
   gen?: TopicSectionRecord[];
 }
 
+export type CourseCorpusModule = CourseCorpusPayload | { default: CourseCorpusPayload };
+
 export interface CourseCorpusLoader {
   id: string;
-  load: () => Promise<CourseCorpusPayload>;
+  load: () => Promise<CourseCorpusModule>;
 }
 
 export interface LoadedTermCorpus {
@@ -32,6 +34,18 @@ export const EMPTY_TERM_CORPUS: LoadedTermCorpus = Object.freeze({
   gen: [],
   errors: [],
 }) as LoadedTermCorpus;
+
+function unwrapCourseCorpusModule(mod: unknown): CourseCorpusPayload | null {
+  if (!mod || typeof mod !== 'object') return null;
+  if ('default' in mod) {
+    const inner = (mod as { default?: unknown }).default;
+    if (inner && typeof inner === 'object') {
+      return inner as CourseCorpusPayload;
+    }
+    return null;
+  }
+  return mod as CourseCorpusPayload;
+}
 
 function normalizeSections(
   raw: unknown,
@@ -74,7 +88,7 @@ export async function loadCourseCorpora(
       result.errors.push(`Course data (${id}): ${reason}`);
       return;
     }
-    const payload = outcome.value;
+    const payload = unwrapCourseCorpusModule(outcome.value);
     if (!payload || typeof payload.course !== 'string' || payload.course.length === 0) {
       result.errors.push(`Course data (${id}): missing "course" code`);
       return;

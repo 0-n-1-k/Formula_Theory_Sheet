@@ -29,6 +29,7 @@ export interface ElectricFieldStepResult {
 export const FIELD_GRID_SPACING_PX = 14;
 export const FIELD_BASE_RADIUS_PX = 135;
 export const FIELD_MAX_RADIUS_PX = 255;
+export const FIELD_OVERSCAN_PX = FIELD_GRID_SPACING_PX * 3;
 
 const SPRING_STIFFNESS = 28;
 const SPRING_DAMPING = 9.5;
@@ -56,20 +57,25 @@ export function createInitialElectricFieldState(
 }
 
 /**
- * Generates an evenly spaced lattice of spring-tethered dots spanning `(width, height)`.
+ * Generates an evenly spaced lattice of spring-tethered dots spanning `(width, height)`
+ * plus `overscanPx` padding rings beyond all four edges so inward electrostatic pull
+ * never exposes empty gaps along the container borders.
  */
 export function createFieldLattice(
   width: number,
   height: number,
-  spacing: number = FIELD_GRID_SPACING_PX
+  spacing: number = FIELD_GRID_SPACING_PX,
+  overscanPx: number = FIELD_OVERSCAN_PX
 ): FieldDot[] {
   if (width <= 0 || height <= 0 || spacing <= 0) return [];
   const dots: FieldDot[] = [];
   const offsetX = ((width % spacing) * 0.5) || spacing * 0.5;
   const offsetY = ((height % spacing) * 0.5) || spacing * 0.5;
+  const padSteps = Math.max(0, Math.ceil(overscanPx / spacing));
+  const padPx = padSteps * spacing;
 
-  for (let y = offsetY; y < height; y += spacing) {
-    for (let x = offsetX; x < width; x += spacing) {
+  for (let y = offsetY - padPx; y < height + padPx; y += spacing) {
+    for (let x = offsetX - padPx; x < width + padPx; x += spacing) {
       dots.push({
         homeX: x,
         homeY: y,

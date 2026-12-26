@@ -101,6 +101,20 @@
           "bodyText": "Parameters: $V$ is valence electrons of the free neutral atom, $N_{\\text{nonbonding}}$ is lone-pair electrons, $N_{\\text{bonding}}$ is shared bonding electrons ($= 2 \\times \\text{bonds}$); $N_b$ and $N_a$ are electrons in bonding and antibonding MOs.",
           "useText": "Preferred Lewis structure minimizes $|\\text{FC}|$ on all atoms and places any negative formal charge on the more electronegative atom (e.g., $\\text{SCN}^-, \\text{N}_2\\text{O}, \\text{NO}_2^+, \\text{CN}^-$). In MOT, $\\text{BO} > 0$ implies a stable species; higher BO means higher bond energy and shorter bond length; unpaired MO electrons $\\implies$ paramagnetic.",
           "examTag": "2024–25 Q1a, Q1b, Q1d · 2023–24 Q1b, Q1d · 2021–22 Q3a, Q3c"
+        },
+        {
+          "id": "chem101-fm-01-07",
+          "course": "CHEM101",
+          "topicId": "chem101-fm-01",
+          "topicTitle": "Atomic Structure, Quantum Numbers & Slater's Rules",
+          "title": "Schrödinger Wave Equation & Acceptable Wavefunction Conditions",
+          "keywords": "Schrodinger wave equation Laplacian Hamiltonian psi psi squared single valued finite continuous normalizable",
+          "rawLatex": "\\nabla^2 \\psi + \\frac{8\\pi^2 m}{h^2}(E - V)\\psi = 0 \\iff \\hat{H}\\psi = E\\psi, \\qquad \\iiint |\\psi|^2\\,d\\tau = 1",
+          "fmmDisplayMode": true,
+          "copyText": "\\nabla^2 \\psi + \\frac{8\\pi^2 m}{h^2}(E - V)\\psi = 0 \\iff \\hat{H}\\psi = E\\psi, \\qquad \\iiint |\\psi|^2\\,d\\tau = 1",
+          "bodyText": "Parameters: $\\nabla^2 = \\frac{\\partial^2}{\\partial x^2} + \\frac{\\partial^2}{\\partial y^2} + \\frac{\\partial^2}{\\partial z^2}$ is the Laplacian operator; $E$ is total energy; $V$ is potential energy ($V = -\\frac{Z e^2}{4\\pi\\varepsilon_0 r}$ for a hydrogen-like atom); $\\psi$ is wave amplitude (no direct physical meaning); $|\\psi|^2$ is electron probability density.",
+          "useText": "To yield physically acceptable atomic orbitals (eigenfunctions) and quantized energies (eigenvalues), $\\psi$ MUST be: (1) single-valued (unique probability at each point), (2) finite everywhere (vanishing as $r \\to \\infty$), (3) continuous with continuous first derivatives $\\psi'$, and (4) square-integrable / normalizable ($\\int |\\psi|^2 d\\tau = 1$).",
+          "examTag": "2020–21 Q5a · 2015–16 Q5d · 2014–15 Q3a · 2012–13 Q8a · 2010–11 Q4b"
         }
       ]
     },
@@ -273,6 +287,20 @@
           "bodyText": "Parameters: $P_1, P_2$ are vapor pressures at absolute temperatures $T_1, T_2$ (in $\\text{K}$); $R = 8.314\\text{ J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$; $\\Delta H_{\\text{vap}}$ is molar enthalpy of vaporization ($\\text{J/mol}$).",
           "useText": "Use whenever vapor pressure ratios at two temperatures are given to compute $\\Delta H_{\\text{vap}}$ (e.g., vapor pressure doubles from $85^\\circ\\text{C}$ to $95^\\circ\\text{C}$: $\\ln 2 = \\frac{\\Delta H_{\\text{vap}}}{8.314}(\\frac{1}{358.15} - \\frac{1}{368.15})$).",
           "examTag": "2016–17 Q2d"
+        },
+        {
+          "id": "chem101-fm-03-07",
+          "course": "CHEM101",
+          "topicId": "chem101-fm-03",
+          "topicTitle": "Solutions, Concentration Units & Colligative Properties",
+          "title": "Specific Gravity Dilution & Osmotic–Vapor Pressure Relation",
+          "keywords": "specific gravity dilution sulfuric acid distilled water osmotic pressure vapor pressure lowering relation",
+          "rawLatex": "\\begin{aligned} \\text{Specific-gravity dilution:}\\quad & V_w = V_1\\,\\frac{s_1 - s_2}{s_2 - 1} \\qquad (\\text{water } s_w = 1) \\\\ \\text{Osmotic vs. vapor pressure:}\\quad & \\Pi = \\frac{\\rho_1 R T}{M_1}\\ln\\!\\left(\\frac{P_1^\\circ}{P_1}\\right) \\approx \\frac{\\rho_1 R T}{M_1}\\left(\\frac{P_1^\\circ - P_1}{P_1^\\circ}\\right) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} \\text{Specific-gravity dilution:}\\quad & V_w = V_1\\,\\frac{s_1 - s_2}{s_2 - 1} \\qquad (\\text{water } s_w = 1) \\\\ \\text{Osmotic vs. vapor pressure:}\\quad & \\Pi = \\frac{\\rho_1 R T}{M_1}\\ln\\!\\left(\\frac{P_1^\\circ}{P_1}\\right) \\approx \\frac{\\rho_1 R T}{M_1}\\left(\\frac{P_1^\\circ - P_1}{P_1^\\circ}\\right) \\end{aligned}",
+          "bodyText": "Parameters: $V_1$ is initial acid volume of specific gravity $s_1$, $V_w$ is volume of distilled water ($s_w = 1$) added to reach target specific gravity $s_2$; $\\rho_1$ and $M_1$ are pure solvent density ($\\text{g/L}$) and molar mass ($\\text{g/mol}$).",
+          "useText": "For specific-gravity dilution (2014–15 Q2d, 2013–14 Q7d), mass conservation gives $s_1 V_1 + 1\\cdot V_w = s_2(V_1 + V_w) \\implies V_w = V_1(s_1 - s_2)/(s_2 - 1)$. For $\\Pi$ vs. $\\Delta P/P_1^\\circ$ (2013–14 Q2c), combine Raoult's law $\\Delta P/P_1^\\circ = x_2 \\approx n_2/n_1$ with $\\Pi = (n_2/V)RT$ using $n_1/V = \\rho_1/M_1$.",
+          "examTag": "2014–15 Q2d · 2013–14 Q2c, Q7d"
         }
       ]
     },
@@ -339,6 +367,20 @@
           "bodyText": "Parameters: $R = 8.314\\text{ J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$; convert $\\Delta G^\\circ$ and $\\Delta H^\\circ$ from $\\text{kJ/mol}$ to $\\text{J/mol}$ ($\\times 1000$) before dividing by $R$!",
           "useText": "Exact two-step workflow for 2024–25 Q6c: first compute $K_p(T_1) = \\exp(-\\Delta G^\\circ / RT_1)$ at $25^\\circ\\text{C}$ ($298.15\\text{ K}$), then apply the van't Hoff equation with $\\Delta H^\\circ$ to find $K_p(T_2)$ at $325^\\circ\\text{C}$ ($598.15\\text{ K}$). Exothermic ($\\Delta H^\\circ < 0$) $\\implies K_p$ decreases as $T$ rises.",
           "examTag": "2024–25 Q6c · 2015–16 Q3b · 2013–14 Q8b, Q8c"
+        },
+        {
+          "id": "chem101-fm-04-05",
+          "course": "CHEM101",
+          "topicId": "chem101-fm-04",
+          "topicTitle": "Gibbs Phase Rule & Equilibrium Systems",
+          "title": "Degree of Dissociation ($\\alpha$) Equilibrium Formulas ($K_p, K_c$)",
+          "keywords": "degree of dissociation alpha N2O4 NO2 PCl5 PCl3 Cl2 NH3 total pressure Kp Kc",
+          "rawLatex": "\\begin{aligned} \\text{N}_2\\text{O}_4(g) \\rightleftharpoons 2\\text{NO}_2(g):\\quad & K_p = \\frac{4\\alpha^2}{1 - \\alpha^2}\\,P, \\qquad K_c = \\frac{K_p}{RT} \\\\ \\text{PCl}_5(g) \\rightleftharpoons \\text{PCl}_3(g) + \\text{Cl}_2(g):\\quad & K_p = \\frac{\\alpha^2}{1 - \\alpha^2}\\,P, \\qquad K_c = \\frac{K_p}{RT} \\\\ \\text{N}_2 + 3\\text{H}_2 \\rightleftharpoons 2\\text{NH}_3 \\;(a,b\\text{ init., }x\\text{ reacted}):\\quad & K_c = \\frac{4x^2 V^2}{(a-x)(b-3x)^3}, \\qquad K_p = K_c(RT)^{-2} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} \\text{N}_2\\text{O}_4(g) \\rightleftharpoons 2\\text{NO}_2(g):\\quad & K_p = \\frac{4\\alpha^2}{1 - \\alpha^2}\\,P, \\qquad K_c = \\frac{K_p}{RT} \\\\ \\text{PCl}_5(g) \\rightleftharpoons \\text{PCl}_3(g) + \\text{Cl}_2(g):\\quad & K_p = \\frac{\\alpha^2}{1 - \\alpha^2}\\,P, \\qquad K_c = \\frac{K_p}{RT} \\\\ \\text{N}_2 + 3\\text{H}_2 \\rightleftharpoons 2\\text{NH}_3 \\;(a,b\\text{ init., }x\\text{ reacted}):\\quad & K_c = \\frac{4x^2 V^2}{(a-x)(b-3x)^3}, \\qquad K_p = K_c(RT)^{-2} \\end{aligned}",
+          "bodyText": "Parameters: $\\alpha$ is fraction dissociated ($0 < \\alpha < 1$, e.g., $35\\% \\Rightarrow \\alpha = 0.35$); $P$ is total equilibrium pressure ($\\text{atm}$); $V$ is flask volume ($\\text{L}$); $n_{\\text{total}} = a + b - 2x$ for ammonia synthesis.",
+          "useText": "Always build an ICE mole table first so you don't drop the factor of $4$ in $\\text{N}_2\\text{O}_4 \\rightleftharpoons 2\\text{NO}_2$ vs. factor of $1$ in $\\text{PCl}_5 \\rightleftharpoons \\text{PCl}_3 + \\text{Cl}_2$. For $\\text{N}_2 + 3\\text{H}_2 \\rightleftharpoons 2\\text{NH}_3$ given total equilibrium moles $n_T$ (2014–15 Q8d), solve $x = (a + b - n_T)/2$ directly!",
+          "examTag": "2015–16 Q3d · 2014–15 Q8c, Q8d · 2013–14 Q8d · 2011–12 Q2c"
         }
       ]
     },
@@ -418,6 +460,20 @@
           "bodyText": "Parameters: $\\Delta C_P = \\sum \\nu_p C_{P,\\text{products}} - \\sum \\nu_r C_{P,\\text{reactants}}$ is the net molar heat capacity change of the reaction at constant pressure.",
           "useText": "Derived directly by differentiating $\\Delta H = H_{\\text{products}} - H_{\\text{reactants}}$ with respect to $T$ at constant $P$ using $(\\partial H/\\partial T)_P = C_P$.",
           "examTag": "2017–18 Q4b · 2014–15 Q8b"
+        },
+        {
+          "id": "chem101-fm-05-06",
+          "course": "CHEM101",
+          "topicId": "chem101-fm-05",
+          "topicTitle": "Thermochemistry & Enthalpy Relations",
+          "title": "Bomb Calorimeter ($\\Delta U_c \\to \\Delta H_c$) & Fuel Efficiency Comparison",
+          "keywords": "bomb calorimeter heat of combustion experimental measurement methane ethane fuel efficiency calorific value",
+          "rawLatex": "q_V = -\\left(C_{\\text{cal}} + m_w s_w\\right)\\Delta T, \\qquad \\Delta U_c = \\frac{q_V}{n_{\\text{fuel}}}, \\qquad \\Delta H_c = \\Delta U_c + \\Delta n_g R T",
+          "fmmDisplayMode": true,
+          "copyText": "q_V = -\\left(C_{\\text{cal}} + m_w s_w\\right)\\Delta T, \\qquad \\Delta U_c = \\frac{q_V}{n_{\\text{fuel}}}, \\qquad \\Delta H_c = \\Delta U_c + \\Delta n_g R T",
+          "bodyText": "Parameters: $C_{\\text{cal}}$ is bomb heat capacity, $m_w s_w$ is water bath heat capacity, $\\Delta T = T_f - T_i$ is measured temperature rise in the insulated constant-volume steel bomb filled with excess $\\text{O}_2$ ($25\\text{--}30\\text{ atm}$).",
+          "useText": "Why methane ($\\text{CH}_4$) has higher fuel efficiency (calorific value per gram) than ethane ($\\text{C}_2\\text{H}_6$, 2023–24 Q6b): $\\text{CH}_4$ has a higher hydrogen-to-carbon mass ratio ($25\\%\\text{ H}$ vs. $20\\%\\text{ H}$ in $\\text{C}_2\\text{H}_6$). Because hydrogen releases far more combustion heat per unit mass ($\\sim 142\\text{ kJ/g}$) than carbon ($\\sim 33\\text{ kJ/g}$), $\\text{CH}_4$ yields $\\sim 55.6\\text{ kJ/g}$ vs. $\\sim 51.9\\text{ kJ/g}$ for $\\text{C}_2\\text{H}_6$ (and produces less $\\text{CO}_2$ per kJ).",
+          "examTag": "2023–24 Q6b · 2012–13 Q7b · 2010–11 Q6d"
         }
       ]
     },
@@ -531,6 +587,20 @@
           "bodyText": "Parameters: $k_f, k_r$ are forward and reverse rate constants; $x_e$ is equilibrium conversion; in consecutive reactions $t_{\\max}$ is the optimum batch time maximizing intermediate $[B]$.",
           "useText": "At dynamic equilibrium for $A \\rightleftharpoons B$, forward rate equals reverse rate ($k_f[A]_{\\text{eq}} = k_r[B]_{\\text{eq}} \\implies K = k_f/k_r$, 2024–25 Q6c). In consecutive reactions, if $k_1 \\gg k_2$, step 2 is rate-determining ($[B]$ builds up quickly then decays slowly); if $k_2 \\gg k_1$, step 1 is rate-determining (steady-state approximation on $B$).",
           "examTag": "2024–25 Q6c · 2018–19 Q5a · 2014–15 Q6a"
+        },
+        {
+          "id": "chem101-fm-06-08",
+          "course": "CHEM101",
+          "topicId": "chem101-fm-06",
+          "topicTitle": "Chemical Kinetics & Reaction Rates",
+          "title": "Parallel (Competing) First-Order Reactions ($k_1, k_2$ Branching)",
+          "keywords": "parallel reactions competing side reactions branching k1 k2 benzene chlorination yield ratio",
+          "rawLatex": "\\begin{aligned} A \\xrightarrow{k_1} B, \\quad A \\xrightarrow{k_2} C:\\qquad &[A]_t = [A]_0\\,e^{-(k_1 + k_2)t}, \\qquad k_{\\text{eff}} = k_1 + k_2 \\\\ [B]_t = \\frac{k_1}{k_1 + k_2}[A]_0\\left(1 - e^{-(k_1+k_2)t}\\right), &\\qquad [C]_t = \\frac{k_2}{k_1 + k_2}[A]_0\\left(1 - e^{-(k_1+k_2)t}\\right), \\qquad \\frac{[B]_t}{[C]_t} = \\frac{k_1}{k_2} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} A \\xrightarrow{k_1} B, \\quad A \\xrightarrow{k_2} C:\\qquad &[A]_t = [A]_0\\,e^{-(k_1 + k_2)t}, \\qquad k_{\\text{eff}} = k_1 + k_2 \\\\ [B]_t = \\frac{k_1}{k_1 + k_2}[A]_0\\left(1 - e^{-(k_1+k_2)t}\\right), &\\qquad [C]_t = \\frac{k_2}{k_1 + k_2}[A]_0\\left(1 - e^{-(k_1+k_2)t}\\right), \\qquad \\frac{[B]_t}{[C]_t} = \\frac{k_1}{k_2} \\end{aligned}",
+          "bodyText": "Parameters: $k_1, k_2$ are individual branch rate constants; $k_{\\text{eff}} = k_1 + k_2$ is the observed overall decay constant of reactant $A$.",
+          "useText": "Determining $k_1$ and $k_2$ experimentally (2017–18 Q3b): (1) Plot $\\ln[A]_t$ vs. $t$ to get slope $-(k_1 + k_2)$. (2) Measure product concentration ratio $[B]_t/[C]_t = k_1/k_2$ at any time $t$. (3) Solve the two equations simultaneously for $k_1$ and $k_2$. On the reaction profile for $k_1 > k_2$, $[A]$ decays exponentially while $[B]$ rises faster and plateaus higher than $[C]$.",
+          "examTag": "2017–18 Q3b"
         }
       ]
     },
@@ -624,6 +694,94 @@
           "bodyText": "Parameters: $t_+, t_-$ are transport (transference) numbers of cation and anion; $u_+, u_-$ are ionic mobilities (migration speeds under unit electric field).",
           "useText": "Direct formula for 2024–25 Q7a (cation carries $3\\times$ current of anion $\\implies u_+ = 3u_-$): $t_+ = \\frac{3}{3+1} = 0.75$ and $t_- = 0.25$. Regardless of different speeds $u_+ \\neq u_-$, EQUAL equivalents of cations and anions are always discharged at both electrodes; unequal speeds only cause asymmetric concentration depletion near anode vs. cathode.",
           "examTag": "2024–25 Q7a"
+        },
+        {
+          "id": "chem101-fm-07-07",
+          "course": "CHEM101",
+          "topicId": "chem101-fm-07",
+          "topicTitle": "Electrochemistry, Conductance & Cells",
+          "title": "Balancing Redox Equations (Half-Reaction Method: Acidic & Basic)",
+          "keywords": "balance redox reaction basic solution half reaction MnO4- Br- MnO2 BrO3- oxidizing reducing agent",
+          "rawLatex": "\\text{Basic example:}\\quad 2\\text{MnO}_4^-(aq) + \\text{Br}^-(aq) + \\text{H}_2\\text{O}(l) \\longrightarrow 2\\text{MnO}_2(s) + \\text{BrO}_3^-(aq) + 2\\text{OH}^-(aq)",
+          "fmmDisplayMode": true,
+          "copyText": "\\text{Basic example:}\\quad 2\\text{MnO}_4^-(aq) + \\text{Br}^-(aq) + \\text{H}_2\\text{O}(l) \\longrightarrow 2\\text{MnO}_2(s) + \\text{BrO}_3^-(aq) + 2\\text{OH}^-(aq)",
+          "bodyText": "Definitions: The OXIDIZING AGENT gains electrons and is reduced (e.g., $\\text{MnO}_4^-$: $\\text{Mn}^{+7} \\to \\text{Mn}^{+4}$); the REDUCING AGENT loses electrons and is oxidized (e.g., $\\text{Br}^-$: $\\text{Br}^{-1} \\to \\text{Br}^{+5}$).",
+          "useText": "Directly answers 2019–20 Q4b. Always balance in ACIDIC medium first, then neutralize every $\\text{H}^+$ by adding an equal number of $\\text{OH}^-$ to BOTH sides (combining $\\text{H}^+ + \\text{OH}^- \\to \\text{H}_2\\text{O}$) and cancel duplicate $\\text{H}_2\\text{O}$ molecules.",
+          "examTag": "2019–20 Q4b",
+          "stepsSummary": "Half-reaction balancing protocol",
+          "steps": [
+            "Split into separate oxidation and reduction skeletal half-reactions.",
+            "Balance all atoms OTHER than $\\text{O}$ and $\\text{H}$.",
+            "Balance $\\text{O}$ by adding $\\text{H}_2\\text{O}$, then balance $\\text{H}$ by adding $\\text{H}^+$.",
+            "Balance net charge on each half-reaction by adding electrons ($e^-$) to the more positive side.",
+            "Multiply half-reactions by integers to equalize $e^-$ transferred, add them together, and cancel $e^-$.",
+            "For BASIC medium: add $\\text{OH}^-$ equal to $\\text{H}^+$ to BOTH sides, convert $\\text{H}^+ + \\text{OH}^- \\to \\text{H}_2\\text{O}$, cancel excess $\\text{H}_2\\text{O}$, and verify atom + charge balance."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chem101-fm-08",
+      "course": "CHEM101",
+      "title": "Liquid-Liquid Mixtures, Distribution Law, Steam Distillation & EAN",
+      "freqBadge": "0/5 (5/15)",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "chem101-fm-08-01",
+          "course": "CHEM101",
+          "topicId": "chem101-fm-08",
+          "topicTitle": "Liquid-Liquid Mixtures, Distribution Law, Steam Distillation & EAN",
+          "title": "Nernst Distribution Law & Multi-Stage Solvent Extraction",
+          "keywords": "Nernst distribution law partition coefficient KD multi stage extraction single stage efficiency",
+          "rawLatex": "K_D = \\frac{C_1}{C_2} = \\text{const.}, \\qquad w_n = w_0\\left(\\frac{K_D V_1}{K_D V_1 + V_2}\\right)^n < w_{\\text{single}} = w_0\\left(\\frac{K_D V_1}{K_D V_1 + n V_2}\\right)",
+          "fmmDisplayMode": true,
+          "copyText": "K_D = \\frac{C_1}{C_2} = \\text{const.}, \\qquad w_n = w_0\\left(\\frac{K_D V_1}{K_D V_1 + V_2}\\right)^n < w_{\\text{single}} = w_0\\left(\\frac{K_D V_1}{K_D V_1 + n V_2}\\right)",
+          "bodyText": "Parameters: $K_D = C_1/C_2$ is the distribution (partition) coefficient of solute between two immiscible liquids (constant at fixed $T$ provided solute has the same molecular state—no association/dissociation—in both phases); $w_0$ is initial solute mass in volume $V_1$ of solvent 1; $w_n$ is solute mass remaining unextracted after $n$ extractions with volume $V_2$ each of solvent 2.",
+          "useText": "Because $w_n < w_{\\text{single}}$ for all $n \\ge 2$, using the same total extracting solvent volume $V_{\\text{tot}} = nV_2$ in several small portions ALWAYS extracts more solute than a single bulk extraction. Key application: liquid–liquid solvent extraction (e.g., extracting organic compounds from water with ether, Parkes desilverization of lead).",
+          "examTag": "2012–13 Q1c · 2010–11 Q1d"
+        },
+        {
+          "id": "chem101-fm-08-02",
+          "course": "CHEM101",
+          "topicId": "chem101-fm-08",
+          "topicTitle": "Liquid-Liquid Mixtures, Distribution Law, Steam Distillation & EAN",
+          "title": "Steam Distillation of Immiscible Liquids & Molar Mass",
+          "keywords": "steam distillation immiscible liquid pairs vapor pressure atmospheric molar mass evaluation",
+          "rawLatex": "P_A^\\circ + P_{\\text{H}_2\\text{O}}^\\circ = P_{\\text{atm}}, \\qquad \\frac{w_A}{w_{\\text{H}_2\\text{O}}} = \\frac{P_A^\\circ M_A}{P_{\\text{H}_2\\text{O}}^\\circ M_{\\text{H}_2\\text{O}}} \\implies M_A = 18.02\\,\\frac{w_A P_{\\text{H}_2\\text{O}}^\\circ}{w_{\\text{H}_2\\text{O}} P_A^\\circ}",
+          "fmmDisplayMode": true,
+          "copyText": "P_A^\\circ + P_{\\text{H}_2\\text{O}}^\\circ = P_{\\text{atm}}, \\qquad \\frac{w_A}{w_{\\text{H}_2\\text{O}}} = \\frac{P_A^\\circ M_A}{P_{\\text{H}_2\\text{O}}^\\circ M_{\\text{H}_2\\text{O}}} \\implies M_A = 18.02\\,\\frac{w_A P_{\\text{H}_2\\text{O}}^\\circ}{w_{\\text{H}_2\\text{O}} P_A^\\circ}",
+          "bodyText": "Parameters: $P_A^\\circ, P_{\\text{H}_2\\text{O}}^\\circ$ are pure vapor pressures at the steam-distillation temperature ($< 100^\\circ\\text{C}$); $w_A, w_{\\text{H}_2\\text{O}}$ are masses of organic liquid and water collected in the distillate.",
+          "useText": "Used for high-boiling, water-immiscible organic liquids that decompose near their normal boiling points (e.g., aniline, nitrobenzene, essential oils). Because each immiscible phase exerts its full pure vapor pressure independently, the mixture boils below $100^\\circ\\text{C}$ where $P_A^\\circ + P_{\\text{H}_2\\text{O}}^\\circ = 760\\text{ mmHg}$, and measuring distillate mass ratio directly determines $M_A$.",
+          "examTag": "2013–14 Q1c"
+        },
+        {
+          "id": "chem101-fm-08-03",
+          "course": "CHEM101",
+          "topicId": "chem101-fm-08",
+          "topicTitle": "Liquid-Liquid Mixtures, Distribution Law, Steam Distillation & EAN",
+          "title": "Effective Atomic Number (EAN) Rule for Coordination Complexes",
+          "keywords": "EAN effective atomic number Sidgwick coordination compound complex noble gas configuration",
+          "rawLatex": "\\text{EAN} = Z - (\\text{Oxidation state of metal}) + 2\\times(\\text{Coordination number})",
+          "fmmDisplayMode": true,
+          "copyText": "\\text{EAN} = Z - (\\text{Oxidation state of metal}) + 2\\times(\\text{Coordination number})",
+          "bodyText": "Parameters: $Z$ is the atomic number of the central metal atom; each monodentate ligand donates $2$ electrons (a lone pair) into the metal's valence orbitals.",
+          "useText": "Sidgwick's EAN Rule states that stable coordination complexes tend to reach the atomic number of the next noble gas ($\\text{Kr}=36, \\text{Xe}=54, \\text{Rn}=86$). Examples: $[\\text{Fe(CN)}_6]^{4-}$ ($26 - 2 + 12 = 36$), $[\\text{Co(NH}_3)_6]^{3+}$ ($27 - 3 + 12 = 36$), $\\text{Ni(CO)}_4$ ($28 - 0 + 8 = 36$), $[\\text{PtCl}_6]^{2-}$ ($78 - 4 + 12 = 86$).",
+          "examTag": "2014–15 Q4b · 2013–14 Q5c"
+        },
+        {
+          "id": "chem101-fm-08-04",
+          "course": "CHEM101",
+          "topicId": "chem101-fm-08",
+          "topicTitle": "Liquid-Liquid Mixtures, Distribution Law, Steam Distillation & EAN",
+          "title": "Laws of Osmotic Pressure (van't Hoff Gas-Law Analogies)",
+          "keywords": "laws of osmotic pressure Boyle van't Hoff Charles van't Hoff Avogadro ideal gas law analogy",
+          "rawLatex": "\\text{Boyle–van't Hoff: } \\Pi \\propto C \\;(\\text{const. }T), \\qquad \\text{Charles–van't Hoff: } \\Pi \\propto T \\;(\\text{const. }C) \\implies \\Pi V = n R T",
+          "fmmDisplayMode": true,
+          "copyText": "\\text{Boyle–van't Hoff: } \\Pi \\propto C \\;(\\text{const. }T), \\qquad \\text{Charles–van't Hoff: } \\Pi \\propto T \\;(\\text{const. }C) \\implies \\Pi V = n R T",
+          "bodyText": "Three Laws: (1) Boyle–van't Hoff law: at constant $T$, $\\Pi \\propto C = n/V \\implies \\Pi V = \\text{const.}$ (analogous to Boyle's law $PV = \\text{const.}$). (2) Charles–van't Hoff law: at constant $C$, $\\Pi \\propto T$ (analogous to Charles's/Gay-Lussac's law). (3) Avogadro–van't Hoff law: equimolar dilute solutions of different non-electrolytes at the same $T$ exert identical osmotic pressure.",
+          "useText": "Combining the three laws yields the van't Hoff equation $\\Pi V = n R T$, showing that a dilute solute exerts the exact same osmotic pressure as it would as an ideal gas occupying the solution volume $V$ at temperature $T$.",
+          "examTag": "2012–13 Q2a · 2010–11 Q2a"
         }
       ]
     }
@@ -711,6 +869,66 @@
           "useText": "Keep both magnetic proofs crisp and cite specific ground-state atoms ($\\text{He}/\\text{Be}$ for Pauli; $\\text{C}/\\text{N}$ for Hund).",
           "examTag": "2023–24 Q3c · 2021–22 Q1b",
           "badge": "CONCEPT"
+        },
+        {
+          "id": "chem101-thm-01-06",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-01",
+          "topicTitle": "Quantum Atomic Model & Periodic Trends",
+          "title": "Derivation of Bohr Orbit Radius $r_n$ & Sommerfeld Modification",
+          "keywords": "derive Bohr radius rn Sommerfeld elliptical orbit fine structure limitations of Bohr theory",
+          "rawLatex": "\\frac{mv^2}{r} = \\frac{Z e^2}{4\\pi\\varepsilon_0 r^2}, \\quad mvr = \\frac{nh}{2\\pi} \\implies r_n = \\frac{\\varepsilon_0 n^2 h^2}{\\pi m Z e^2} = 0.529\\,\\frac{n^2}{Z}\\;\\text{Å}",
+          "fmmDisplayMode": true,
+          "copyText": "\\frac{mv^2}{r} = \\frac{Z e^2}{4\\pi\\varepsilon_0 r^2}, \\quad mvr = \\frac{nh}{2\\pi} \\implies r_n = \\frac{\\varepsilon_0 n^2 h^2}{\\pi m Z e^2} = 0.529\\,\\frac{n^2}{Z}\\;\\text{Å}",
+          "bodyText": "Bohr Quantization Rationale: Only orbits whose circumference equals an integer number of electron de Broglie wavelengths ($2\\pi r = n\\lambda = nh/(mv) \\implies mvr = nh/(2\\pi)$) form non-destructive standing waves without radiating energy. Limitations of Bohr: fails for multi-electron atoms, fine spectral multiplets, Zeeman/Stark splitting, and violates Heisenberg uncertainty.",
+          "useText": "Sommerfeld Modification (2010–11 Q3c): Replaced circular orbits with ELLIPTICAL orbits introducing azimuthal quantum number $k = 1, 2, \\dots, n$ ($\\text{semi-major}/\\text{semi-minor} = n/k$). Relativistic mass variation along elliptical orbits produces slightly different energies for different $k$ at the same $n$, explaining the fine structure of hydrogen spectral lines.",
+          "examTag": "2020–21 Q5c · 2012–13 Q4b · 2010–11 Q3b, Q3c",
+          "badge": "DERIVATION",
+          "stepsSummary": "Bohr radius derivation",
+          "steps": [
+            "Equate centripetal force to electrostatic Coulomb attraction: $\\frac{mv^2}{r} = \\frac{Z e^2}{4\\pi\\varepsilon_0 r^2} \\implies v^2 = \\frac{Z e^2}{4\\pi\\varepsilon_0 m r}$.",
+            "Apply Bohr's angular momentum quantization: $mvr = \\frac{nh}{2\\pi} \\implies v^2 = \\frac{n^2 h^2}{4\\pi^2 m^2 r^2}$.",
+            "Equate the two $v^2$ expressions: $\\frac{Z e^2}{4\\pi\\varepsilon_0 m r} = \\frac{n^2 h^2}{4\\pi^2 m^2 r^2}$.",
+            "Cancel $4\\pi m r$ and solve for $r$: $r_n = \\frac{\\varepsilon_0 n^2 h^2}{\\pi m Z e^2} = a_0\\frac{n^2}{Z}$ ($a_0 = 0.529\\,\\text{Å}$ for $n=1, Z=1$)."
+          ]
+        },
+        {
+          "id": "chem101-thm-01-07",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-01",
+          "topicTitle": "Quantum Atomic Model & Periodic Trends",
+          "title": "Derivation of Time-Independent Schrödinger Wave Equation",
+          "keywords": "derive Schrodinger wave equation standing wave de Broglie kinetic energy potential energy hydrogen orbitals",
+          "rawLatex": "\\nabla^2\\psi + \\frac{4\\pi^2}{\\lambda^2}\\psi = 0 \\xrightarrow{\\lambda = h/\\sqrt{2m(E-V)}} \\frac{\\partial^2\\psi}{\\partial x^2} + \\frac{\\partial^2\\psi}{\\partial y^2} + \\frac{\\partial^2\\psi}{\\partial z^2} + \\frac{8\\pi^2 m}{h^2}(E - V)\\psi = 0",
+          "fmmDisplayMode": true,
+          "copyText": "\\nabla^2\\psi + \\frac{4\\pi^2}{\\lambda^2}\\psi = 0 \\xrightarrow{\\lambda = h/\\sqrt{2m(E-V)}} \\frac{\\partial^2\\psi}{\\partial x^2} + \\frac{\\partial^2\\psi}{\\partial y^2} + \\frac{\\partial^2\\psi}{\\partial z^2} + \\frac{8\\pi^2 m}{h^2}(E - V)\\psi = 0",
+          "bodyText": "Application to the Hydrogen Atom (2020–21 Q5a): Substituting the Coulomb potential $V(r) = -\\frac{e^2}{4\\pi\\varepsilon_0 r}$ and separating variables in spherical polar coordinates $\\psi(r,\\theta,\\phi) = R_{nl}(r)\\Theta_{lm_l}(\\theta)\\Phi_{m_l}(\\phi)$ naturally generates the three quantum numbers $(n, l, m_l)$ WITHOUT ad-hoc Bohr postulates, defines 3D orbital shapes ($s, p, d, f$), and reproduces the exact energy levels $E_n = -13.6/n^2\\text{ eV}$.",
+          "useText": "Directly answers the 20-mark derivation in 2020–21 Q5a (plus 2014–15 Q3a, 2012–13 Q8a, and 2010–11 Q4b).",
+          "examTag": "2020–21 Q5a · 2014–15 Q3a · 2012–13 Q8a · 2010–11 Q4b",
+          "badge": "DERIVATION",
+          "stepsSummary": "Standing-wave derivation",
+          "steps": [
+            "Start with a 1D classical standing wave $\\psi(x) = A\\sin\\!\\left(\\frac{2\\pi x}{\\lambda}\\right)$ and differentiate twice: $\\frac{d^2\\psi}{dx^2} = -\\frac{4\\pi^2}{\\lambda^2}\\psi$.",
+            "Generalize to 3D space: $\\nabla^2\\psi + \\frac{4\\pi^2}{\\lambda^2}\\psi = 0$.",
+            "Substitute de Broglie's wavelength $\\lambda = \\frac{h}{mv}$: $\\nabla^2\\psi + \\frac{4\\pi^2 m^2 v^2}{h^2}\\psi = 0$.",
+            "Express kinetic energy via total energy $E = \\frac{1}{2}mv^2 + V \\implies m^2 v^2 = 2m(E - V)$.",
+            "Substitute $m^2 v^2$ to obtain $\\nabla^2\\psi + \\frac{8\\pi^2 m}{h^2}(E - V)\\psi = 0$."
+          ]
+        },
+        {
+          "id": "chem101-thm-01-08",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-01",
+          "topicTitle": "Quantum Atomic Model & Periodic Trends",
+          "title": "Transition Metals ($\\text{Sc}\\to\\text{Cu}$), Group 1A Reducing Power & Gaseous EA",
+          "keywords": "transition metals Sc to Cu Cr Cu anomaly electron affinity gaseous atoms Group 1A atomic size reducing strength Li",
+          "rawLatex": "\\text{Cr } (Z=24):\\;[\\text{Ar}]3d^5 4s^1, \\qquad \\text{Cu } (Z=29):\\;[\\text{Ar}]3d^{10} 4s^1, \\qquad \\text{EA: } X(g) + e^- \\to X^-(g)",
+          "fmmDisplayMode": true,
+          "copyText": "\\text{Cr } (Z=24):\\;[\\text{Ar}]3d^5 4s^1, \\qquad \\text{Cu } (Z=29):\\;[\\text{Ar}]3d^{10} 4s^1, \\qquad \\text{EA: } X(g) + e^- \\to X^-(g)",
+          "bodyText": "Three Recent Exam Concepts: (1) First-row transition metals $\\text{Sc}$ ($3d^1 4s^2$) to $\\text{Cu}$ ($3d^{10} 4s^1$, 2020–21 Q8c): progressive filling of inner $(n-1)d$ orbitals while outer $4s$ remains occupied; anomalies at $\\text{Cr}$ ($3d^5 4s^1$) and $\\text{Cu}$ ($3d^{10} 4s^1$) arise from extra exchange-energy stabilization and minimal inter-electronic repulsion of half-filled and completely filled $3d$ subshells; upon ionization, $4s$ electrons are lost BEFORE $3d$. (2) Why electron affinity is measured on GASEOUS atoms (2020–21 Q8d): isolated gaseous atoms are free of lattice energy, intermolecular forces, or solvation effects, so $\\Delta H$ measures strictly the intrinsic atom–electron attraction. (3) Group 1A atomic size vs. reducing strength (2019–20 Q6b): down Group 1A ($\\text{Li} \\to \\text{Cs}$), atomic radius increases and $IE_1$ decreases, making electron loss easier (stronger reducing agent in gas phase); in AQUEOUS solution, $\\text{Li}$ is the strongest reducing agent ($E^\\circ = -3.05\\text{ V}$) because tiny $\\text{Li}^+$ has an exceptionally large exothermic hydration enthalpy that outweighs its higher $IE_1$.",
+          "useText": "Also covers periodic-table block classification ($s, p, d, f$ blocks; finding period = max $n$ and group from valence electrons for $\\text{Cu, Cr, Ca, P, Al}$ in 2014–15 Q3b).",
+          "examTag": "2020–21 Q8c, Q8d · 2019–20 Q6b · 2014–15 Q3b",
+          "badge": "CONCEPT"
         }
       ]
     },
@@ -795,6 +1013,51 @@
           "useText": "Also note cis- vs. trans-1,2-dichloroethylene: cis is polar (nonzero dipole) while trans is nonpolar (zero net dipole), giving cis higher dipole–dipole attraction and higher boiling point.",
           "examTag": "2023–24 Q1c, Q5a · 2021–22 Q5a · 2020–21 Q6c · 2016–17 Q8a",
           "badge": "CONCEPT"
+        },
+        {
+          "id": "chem101-thm-02-06",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-02",
+          "topicTitle": "Chemical Bonding, VSEPR & Molecular Orbital Theory",
+          "title": "Potential Energy Diagram of a Diatomic Molecule ($\\text{H}_2$ Stability)",
+          "keywords": "potential energy diagram hydrogen molecule H2 bond length bond dissociation energy repulsive attractive forces",
+          "rawLatex": "r = r_0 \\;(0.74\\,\\text{Å for H}_2):\\quad F_{\\text{attractive}} = F_{\\text{repulsive}}, \\qquad E_{\\min} = -D_e \\;(-436\\text{ kJ/mol})",
+          "fmmDisplayMode": true,
+          "copyText": "r = r_0 \\;(0.74\\,\\text{Å for H}_2):\\quad F_{\\text{attractive}} = F_{\\text{repulsive}}, \\qquad E_{\\min} = -D_e \\;(-436\\text{ kJ/mol})",
+          "bodyText": "Morse Potential Curve: Plotting potential energy $V(r)$ vs. internuclear distance $r$ for two approaching $\\text{H}$ atoms with opposite spins: (1) At $r \\to \\infty$, $V = 0$ (no interaction). (2) As $r$ decreases, electron–nucleus attraction dominates over proton–proton and electron–electron repulsion, lowering $V(r)$. (3) At equilibrium bond length $r_0$ ($0.74\\,\\text{Å}$), attraction balances repulsion at the energy minimum ($-436\\text{ kJ/mol}$), explaining why hydrogen gas exists as stable $\\text{H}_2$ molecules rather than separate $\\text{H}$ atoms. (4) For $r < r_0$, internuclear repulsion shoots $V(r)$ sharply positive.",
+          "useText": "Directly defines (i) Bond length $r_0$ = equilibrium internuclear distance at the potential energy minimum, and (ii) Bond dissociation energy $D_e$ = depth of the potential well (energy required to separate the bonded atoms from $r_0$ to $r \\to \\infty$).",
+          "examTag": "2017–18 Q7a · 2013–14 Q5a · 2012–13 Q8b · 2011–12 Q8d",
+          "badge": "THEORY"
+        },
+        {
+          "id": "chem101-thm-02-07",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-02",
+          "topicTitle": "Chemical Bonding, VSEPR & Molecular Orbital Theory",
+          "title": "IR Spectroscopy: Selection Rules, Alkynes & $\\text{CO}_2$ Stretching Modes",
+          "keywords": "IR spectroscopy infrared absorption criteria dipole moment change symmetric internal alkyne terminal alkyne CO2 asymmetric symmetric stretch wavenumber",
+          "rawLatex": "\\text{IR active} \\iff \\frac{d\\mu}{dq} \\neq 0, \\qquad \\bar{\\nu}_{\\text{asym}}(\\text{CO}_2) \\approx 2349\\text{ cm}^{-1} > \\bar{\\nu}_{\\text{sym}}(\\text{CO}_2) \\approx 1333\\text{ cm}^{-1}\\;(\\text{IR inactive})",
+          "fmmDisplayMode": true,
+          "copyText": "\\text{IR active} \\iff \\frac{d\\mu}{dq} \\neq 0, \\qquad \\bar{\\nu}_{\\text{asym}}(\\text{CO}_2) \\approx 2349\\text{ cm}^{-1} > \\bar{\\nu}_{\\text{sym}}(\\text{CO}_2) \\approx 1333\\text{ cm}^{-1}\\;(\\text{IR inactive})",
+          "bodyText": "Criteria for IR Absorption (2018–19 Q3a): (1) The vibrational mode MUST produce a net change in molecular dipole moment ($\\Delta\\mu \\neq 0$ during vibration), and (2) incident IR photon frequency must match the natural vibrational frequency ($h\\nu = \\Delta E_{\\text{vib}}$). Differentiating Alkynes: An asymmetric TERMINAL alkyne ($\\text{R--C}\\equiv\\text{C--H}$) shows BOTH a sharp $\\equiv\\text{C--H}$ stretch ($\\sim 3300\\text{ cm}^{-1}$) and a $\\text{C}\\equiv\\text{C}$ stretch ($\\sim 2100\\text{--}2140\\text{ cm}^{-1}$), whereas a symmetric INTERNAL alkyne ($\\text{R--C}\\equiv\\text{C--R}$) lacks the $\\equiv\\text{C--H}$ peak AND its $\\text{C}\\equiv\\text{C}$ stretch is IR-INACTIVE ($\\Delta\\mu = 0$).",
+          "useText": "Why asymmetric stretch of $\\text{CO}_2$ lies at higher wavenumber than symmetric stretch (2019–20 Q7a): During the asymmetric stretch ($\\leftarrow\\text{O}=\\text{C}\\rightarrow =\\leftarrow\\text{O}$), one $\\text{C}=\\text{O}$ bond compresses while the other elongates, creating an instant dipole ($\\Delta\\mu \\neq 0$, IR-active) and forcing the lighter central $\\text{C}$ atom to oscillate vigorously against both heavy $\\text{O}$ atoms—giving a SMALLER reduced mass ($\\mu_{\\text{asym}} < \\mu_{\\text{sym}}$) and stronger effective restoring force ($\\bar{\\nu} \\propto \\sqrt{k/\\mu}$), hence a much higher wavenumber.",
+          "examTag": "2019–20 Q7a · 2018–19 Q3a",
+          "badge": "CONCEPT"
+        },
+        {
+          "id": "chem101-thm-02-08",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-02",
+          "topicTitle": "Chemical Bonding, VSEPR & Molecular Orbital Theory",
+          "title": "Interhalogen Compounds ($\\text{XY}_n$) & Oxoacids of Phosphorus",
+          "keywords": "interhalogen compounds XY XY3 XY5 XY7 shapes oxidation number oxoacids of phosphorus H3PO4 H3PO3 H3PO2 formal charge basicity",
+          "rawLatex": "\\begin{aligned} \\text{Interhalogens:}\\quad & \\text{XY (linear)},\\;\\; \\text{XY}_3\\text{ (T-shaped, }sp^3d\\text{)},\\;\\; \\text{XY}_5\\text{ (sq. pyramidal, }sp^3d^2\\text{)},\\;\\; \\text{XY}_7\\text{ (pent. bipyramidal, }sp^3d^3\\text{)} \\\\ \\text{P-oxoacids:}\\quad & \\text{H}_3\\text{PO}_4\\;(\\text{tribasic, }+5),\\;\\; \\text{H}_3\\text{PO}_3\\;(\\text{dibasic, }+3),\\;\\; \\text{H}_3\\text{PO}_2\\;(\\text{monobasic, }+1) \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} \\text{Interhalogens:}\\quad & \\text{XY (linear)},\\;\\; \\text{XY}_3\\text{ (T-shaped, }sp^3d\\text{)},\\;\\; \\text{XY}_5\\text{ (sq. pyramidal, }sp^3d^2\\text{)},\\;\\; \\text{XY}_7\\text{ (pent. bipyramidal, }sp^3d^3\\text{)} \\\\ \\text{P-oxoacids:}\\quad & \\text{H}_3\\text{PO}_4\\;(\\text{tribasic, }+5),\\;\\; \\text{H}_3\\text{PO}_3\\;(\\text{dibasic, }+3),\\;\\; \\text{H}_3\\text{PO}_2\\;(\\text{monobasic, }+1) \\end{aligned}",
+          "bodyText": "Interhalogens (2018–19 Q2b): Formed by direct combination of two different halogens ($\\text{X}_2 + n\\text{Y}_2 \\to 2\\text{XY}_n$) where $\\text{X}$ is the LARGER, less electronegative central halogen (oxidation state $+1, +3, +5, +7$) and $\\text{Y}$ is the smaller, more electronegative halogen ($-1$). Examples: $\\text{ClF}$ (linear), $\\text{ClF}_3/\\text{ICl}_3$ (T-shaped, 2 equatorial LPs), $\\text{IF}_5/\\text{BrF}_5$ (square pyramidal, 1 LP), $\\text{IF}_7$ (pentagonal bipyramidal, 0 LP).",
+          "useText": "Oxoacids of Phosphorus (2018–19 Q2a): Every P oxoacid has a tetrahedral $\\text{P}=\\text{O}$ bond (formal charge $0$ on all atoms with expanded octet, or $+1$ on P and $-1$ on single-bonded O under strict octet): $\\text{H}_3\\text{PO}_4$ has 3 $-\\text{OH}$ groups (tribasic); $\\text{H}_3\\text{PO}_3$ has 2 $-\\text{OH}$ + 1 $\\text{P--H}$ (dibasic); $\\text{H}_3\\text{PO}_2$ has 1 $-\\text{OH}$ + 2 $\\text{P--H}$ (monobasic, strong reducing agent). Only $-\\text{OH}$ protons are ionizable!",
+          "examTag": "2018–19 Q2a, Q2b",
+          "badge": "CONCEPT"
         }
       ]
     },
@@ -864,6 +1127,21 @@
           "useText": "Why fluoroantimonic acid ($\\text{HF}/\\text{SbF}_5$) is a superacid (2023–24 Q4a): Strong Lewis acid $\\text{SbF}_5$ abstracts $\\text{F}^-$ from $\\text{HF}$ to form the extremely stable, weakly coordinating octahedral $\\text{SbF}_6^-$ anion, leaving nearly 'naked', extraordinarily reactive $\\text{H}_2\\text{F}^+$ protons capable of protonating even alkanes.",
           "examTag": "2023–24 Q4a · 2017–18 Q8a · 2016–17 Q8c",
           "badge": "CONCEPT"
+        },
+        {
+          "id": "chem101-thm-03-05",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-03",
+          "topicTitle": "Acid-Base Concepts & Periodic/Salt Trends",
+          "title": "Buffer Solutions: Classification, Mechanism & Relative Acid Strength",
+          "keywords": "buffer solution acidic buffer basic buffer mode of operation mechanism relative strength of acids Ostwald",
+          "rawLatex": "\\text{Acidic buffer (}\\text{HA}/\\text{A}^-\\text{):}\\quad \\text{A}^- + \\text{H}^+_{\\text{added}} \\to \\text{HA}, \\qquad \\text{HA} + \\text{OH}^-_{\\text{added}} \\to \\text{A}^- + \\text{H}_2\\text{O}; \\qquad \\frac{\\alpha_1}{\\alpha_2} = \\sqrt{\\frac{K_{a1}}{K_{a2}}}",
+          "fmmDisplayMode": true,
+          "copyText": "\\text{Acidic buffer (}\\text{HA}/\\text{A}^-\\text{):}\\quad \\text{A}^- + \\text{H}^+_{\\text{added}} \\to \\text{HA}, \\qquad \\text{HA} + \\text{OH}^-_{\\text{added}} \\to \\text{A}^- + \\text{H}_2\\text{O}; \\qquad \\frac{\\alpha_1}{\\alpha_2} = \\sqrt{\\frac{K_{a1}}{K_{a2}}}",
+          "bodyText": "Buffer Classification & Mechanism (2011–12 Q3a): A buffer resists significant pH change upon adding small amounts of strong acid or base, or upon dilution. (1) Acidic buffer: weak acid + its salt with a strong base (e.g., $\\text{CH}_3\\text{COOH} + \\text{CH}_3\\text{COONa}$, $\\text{pH} < 7$). Added $\\text{H}^+$ is neutralized by the large reservoir of $\\text{CH}_3\\text{COO}^-$ forming weakly ionized $\\text{CH}_3\\text{COOH}$; added $\\text{OH}^-$ is neutralized by $\\text{CH}_3\\text{COOH}$ forming $\\text{H}_2\\text{O} + \\text{CH}_3\\text{COO}^-$. (2) Basic buffer: weak base + its salt with a strong acid (e.g., $\\text{NH}_4\\text{OH} + \\text{NH}_4\\text{Cl}$, $\\text{pH} > 7$).",
+          "useText": "Relative Strength of Two Weak Acids (2012–13 Q7d): At equal molar concentration $C$, by Ostwald's dilution law $\\alpha = \\sqrt{K_a/C}$, so relative strength $= [\\text{H}^+]_1/[\\text{H}^+]_2 = \\alpha_1/\\alpha_2 = \\sqrt{K_{a1}/K_{a2}}$ (experimentally measured via molar conductance $\\Lambda_m/\\Lambda_m^\\circ$ or acid-catalyzed ester hydrolysis rates).",
+          "examTag": "2012–13 Q7d · 2011–12 Q3a",
+          "badge": "THEORY"
         }
       ]
     },
@@ -940,6 +1218,28 @@
           "useText": "Water Desalination by Reverse Osmosis (2020–21 Q4c, 2017–18 Q2b): Applying external hydraulic pressure $P > \\Pi$ on the saline-water side of a semipermeable membrane forces pure water molecules from the concentrated salt solution to the freshwater side, reversing natural osmosis.",
           "examTag": "2023–24 Q5a · 2020–21 Q4b, Q4c · 2017–18 Q1c, Q2b",
           "badge": "CONCEPT"
+        },
+        {
+          "id": "chem101-thm-04-05",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-04",
+          "topicTitle": "Solutions, Colligative Proofs & Solubility Theory",
+          "title": "Thermodynamic Derivation of $\\Delta T_b = K_b m$ & Boiler Scale / Salting-Out",
+          "keywords": "thermodynamic derivation boiling point elevation freezing point depression Clausius Clapeyron boiler scale CaCO3 salting out",
+          "rawLatex": "\\frac{\\Delta P}{P_1^\\circ} = x_2 \\;\\text{ and }\\; \\ln\\frac{P_1^\\circ}{P_1} = \\frac{\\Delta H_{\\text{vap}}}{R}\\frac{\\Delta T_b}{(T_b^\\circ)^2} \\implies \\Delta T_b = \\frac{R(T_b^\\circ)^2 M_1}{1000\\,\\Delta H_{\\text{vap}}}\\,m = K_b\\,m",
+          "fmmDisplayMode": true,
+          "copyText": "\\frac{\\Delta P}{P_1^\\circ} = x_2 \\;\\text{ and }\\; \\ln\\frac{P_1^\\circ}{P_1} = \\frac{\\Delta H_{\\text{vap}}}{R}\\frac{\\Delta T_b}{(T_b^\\circ)^2} \\implies \\Delta T_b = \\frac{R(T_b^\\circ)^2 M_1}{1000\\,\\Delta H_{\\text{vap}}}\\,m = K_b\\,m",
+          "bodyText": "Thermodynamic Proof (2015–16 Q4c, 2013–14 Q2b): Combine Raoult's law ($\\ln(P_1^\\circ/P_1) = -\\ln(1-x_2) \\approx x_2$) with the integrated Clausius–Clapeyron equation between $T_b^\\circ$ and $T_b$ (with $T_b T_b^\\circ \\approx (T_b^\\circ)^2$), then substitute $x_2 \\approx n_2/n_1 = m M_1 / 1000$ to prove $\\Delta T_b = K_b m$ (and analogously $\\Delta T_f = K_f m$ using $\\Delta H_{\\text{fus}}$).",
+          "useText": "Two Applied Solubility Questions: (1) Boiler scale formation (2017–18 Q1a): Dissolved $\\text{CO}_2$ forms $\\text{H}_2\\text{CO}_3$, dissolving limestone into soluble $\\text{Ca(HCO}_3)_2$; when boiler water heats up, $\\text{CO}_2$ solubility drops and escapes, shifting $\\text{Ca(HCO}_3)_2(aq) \\xrightarrow{\\Delta} \\text{CaCO}_3(s)\\downarrow + \\text{H}_2\\text{O} + \\text{CO}_2(g)\\uparrow$ to deposit insulating $\\text{CaCO}_3$ scale on boiler pipes. (2) Presence of salt (2011–12 Q5c, 2010–11 Q1b): Adding a salt sharing a common ion reduces solid solubility (common-ion effect), while adding inert electrolytes lowers gas solubility in water by tying up water molecules in ion hydration shells (salting-out effect).",
+          "examTag": "2017–18 Q1a · 2015–16 Q4c · 2013–14 Q2b · 2011–12 Q5c · 2010–11 Q1b, Q2b",
+          "badge": "DERIVATION",
+          "stepsSummary": "Thermodynamic proof of boiling point elevation",
+          "steps": [
+            "At boiling point $T_b$ of the solution, solution vapor pressure equals $P_1^\\circ(T_b^\\circ) = 1\\text{ atm}$, while pure solvent vapor pressure at $T_b$ is $P_1^\\circ(T_b) > 1\\text{ atm}$.",
+            "By Clausius–Clapeyron between $T_b^\\circ$ and $T_b$: $\\ln\\!\\left(\\frac{P_1^\\circ(T_b)}{P_1^\\circ(T_b^\\circ)}\\right) = \\frac{\\Delta H_{\\text{vap}}}{R}\\left(\\frac{T_b - T_b^\\circ}{T_b T_b^\\circ}\\right) \\approx \\frac{\\Delta H_{\\text{vap}}\\,\\Delta T_b}{R(T_b^\\circ)^2}$.",
+            "By Raoult's law at $T_b$: $\\frac{P_{\\text{soln}}(T_b)}{P_1^\\circ(T_b)} = \\frac{P_1^\\circ(T_b^\\circ)}{P_1^\\circ(T_b)} = x_1 = 1 - x_2 \\implies \\ln\\!\\left(\\frac{P_1^\\circ(T_b)}{P_1^\\circ(T_b^\\circ)}\\right) = -\\ln(1 - x_2) \\approx x_2$.",
+            "Equating both sides and replacing $x_2 \\approx \\frac{m M_1}{1000}$ gives $\\Delta T_b = \\frac{R(T_b^\\circ)^2 M_1}{1000\\,\\Delta H_{\\text{vap}}}\\,m = K_b\\,m$."
+          ]
         }
       ]
     },
@@ -1001,6 +1301,21 @@
           "useText": "Two Favorite Exam Questions: (1) Metastable equilibrium without $S_M$: heating $S_R$ rapidly skips slow $S_R \\to S_M$ transition; extending $S_R\\text{--}S_V$ (AB) and $S_L\\text{--}S_V$ (CD) gives metastable triple point $O'$ ($S_R\\text{--}S_L\\text{--}S_V$ at $114^\\circ\\text{C}$). (2) Why 4 phases cannot coexist: $F = 1 - 4 + 2 = -1$ (physically impossible; max phases in a 1-component system is $P_{\\max} = C + 2 = 3$).",
           "examTag": "2023–24 Q5b · 2020–21 Q1a · 2017–18 Q2d · Senior Guide",
           "badge": "THEORY"
+        },
+        {
+          "id": "chem101-thm-05-04",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-05",
+          "topicTitle": "Phase Rule Derivation & One-Component Phase Diagrams",
+          "title": "Phase Diagrams of $\\text{CO}_2$ (1-atm Sublimation) and Tin ('Tin Pest')",
+          "keywords": "phase diagram CO2 room temperature gas water liquid tin Napoleon Russian campaign buttons gray tin white tin 13.2 C",
+          "rawLatex": "\\text{CO}_2\\text{ triple point: } -56.6^\\circ\\text{C},\\; 5.11\\text{ atm}; \\qquad \\text{Sn transition: } \\beta\\text{-Sn (white, metallic)} \\overset{13.2^\\circ\\text{C}}{\\rightleftharpoons} \\alpha\\text{-Sn (gray, brittle powder)}",
+          "fmmDisplayMode": true,
+          "copyText": "\\text{CO}_2\\text{ triple point: } -56.6^\\circ\\text{C},\\; 5.11\\text{ atm}; \\qquad \\text{Sn transition: } \\beta\\text{-Sn (white, metallic)} \\overset{13.2^\\circ\\text{C}}{\\rightleftharpoons} \\alpha\\text{-Sn (gray, brittle powder)}",
+          "bodyText": "Two Classic Phase-Diagram Explanations: (1) Why $\\text{H}_2\\text{O}$ is liquid while $\\text{CO}_2$ is gas at room temperature & $1\\text{ atm}$ (2017–18 Q2c): For water, the triple point is at $0.006\\text{ atm}$ (well BELOW $1\\text{ atm}$), so the $1\\text{ atm}$ isobar passes cleanly through the LIQUID region at $25^\\circ\\text{C}$. For $\\text{CO}_2$, the triple point lies at $5.11\\text{ atm}$ (ABOVE $1\\text{ atm}$), so liquid $\\text{CO}_2$ CANNOT exist at $1\\text{ atm}$—dry ice sublimes directly from solid to gas at $-78.5^\\circ\\text{C}$, leaving $\\text{CO}_2$ firmly in the gas region at $25^\\circ\\text{C}$. (2) Tin phase diagram & Napoleon's buttons (2018–19 Q8a): Tin ($C=1$) has 4 phases ($\\alpha$-gray tin, $\\beta$-white tin, liquid, vapor; max 3 coexist since $F = 1 - 4 + 2 = -1$ is impossible). Above $13.2^\\circ\\text{C}$, malleable metallic white $\\beta$-Sn is stable; in harsh Russian winter temperatures far below $13.2^\\circ\\text{C}$, $\\beta$-Sn slowly transforms across the solid–solid transition line into low-density, brittle, powdery gray $\\alpha$-Sn ('tin pest'), causing the tin coat buttons to crumble.",
+          "useText": "Also remember for $\\text{CO}_2$ and $\\text{SO}_2$ (2016–17 Q2c), the solid–liquid fusion curve slopes to the RIGHT ($dP/dT > 0$) because solid is denser than liquid, unlike water.",
+          "examTag": "2018–19 Q8a · 2017–18 Q2c · 2016–17 Q2c",
+          "badge": "THEORY"
         }
       ]
     },
@@ -1055,6 +1370,28 @@
           "useText": "Crucial exam distinctions: (1) Concentration or pressure shifts equilibrium position, leaving $K$ UNCHANGED. (2) Temperature changes the value of $K$ itself (raising $T$ favors the endothermic direction: increases $K$ if $\\Delta H > 0$, decreases $K$ if $\\Delta H < 0$). (3) A catalyst speeds forward and reverse rates equally—reaches equilibrium faster with ZERO effect on equilibrium position or $K$.",
           "examTag": "2023–24 Q5c, Q8a · 2021–22 Q7c · 2015–16 Q3c · Senior Guide",
           "badge": "DERIVATION"
+        },
+        {
+          "id": "chem101-thm-06-04",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-06",
+          "topicTitle": "Thermochemistry & Chemical Equilibrium Theory",
+          "title": "Chemical Potential ($\\mu$) & Thermodynamic Derivation of $\\Delta G^\\circ = -RT\\ln K$",
+          "keywords": "chemical potential mu Gibbs free energy derive delta G naught minus RT ln K reaction isotherm significance",
+          "rawLatex": "\\mu_i = \\left(\\frac{\\partial G}{\\partial n_i}\\right)_{T,P,n_{j\\neq i}} = \\mu_i^\\circ + RT\\ln P_i \\implies \\Delta G = \\Delta G^\\circ + RT\\ln Q_p \\xrightarrow{\\Delta G = 0} \\Delta G^\\circ = -RT\\ln K_p",
+          "fmmDisplayMode": true,
+          "copyText": "\\mu_i = \\left(\\frac{\\partial G}{\\partial n_i}\\right)_{T,P,n_{j\\neq i}} = \\mu_i^\\circ + RT\\ln P_i \\implies \\Delta G = \\Delta G^\\circ + RT\\ln Q_p \\xrightarrow{\\Delta G = 0} \\Delta G^\\circ = -RT\\ln K_p",
+          "bodyText": "Definitions: Gibbs free energy $G = H - TS$ measures maximum non-expansion useful work at constant $T, P$. Chemical potential $\\mu_i = (\\partial G/\\partial n_i)_{T,P,n_{j\\neq i}}$ is the partial molar Gibbs free energy of component $i$ (driving force for mass transfer and reaction).",
+          "useText": "Significance of $\\Delta G^\\circ = -RT\\ln K$: Links macroscopic thermodynamic data ($\\Delta G^\\circ$) directly to equilibrium extent: $\\Delta G^\\circ < 0 \\implies K > 1$ (products favored); $\\Delta G^\\circ > 0 \\implies K < 1$ (reactants favored); $\\Delta G^\\circ = 0 \\implies K = 1$.",
+          "examTag": "2015–16 Q3a, Q3b · 2012–13 Q5a, Q5b · 2010–11 Q6c",
+          "badge": "DERIVATION",
+          "stepsSummary": "van't Hoff reaction isotherm proof",
+          "steps": [
+            "For an ideal gas component $i$ at partial pressure $P_i$, write $\\mu_i = \\mu_i^\\circ + RT\\ln P_i$.",
+            "For $aA + bB \\rightleftharpoons cC + dD$, compute $\\Delta G = (c\\mu_C + d\\mu_D) - (a\\mu_A + b\\mu_B)$.",
+            "Group standard terms into $\\Delta G^\\circ = (c\\mu_C^\\circ + d\\mu_D^\\circ) - (a\\mu_A^\\circ + b\\mu_B^\\circ)$ and combine logarithms: $\\Delta G = \\Delta G^\\circ + RT\\ln\\!\\left(\\frac{P_C^c P_D^d}{P_A^a P_B^b}\\right) = \\Delta G^\\circ + RT\\ln Q_p$.",
+            "At chemical equilibrium, $\\Delta G = 0$ and $Q_p = K_p$, yielding $0 = \\Delta G^\\circ + RT\\ln K_p \\implies \\Delta G^\\circ = -RT\\ln K_p$."
+          ]
         }
       ]
     },
@@ -1145,6 +1482,82 @@
           "useText": "Battery vs. Fuel Cell: A battery is a closed energy-storage device with finite internal reactants that eventually depletes (or must be recharged); a fuel cell is an open energy-conversion device that generates DC electricity continuously as long as external fuel ($\\text{H}_2$) and oxidant ($\\text{O}_2$) are supplied.",
           "examTag": "2019–20 Q3b · 2016–17 Q4a · 2015–16 Q8e",
           "badge": "THEORY"
+        },
+        {
+          "id": "chem101-thm-07-06",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-07",
+          "topicTitle": "Kinetics & Electrochemistry Derivations & Curves",
+          "title": "Anode Selectivity ($\\text{NO}_3^-$ vs. $\\text{NO}_2^-$), Conductors & Concentration-Cell EMF",
+          "keywords": "nitrate NO3- nitrite NO2- anode electrolytic oxidation state electronic versus electrolytic conductor concentration cell derivation",
+          "rawLatex": "\\text{NO}_3^-\\;(\\text{N is }+5\\text{ max, cannot oxidize}) \\quad \\text{vs.} \\quad \\text{NO}_2^- + \\text{H}_2\\text{O} \\to \\text{NO}_3^- + 2\\text{H}^+ + 2e^-\\;(\\text{N: }+3\\to+5)",
+          "fmmDisplayMode": true,
+          "copyText": "\\text{NO}_3^-\\;(\\text{N is }+5\\text{ max, cannot oxidize}) \\quad \\text{vs.} \\quad \\text{NO}_2^- + \\text{H}_2\\text{O} \\to \\text{NO}_3^- + 2\\text{H}^+ + 2e^-\\;(\\text{N: }+3\\to+5)",
+          "bodyText": "Three Targeted Electrochemistry Points: (1) Why $\\text{NO}_3^-$ never reacts at the anode while $\\text{NO}_2^-$ does (2020–21 Q2c): Anode is ALWAYS the site of OXIDATION. In $\\text{NO}_3^-$, nitrogen is already at its maximum possible oxidation state ($+5$, zero remaining valence electrons to lose), so $\\text{NO}_3^-$ cannot be oxidized (instead $\\text{H}_2\\text{O}$ oxidizes to $\\text{O}_2$). In $\\text{NO}_2^-$, nitrogen is at $+3$ and readily oxidizes to $+5$ ($\\text{NO}_3^-$). (2) Electronic vs. Electrolytic conductors (2014–15 Q1b): Electronic (metals, graphite) conduct via free electrons with NO matter transfer and conductance DECREASES as $T$ rises; electrolytic (molten/aqueous salts) conduct via migrating ions accompanied by chemical decomposition at electrodes and conductance INCREASES as $T$ rises. (3) Concentration-cell EMF derivation (2019–20 Q3a): For $M|M^{n+}(C_1) \\parallel M^{n+}(C_2)|M$ ($C_2 > C_1$), $E_{\\text{cell}}^\\circ = E^\\circ - E^\\circ = 0$ and $Q = C_1/C_2$, so Nernst gives $E_{\\text{cell}} = 0 - \\frac{RT}{nF}\\ln(C_1/C_2) = \\frac{RT}{nF}\\ln(C_2/C_1)$.",
+          "useText": "Directly covers recent 2020–21 Q2c (10 marks) and 2019–20 Q3a (20 marks)!",
+          "examTag": "2020–21 Q2c · 2019–20 Q3a · 2014–15 Q1b",
+          "badge": "CONCEPT"
+        }
+      ]
+    },
+    {
+      "id": "chem101-thm-08",
+      "course": "CHEM101",
+      "title": "Partially Miscible Liquids (CST), Werner Theory & Extraction Proofs",
+      "freqBadge": "0/5 (6/15)",
+      "isOpenByDefault": false,
+      "cards": [
+        {
+          "id": "chem101-thm-08-01",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-08",
+          "topicTitle": "Partially Miscible Liquids (CST), Werner Theory & Extraction Proofs",
+          "title": "Partially Miscible Liquids & Critical Solution Temperature (CST)",
+          "keywords": "critical solution temperature CST consolute temperature upper CST phenol water lower CST triethylamine water miscibility",
+          "rawLatex": "\\begin{aligned} \\text{Phenol–Water (Upper CST):}\\quad & T_c = 66.8^\\circ\\text{C}\\;(34\\%\\text{ phenol});\\;\\; T > T_c \\implies \\text{single homogeneous phase} \\\\ \\text{Triethylamine–Water (Lower CST):}\\quad & T_c = 18.5^\\circ\\text{C};\\;\\; T < T_c \\implies \\text{completely miscible (H-bonding breaks at higher }T\\text{)} \\end{aligned}",
+          "fmmDisplayMode": true,
+          "copyText": "\\begin{aligned} \\text{Phenol–Water (Upper CST):}\\quad & T_c = 66.8^\\circ\\text{C}\\;(34\\%\\text{ phenol});\\;\\; T > T_c \\implies \\text{single homogeneous phase} \\\\ \\text{Triethylamine–Water (Lower CST):}\\quad & T_c = 18.5^\\circ\\text{C};\\;\\; T < T_c \\implies \\text{completely miscible (H-bonding breaks at higher }T\\text{)} \\end{aligned}",
+          "bodyText": "Liquid–Liquid Classification: (1) Completely miscible (ethanol–water), (2) Partially miscible (phenol–water, triethylamine–water, nicotine–water), (3) Practically immiscible (benzene–water). Critical Solution Temperature (CST / Consolute Temperature): the temperature above which (Upper CST) or below which (Lower CST) two partially miscible liquids become completely miscible in ALL proportions.",
+          "useText": "On the $T$ vs. composition parabola: inside the dome = TWO conjugate liquid layers in equilibrium (tie line endpoints give compositions of the two layers, Lever rule gives relative masses); outside the dome = ONE homogeneous liquid phase. Importance: CST is extraordinarily sensitive to trace impurities (used to test purity and guide liquid–liquid separation temperatures).",
+          "examTag": "2015–16 Q2c · 2014–15 Q7a · 2010–11 Q1c",
+          "badge": "THEORY"
+        },
+        {
+          "id": "chem101-thm-08-02",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-08",
+          "topicTitle": "Partially Miscible Liquids (CST), Werner Theory & Extraction Proofs",
+          "title": "Werner's Coordination Theory & Coordinate Covalent Bond",
+          "keywords": "Werner theory coordination compounds primary valency secondary valency coordinate covalent bond limitations",
+          "rawLatex": "[\\text{Co(NH}_3)_6]\\text{Cl}_3:\\quad \\text{Primary valence (ionizable)} = +3,\\qquad \\text{Secondary valence (coordination no.)} = 6\\;(\\text{octahedral})",
+          "fmmDisplayMode": true,
+          "copyText": "[\\text{Co(NH}_3)_6]\\text{Cl}_3:\\quad \\text{Primary valence (ionizable)} = +3,\\qquad \\text{Secondary valence (coordination no.)} = 6\\;(\\text{octahedral})",
+          "bodyText": "Coordinate Covalent (Dative) Bond: A covalent bond in which BOTH shared electrons are donated by a single atom (ligand/Lewis base) into a vacant orbital of the acceptor (metal ion/Lewis acid). Werner's Postulates: (1) Metals exhibit two types of valency: PRIMARY (ionizable, non-directional, equals oxidation state, satisfied by anions) and SECONDARY (non-ionizable, directional, fixed coordination number, satisfied by neutral ligands or anions). (2) Every metal satisfies both primary and secondary valencies. (3) Secondary valencies point to fixed spatial positions around the metal, giving definite geometries (CN 6 $\\to$ octahedral, CN 4 $\\to$ tetrahedral or square planar) and explaining $\\text{AgCl}$ precipitation counts ($3, 2, 1, 0$ moles) across cobalt-ammine chlorides.",
+          "useText": "Limitations of Werner's Theory: Could not explain why only certain elements form complexes, why complexes have directional bonding (electronic origin), or their color and magnetic properties (later solved by VBT/CFT/LFT).",
+          "examTag": "2014–15 Q4b · 2013–14 Q5c · 2012–13 Q8c",
+          "badge": "THEORY"
+        },
+        {
+          "id": "chem101-thm-08-03",
+          "course": "CHEM101",
+          "topicId": "chem101-thm-08",
+          "topicTitle": "Partially Miscible Liquids (CST), Werner Theory & Extraction Proofs",
+          "title": "Multi-Stage Extraction Efficiency Proof & Noble Gas LASER Principle",
+          "keywords": "prove multiple stage extraction more efficient single stage noble gases inert properties LASER population inversion He Ne",
+          "rawLatex": "\\left(1 + \\frac{V_2}{K_D V_1}\\right)^n = 1 + \\frac{n V_2}{K_D V_1} + \\binom{n}{2}\\!\\left(\\frac{V_2}{K_D V_1}\\right)^2 + \\dots > 1 + \\frac{n V_2}{K_D V_1} \\implies w_n < w_{\\text{single}}",
+          "fmmDisplayMode": true,
+          "copyText": "\\left(1 + \\frac{V_2}{K_D V_1}\\right)^n = 1 + \\frac{n V_2}{K_D V_1} + \\binom{n}{2}\\!\\left(\\frac{V_2}{K_D V_1}\\right)^2 + \\dots > 1 + \\frac{n V_2}{K_D V_1} \\implies w_n < w_{\\text{single}}",
+          "bodyText": "Extraction Efficiency Proof (2012–13 Q1c): Dividing $w_0$ by $(1 + \\frac{V_2}{K_D V_1})^n$ (multi-stage) vs. $(1 + \\frac{nV_2}{K_D V_1})$ (single-stage) with $n \\ge 2$ and positive $V_2/(K_D V_1)$ guarantees a strictly larger denominator for multi-stage, hence strictly smaller unextracted residue $w_n < w_{\\text{single}}$.",
+          "useText": "Noble Gases & LASER (2012–13 Q4c, Q4d): Noble gases ($\\text{He}$–$\\text{Rn}$) have closed $ns^2 np^6$ shells (monoatomic, colorless, high $IE_1$, zero/positive EA, very low boiling points; heavier $\\text{Xe}, \\text{Kr}$ form fluorides like $\\text{XeF}_4, \\text{XeOF}_4$). LASER (Light Amplification by Stimulated Emission of Radiation) in a He–Ne gas laser uses electrical discharge to pump He into metastable states, transferring energy resonantly to Ne to achieve population inversion and coherent monochromatic stimulated emission ($632.8\\text{ nm}$ red).",
+          "examTag": "2012–13 Q1c, Q4c, Q4d",
+          "badge": "DERIVATION",
+          "stepsSummary": "Multi-stage extraction proof",
+          "steps": [
+            "For 1st extraction with volume $V_2$: $K_D = \\frac{w_1/V_1}{(w_0 - w_1)/V_2} \\implies w_1(K_D V_1 + V_2) = w_0 K_D V_1 \\implies w_1 = w_0\\left(\\frac{K_D V_1}{K_D V_1 + V_2}\\right)$.",
+            "Repeating $n$ times with fresh $V_2$ portions gives $w_n = w_0\\left(\\frac{K_D V_1}{K_D V_1 + V_2}\\right)^n = \\frac{w_0}{(1 + x)^n}$, where $x = \\frac{V_2}{K_D V_1} > 0$.",
+            "Single extraction with total volume $n V_2$ leaves $w_{\\text{single}} = \\frac{w_0}{1 + nx}$.",
+            "By the binomial theorem for $n \\ge 2$ and $x > 0$, $(1 + x)^n = 1 + nx + \\frac{n(n-1)}{2}x^2 + \\dots > 1 + nx$, therefore $w_n < w_{\\text{single}}$ (more solute extracted by multiple stages)."
+          ]
         }
       ]
     }

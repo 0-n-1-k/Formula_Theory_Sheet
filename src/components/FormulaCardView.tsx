@@ -621,13 +621,6 @@ export const FormulaCardView = memo(function FormulaCardView({
             highlightTokens={activeHighlightTokens}
           />
         ) : null}
-        {!hideContext && card.seeAlso ? (
-          <SecondaryMathText
-            className="thsee"
-            content={card.seeAlso}
-            highlightTokens={activeHighlightTokens}
-          />
-        ) : null}
         {card.steps && card.steps.length > 0 ? (
           <details className={`fmd${stepsOpen ? ' is-open' : ''}`} open>
             <summary

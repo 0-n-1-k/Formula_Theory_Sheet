@@ -229,9 +229,19 @@ export function useTopicContextMenu({
         typeof window !== 'undefined' && window.location?.pathname
           ? window.location.pathname
           : '/';
-      const url = buildTopicDeepLinkUrl(section.id, undefined, pathname);
+      const currentSearch =
+        typeof window !== 'undefined' && window.location?.search
+          ? new URLSearchParams(window.location.search)
+          : new URLSearchParams();
+      const termParam = currentSearch.get('term');
+      const searchSuffix = termParam ? `?term=${encodeURIComponent(termParam)}` : '';
+      const url = buildTopicDeepLinkUrl(section.id, undefined, `${pathname}${searchSuffix}`);
       if (typeof window !== 'undefined' && window.history?.replaceState) {
-        window.history.replaceState(null, '', `${pathname}#${encodeURIComponent(section.id)}`);
+        window.history.replaceState(
+          null,
+          '',
+          `${pathname}${searchSuffix}#${encodeURIComponent(section.id)}`
+        );
       }
       const ok = await copyTextToClipboard(url);
       showToast(ok ? `COPIED LINK // #${section.id}` : 'TOPIC HASH UPDATED IN ADDRESS BAR');

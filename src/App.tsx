@@ -766,7 +766,7 @@ export default function App() {
 
   // Resolve ?card=<id> direct deep-links on load and browser history navigation
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || lazyCorpusLoading) return;
     const applyCardDeepLink = () => {
       const resolved = resolveCardDeepLink(window.location.search, allCardDeepLinkRefs);
       if (!resolved) return;
@@ -829,11 +829,11 @@ export default function App() {
     applyCardDeepLink();
     window.addEventListener('popstate', applyCardDeepLink);
     return () => window.removeEventListener('popstate', applyCardDeepLink);
-  }, [allCardDeepLinkRefs, pulseSelectedTopic, setPersisted, setSearchInput, showToast]);
+  }, [allCardDeepLinkRefs, lazyCorpusLoading, pulseSelectedTopic, setPersisted, setSearchInput, showToast]);
 
   // Resolve initial and subsequent #hash topic URLs cleanly
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || lazyCorpusLoading) return;
     const applyHashNavigation = () => {
       const resolved = resolveHashTarget(window.location.hash, hashTargetSections);
       if (!resolved) return;
@@ -889,7 +889,7 @@ export default function App() {
     applyHashNavigation();
     window.addEventListener('hashchange', applyHashNavigation);
     return () => window.removeEventListener('hashchange', applyHashNavigation);
-  }, [hashTargetSections, pulseSelectedTopic, setPersisted, showToast]);
+  }, [hashTargetSections, lazyCorpusLoading, pulseSelectedTopic, setPersisted, showToast]);
 
   useEffect(() => {
     syncDocumentMetaForTerm(activeTermConfig);
@@ -1532,14 +1532,22 @@ export default function App() {
         typeof window !== 'undefined' && window.location?.pathname
           ? window.location.pathname
           : '/';
-      const url = buildCardDeepLinkUrl(card.id, undefined, pathname);
+      const baseUrl = buildCardDeepLinkUrl(card.id, undefined, pathname);
+      const url =
+        activeTermId !== ACTIVE_TERM_ID
+          ? `${baseUrl}&term=${encodeURIComponent(activeTermId)}`
+          : baseUrl;
+      const relativeQuery =
+        activeTermId !== ACTIVE_TERM_ID
+          ? `${pathname}?term=${encodeURIComponent(activeTermId)}&card=${encodeURIComponent(card.id)}`
+          : `${pathname}?card=${encodeURIComponent(card.id)}`;
       if (typeof window !== 'undefined' && window.history?.replaceState) {
-        window.history.replaceState(null, '', `${pathname}?card=${encodeURIComponent(card.id)}`);
+        window.history.replaceState(null, '', relativeQuery);
       }
       const ok = await copyTextToClipboard(url);
       showToast(ok ? `COPIED LINK // ?card=${card.id}` : 'LINK UPDATED IN ADDRESS BAR');
     },
-    [showToast]
+    [activeTermId, showToast]
   );
 
   const isCramSprintActive = highYieldOnly && persisted.status === 'unlearned';
@@ -2310,6 +2318,7 @@ export default function App() {
           selectedTopicId={selectedTopicId}
           activePracticeModule={activePracticeModule}
           sectionById={sectionById}
+          lazyCorpusLoading={lazyCorpusLoading}
           onCloseSidebar={() => setSidebarOpen(false)}
           onTogglePhoneTerm={() => setPhoneTermOpen((prev) => !prev)}
           onClosePhoneTerm={() => setPhoneTermOpen(false)}
@@ -2348,6 +2357,24 @@ export default function App() {
             />
           ) : null}
 
+          {lazyCorpusLoading && persisted.tab !== 'prac' ? (
+            <div
+              className="search-empty-state corpus-loading-state"
+              role="status"
+              aria-live="polite"
+            >
+              <div className="ntype-badge">
+                [:: LOADING {activeTermConfig.compactCode} CORPUS ::]
+              </div>
+              <p className="corpus-loading-title">
+                Fetching course modules for {activeTermConfig.compactCode}
+              </p>
+              <p className="corpus-loading-sub">
+                Initializing formula, theorem, and reference sheets...
+              </p>
+            </div>
+          ) : null}
+
           {isUpcomingCourseEmpty ? (
             <div className="search-empty-state" role="status" data-c={persisted.course}>
               <div className="ntype-badge">
@@ -2359,7 +2386,7 @@ export default function App() {
                   : activeCourseBadge}
               </p>
               <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--fs-base)', maxWidth: 480 }}>
-                Formula and theorem cards for this {activeTermConfig.compactCode} course have not been added yet. Available courses in this semester remain ready to browse.
+                No cards ingested for this course yet. Populated courses in {activeTermConfig.compactCode} remain ready to browse.
               </p>
               <button
                 type="button"

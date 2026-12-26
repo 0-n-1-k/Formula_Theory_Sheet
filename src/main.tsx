@@ -6,6 +6,7 @@ import { ACTIVE_TERM_STORAGE_KEY, TERM_REGISTRY } from './termConfig';
 import { copyTextToClipboard, getTermStorageKey } from './utils/storageSafety';
 import './index.css';
 import './theme.css';
+import './styles/scrollbars.css';
 
 const VITE_PRELOAD_RELOAD_KEY = 'buet_eee_vite_preload_reloaded';
 
