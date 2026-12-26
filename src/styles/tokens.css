@@ -90,7 +90,9 @@ html {
 .tools-trigger:focus-visible,
 .dropdown-item:focus-visible,
 details.fmt > summary:focus-visible,
-details.fmd > summary:focus-visible {
+details.fmd > summary:focus-visible,
+.fm-disc-btn:focus-visible,
+.fm-spec-more-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

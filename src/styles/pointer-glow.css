@@ -244,26 +244,28 @@
   }
 }
 
-/* Card Context Footer Opacity Transitions */
-.fmi .fmdet {
-  opacity: 0.44;
-  filter: saturate(0.65);
-  transition:
-    opacity 0.38s var(--ease-glide),
-    filter 0.38s var(--ease-glide),
-    background-color 0.38s var(--ease-glide),
-    border-color 0.38s var(--ease-glide);
-}
+/* Card Context Footer Opacity Transitions (pointer-capable devices only) */
+@media (hover: hover) and (pointer: fine) {
+  .fmi .fmdet {
+    opacity: 0.44;
+    filter: saturate(0.65);
+    transition:
+      opacity 0.38s var(--ease-glide),
+      filter 0.38s var(--ease-glide),
+      background-color 0.38s var(--ease-glide),
+      border-color 0.38s var(--ease-glide);
+  }
 
-.fmi:hover .fmdet,
-.fmi:focus-within .fmdet,
-.fmi.revealed .fmdet,
-.fmi .fmdet:has(mark.fm-hl),
-.fmi .fmdet:has(mark.search-hl) {
-  opacity: 1;
-  filter: saturate(1);
-  background: rgba(0, 0, 0, 0.34);
-  border-top-color: rgba(255, 255, 255, 0.12);
+  .fmi:hover .fmdet,
+  .fmi:focus-within .fmdet,
+  .fmi.revealed .fmdet,
+  .fmi .fmdet:has(mark.fm-hl),
+  .fmi .fmdet:has(mark.search-hl) {
+    opacity: 1;
+    filter: saturate(1);
+    background: rgba(0, 0, 0, 0.34);
+    border-top-color: rgba(255, 255, 255, 0.12);
+  }
 }
 
 .fmi .fmnote,
@@ -290,7 +292,8 @@
 /* Grid collapse containers */
 .goal-collapse-shell,
 .command-deck-collapse,
-.fmd-collapse {
+.fmd-collapse,
+.fm-drawer {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
@@ -302,7 +305,8 @@
 
 .goal-collapse-shell.is-open,
 .command-deck-collapse.is-open,
-.fmd-collapse.is-open {
+.fmd-collapse.is-open,
+.fm-drawer.is-open {
   grid-template-rows: 1fr;
   opacity: 1;
   pointer-events: auto;
@@ -310,7 +314,8 @@
 
 .goal-collapse-inner,
 .command-deck-collapse-inner,
-.fmd-collapse-inner {
+.fmd-collapse-inner,
+.fm-drawer-inner {
   overflow: hidden;
   min-height: 0;
 }

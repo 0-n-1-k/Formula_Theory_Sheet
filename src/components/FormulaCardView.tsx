@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { FormulaCardRecord } from '../utils/formulaSearch';
 import { highlightCppCodeToHtml } from '../utils/mathParser';
 import { extractValidExamTag } from '../utils/titleCleaner';
@@ -90,6 +90,102 @@ export function splitCardTitleAndMeta(rawTitle: string): {
   return { mainTitle: rawTitle, metaTag: null };
 }
 
+function textMatchesHighlightTokens(
+  text: string | undefined,
+  tokens: readonly string[] | undefined
+): boolean {
+  if (!text || !tokens || tokens.length === 0) return false;
+  const lower = text.toLowerCase();
+  return tokens.some((tok) => tok.length > 0 && lower.includes(tok.toLowerCase()));
+}
+
+interface ClampedSpecPodProps {
+  podClassName: string;
+  contentClassName: string;
+  label: string;
+  content: string;
+  highlightTokens?: readonly string[];
+  resetNonce: number;
+}
+
+const ClampedSpecPod = memo(function ClampedSpecPod({
+  podClassName,
+  contentClassName,
+  label,
+  content,
+  highlightTokens,
+  resetNonce,
+}: ClampedSpecPodProps) {
+  const contentId = useId();
+  const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const [isOverflowing, setIsOverflowing] = useState<boolean>(false);
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const lastResetRef = useRef<number>(resetNonce);
+
+  const forceExpanded = useMemo(
+    () => textMatchesHighlightTokens(content, highlightTokens),
+    [content, highlightTokens]
+  );
+  const effectiveExpanded = isExpanded || forceExpanded;
+
+  useEffect(() => {
+    if (lastResetRef.current === resetNonce) return;
+    lastResetRef.current = resetNonce;
+    setIsExpanded(false);
+  }, [resetNonce]);
+
+  useLayoutEffect(() => {
+    const el = contentRef.current;
+    if (!el || effectiveExpanded) return;
+
+    const measure = () => {
+      setIsOverflowing(el.scrollHeight > el.clientHeight + 2);
+    };
+
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [content, effectiveExpanded]);
+
+  return (
+    <div className={`fm-spec-pod ${podClassName}`}>
+      <span className="fm-spec-label">{label}</span>
+      <div
+        id={contentId}
+        ref={contentRef}
+        className={`fm-spec-content${!effectiveExpanded ? ' is-clamped' : ''}`}
+      >
+        <SecondaryMathText
+          className={contentClassName}
+          content={content}
+          highlightTokens={highlightTokens}
+        />
+      </div>
+      {!forceExpanded && (isOverflowing || isExpanded) ? (
+        <button
+          type="button"
+          className="fm-spec-more-btn"
+          aria-expanded={isExpanded}
+          aria-controls={contentId}
+          aria-label={
+            isExpanded
+              ? `Show less ${label.toLowerCase()}`
+              : `Show more ${label.toLowerCase()}`
+          }
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsExpanded((prev) => !prev);
+          }}
+        >
+          {isExpanded ? 'Less' : 'More'}
+        </button>
+      ) : null}
+    </div>
+  );
+});
+
 export interface FormulaCardViewProps {
   card: FormulaCardRecord;
   cardIndex?: number;
@@ -146,7 +242,9 @@ export const FormulaCardView = memo(function FormulaCardView({
   highlightTokens,
   resetNonce = 0,
 }: FormulaCardViewProps) {
+  const cardUid = useId();
   const [isRevealed, setIsRevealed] = useState<boolean>(false);
+  const [cardNoteOpen, setCardNoteOpen] = useState<boolean>(false);
   const [stepsOpen, setStepsOpen] = useState<boolean>(false);
   const [noteOpen, setNoteOpen] = useState<boolean>(false);
   const [noteEditing, setNoteEditing] = useState<boolean>(false);
@@ -157,6 +255,24 @@ export const FormulaCardView = memo(function FormulaCardView({
   const hasHighlight = Boolean(highlightTokens && highlightTokens.length > 0);
   const activeHighlightTokens = hasHighlight ? highlightTokens : undefined;
   const hasNote = Boolean(noteText && noteText.trim().length > 0);
+  const hasCardNote = !hideContext && Boolean(card.note);
+  const hasSteps = Boolean(card.steps && card.steps.length > 0);
+
+  const noteHasMatch = useMemo(
+    () => hasCardNote && textMatchesHighlightTokens(card.note, activeHighlightTokens),
+    [hasCardNote, card.note, activeHighlightTokens]
+  );
+  const stepsHasMatch = useMemo(
+    () =>
+      hasSteps &&
+      Boolean(
+        card.steps?.some((step) => textMatchesHighlightTokens(step, activeHighlightTokens)) ||
+          textMatchesHighlightTokens(card.stepsSummary, activeHighlightTokens)
+      ),
+    [hasSteps, card.steps, card.stepsSummary, activeHighlightTokens]
+  );
+  const effectiveCardNoteOpen = cardNoteOpen || noteHasMatch;
+  const effectiveStepsOpen = stepsOpen || stepsHasMatch;
 
   useEffect(() => {
     setNoteDraft(noteText);
@@ -166,6 +282,7 @@ export const FormulaCardView = memo(function FormulaCardView({
   useEffect(() => {
     if (lastResetNonceRef.current === resetNonce) return;
     lastResetNonceRef.current = resetNonce;
+    setCardNoteOpen(false);
     setStepsOpen(false);
     setNoteOpen(false);
     setNoteEditing(false);
@@ -614,89 +731,131 @@ export const FormulaCardView = memo(function FormulaCardView({
             </div>
           </div>
         ) : null}
-        {!hideContext && card.note ? (
-          <SecondaryMathText
-            className="fmnote"
-            content={card.note}
-            highlightTokens={activeHighlightTokens}
-          />
-        ) : null}
-        {card.steps && card.steps.length > 0 ? (
-          <details className={`fmd${stepsOpen ? ' is-open' : ''}`} open>
-            <summary
-              aria-expanded={stepsOpen}
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setStepsOpen((prev) => !prev);
-              }}
-            >
-              <SecondaryMathText
-                as="span"
-                className="fmd-summary-text"
-                content={card.stepsSummary || 'Proof & derivation steps'}
-                highlightTokens={activeHighlightTokens}
-              />
-              <span className="fmd-toggle" aria-hidden="true">
-                <span className="fmd-toggle-label fmd-toggle-closed">Steps</span>
-                <span className="fmd-toggle-label fmd-toggle-open">Hide</span>
-                <svg
-                  className="fmd-chevron"
-                  width="13"
-                  height="13"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+        {hasCardNote || hasSteps ? (
+          <div className="fm-disclosure-group" onClick={(e) => e.stopPropagation()}>
+            <div className="fm-disclosure-strip">
+              {hasCardNote ? (
+                <button
+                  type="button"
+                  className={`fm-disc-btn is-note${effectiveCardNoteOpen ? ' is-open' : ''}`}
+                  aria-expanded={effectiveCardNoteOpen}
+                  aria-controls={`${cardUid}-note`}
+                  onClick={() => setCardNoteOpen((prev) => !prev)}
                 >
-                  <path d="M4 6l4 4 4-4" />
-                </svg>
-              </span>
-            </summary>
-            <div
-              className={`fmd-collapse${stepsOpen ? ' is-open' : ''}`}
-              aria-hidden={!stepsOpen}
-              inert={!stepsOpen}
-            >
-              <div className="fmd-collapse-inner">
-                <ol className="fmsteps">
-                  {card.steps.map((step, idx) => (
+                  <span className="fm-disc-label">Note</span>
+                  <svg
+                    className="fm-disc-chevron"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </button>
+              ) : null}
+              {hasSteps ? (
+                <button
+                  type="button"
+                  className={`fm-disc-btn is-steps${effectiveStepsOpen ? ' is-open' : ''}`}
+                  aria-expanded={effectiveStepsOpen}
+                  aria-controls={`${cardUid}-steps`}
+                  onClick={() => setStepsOpen((prev) => !prev)}
+                >
+                  <SecondaryMathText
+                    as="span"
+                    className="fm-disc-label"
+                    content={card.stepsSummary || 'Derivation steps'}
+                    highlightTokens={activeHighlightTokens}
+                  />
+                  <span className="fm-disc-count">({card.steps!.length})</span>
+                  <svg
+                    className="fm-disc-chevron"
+                    width="12"
+                    height="12"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </button>
+              ) : null}
+            </div>
+            {hasCardNote && card.note ? (
+              <div
+                id={`${cardUid}-note`}
+                className={`fm-drawer fm-note-drawer${effectiveCardNoteOpen ? ' is-open' : ''}`}
+                aria-hidden={!effectiveCardNoteOpen}
+                inert={!effectiveCardNoteOpen}
+              >
+                <div className="fm-drawer-inner">
+                  <div className="fm-drawer-body">
                     <SecondaryMathText
-                      key={idx}
-                      as="li"
-                      className=""
-                      content={step}
+                      className="fmnote"
+                      content={card.note}
                       highlightTokens={activeHighlightTokens}
                     />
-                  ))}
-                </ol>
+                  </div>
+                </div>
               </div>
-            </div>
-          </details>
+            ) : null}
+            {hasSteps && card.steps ? (
+              <div
+                id={`${cardUid}-steps`}
+                className={`fm-drawer fm-steps-drawer${effectiveStepsOpen ? ' is-open' : ''}`}
+                aria-hidden={!effectiveStepsOpen}
+                inert={!effectiveStepsOpen}
+              >
+                <div className="fm-drawer-inner">
+                  <div className="fm-drawer-body">
+                    <ol className="fmsteps">
+                      {card.steps.map((step, idx) => (
+                        <SecondaryMathText
+                          key={idx}
+                          as="li"
+                          className=""
+                          content={step}
+                          highlightTokens={activeHighlightTokens}
+                        />
+                      ))}
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+          </div>
         ) : null}
         {!hideContext && (card.bodyText || card.useText) ? (
           <div className="fmdet">
             {card.bodyText ? (
-              <div className="fm-spec-pod fmw-pod">
-                <span className="fm-spec-label">PARAMETERS // CONTEXT</span>
-                <SecondaryMathText
-                  className="fmw"
-                  content={card.bodyText}
-                  highlightTokens={activeHighlightTokens}
-                />
-              </div>
+              <ClampedSpecPod
+                podClassName="fmw-pod"
+                contentClassName="fmw"
+                label="PARAMETERS"
+                content={card.bodyText}
+                highlightTokens={activeHighlightTokens}
+                resetNonce={resetNonce}
+              />
             ) : null}
             {card.useText ? (
-              <div className="fm-spec-pod fmu-pod">
-                <span className="fm-spec-label">APPLICATION // STRATEGY</span>
-                <SecondaryMathText
-                  className="fmu"
-                  content={card.useText}
-                  highlightTokens={activeHighlightTokens}
-                />
-              </div>
+              <ClampedSpecPod
+                podClassName="fmu-pod"
+                contentClassName="fmu"
+                label="APPLICATION"
+                content={card.useText}
+                highlightTokens={activeHighlightTokens}
+                resetNonce={resetNonce}
+              />
             ) : null}
           </div>
         ) : null}

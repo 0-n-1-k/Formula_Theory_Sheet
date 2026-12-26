@@ -234,6 +234,23 @@
     font-size: 7.8pt !important;
   }
 
+  .fm-drawer {
+    grid-template-rows: 1fr !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .fm-disc-chevron,
+  .fm-spec-more-btn {
+    display: none !important;
+  }
+
+  .fm-spec-content.is-clamped {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
+  }
+
   table.mini,
   table.mini th,
   table.mini td {

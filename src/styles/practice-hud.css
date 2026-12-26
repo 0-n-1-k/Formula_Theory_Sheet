@@ -881,6 +881,9 @@ body.single-col #fsSearchHud .fs-hud-results .fmgrid {
 
 .fs-search-hud .fmdet,
 .fs-search-hud .fmnote,
+.fs-search-hud .fm-disc-btn.is-note,
+.fs-search-hud .fm-note-drawer,
+.fs-search-hud .fm-disclosure-group:not(:has(.is-steps)),
 .fs-search-hud .thsee {
   display: none !important;
 }

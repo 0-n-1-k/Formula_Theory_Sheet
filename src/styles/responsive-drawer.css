@@ -923,17 +923,17 @@
 }
 
 .fm-spec-pod.fmw-pod .fm-spec-label {
-  color: color-mix(in srgb, var(--course-signal, var(--accent)) 78%, #ffffff);
+  color: color-mix(in srgb, var(--course-signal, var(--accent)) 62%, var(--text-secondary));
 }
 
 .fm-spec-pod.fmu-pod .fm-spec-label {
-  color: #6ee794;
+  color: color-mix(in srgb, #6ee794 64%, var(--text-secondary));
 }
 
 .fmw,
 .fmu {
   font-size: var(--fs-sm);
-  line-height: 1.5;
+  line-height: 1.44;
   color: var(--text-secondary);
 }
 
@@ -1466,7 +1466,7 @@ body[data-course="ALL"],
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   gap: 0;
-  margin: auto -14px 0;
+  margin: 0 -14px 0;
   padding: 0;
   background: rgba(0, 0, 0, 0.24);
   border-top: 1px solid rgba(255, 255, 255, 0.07);
@@ -1478,8 +1478,8 @@ body[data-course="ALL"],
 .fm-spec-pod {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 10px 14px 12px;
+  gap: 3px;
+  padding: 8px 14px 10px;
   border-radius: 0;
   background: transparent;
   border: none;

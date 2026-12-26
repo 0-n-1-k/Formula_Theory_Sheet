@@ -278,6 +278,22 @@ mark.fm-hl {
   max-width: 100%;
 }
 
+/* Desktop 2-column row balance: center .fmm and share slack cleanly with .fmdet */
+@media (min-width: 961px) {
+  body:not(.single-col) .fmgrid:not(.single-col) .fmi:not(.is-wide) .fmbody > .fmm,
+  body:not(.single-col) details.fmt[open] > .fmt-body .fmi:not(.is-wide) .fmbody > .fmm {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 0 auto;
+  }
+
+  body:not(.single-col) .fmgrid:not(.single-col) .fmi:not(.is-wide) .fmbody > .fmdet,
+  body:not(.single-col) details.fmt[open] > .fmt-body .fmi:not(.is-wide) .fmbody > .fmdet {
+    flex: 2 0 auto;
+  }
+}
+
 /* Self-Test Blur Mode */
 body.self-test .fmbody .fmm,
 body.self-test .fmbody .fmcode,
@@ -299,7 +315,10 @@ body.self-test .fmi.revealed .fmbody .fmhtml {
 }
 
 /* Hide Where/Use Details Mode */
-body.hide-details .fmdet {
+body.hide-details .fmdet,
+body.hide-details .fm-disc-btn.is-note,
+body.hide-details .fm-note-drawer,
+body.hide-details .fm-disclosure-group:not(:has(.is-steps)) {
   display: none !important;
 }
 
@@ -513,6 +532,157 @@ details.fmd b,
 details.fmd strong {
   color: color-mix(in srgb, var(--course-signal, var(--accent)) 76%, #ffffff);
   font-weight: 600;
+}
+
+/* Shared Low-Noise Disclosure Strip & Independent Drawers */
+.fm-disclosure-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 4px;
+  min-width: 0;
+}
+
+.fm-disclosure-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  min-width: 0;
+}
+
+.fm-disc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 0;
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  max-width: 100%;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.fm-disc-btn:hover {
+  color: var(--text-primary);
+}
+
+.fm-disc-btn:active {
+  opacity: 0.82;
+}
+
+.fm-disc-btn.is-open {
+  color: color-mix(in srgb, var(--course-signal, var(--accent)) 82%, #ffffff);
+  border-bottom-color: color-mix(in srgb, var(--course-signal, var(--accent)) 55%, transparent);
+}
+
+.fm-disc-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fm-disc-count {
+  color: var(--text-tertiary);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.fm-disc-btn.is-open .fm-disc-count {
+  color: inherit;
+  opacity: 0.78;
+}
+
+.fm-disc-chevron {
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: transform 0.24s var(--ease-glide), opacity var(--dur-fast) var(--ease-out);
+}
+
+.fm-disc-btn:hover .fm-disc-chevron,
+.fm-disc-btn.is-open .fm-disc-chevron {
+  opacity: 1;
+}
+
+.fm-disc-btn.is-open .fm-disc-chevron {
+  transform: rotate(180deg);
+}
+
+.fm-drawer-body {
+  padding: 8px 0 4px 10px;
+  margin-top: 4px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 0;
+}
+
+.fm-note-drawer .fmnote {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  opacity: 1;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: rgba(228, 232, 242, 0.86);
+}
+
+.fm-steps-drawer .fmsteps {
+  padding: 0 0 2px 18px;
+  border-top: none;
+  gap: 6px;
+}
+
+.fm-steps-drawer b,
+.fm-steps-drawer strong {
+  color: color-mix(in srgb, var(--course-signal, var(--accent)) 76%, #ffffff);
+  font-weight: 600;
+}
+
+/* Overflow-Only Soft Clamp on Context Footer Pods */
+.fm-spec-content {
+  min-width: 0;
+}
+
+.fm-spec-content.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.fm-spec-more-btn {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: color-mix(in srgb, var(--course-signal, var(--accent)) 75%, var(--text-secondary));
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.fm-spec-more-btn:hover {
+  color: var(--text-primary);
+}
+
+.fm-spec-more-btn:active {
+  opacity: 0.78;
 }
 
 /* Topic Pager (.topic-Pager) */
