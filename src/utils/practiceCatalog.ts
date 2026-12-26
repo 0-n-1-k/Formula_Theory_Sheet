@@ -1,4 +1,5 @@
 import { CourseCode } from './storageSafety';
+import { CURRENT_TERM_CONFIG, type TermConfig } from '../termConfig';
 
 export interface PracticeSubModule {
   id: string;
@@ -229,4 +230,28 @@ export function getPracticeModulesForCourse(course: CourseCode): PracticeSubModu
   }
   const found = PRACTICE_CATALOG.find((group) => group.course === course);
   return found ? found.modules : PRACTICE_CATALOG.flatMap((group) => group.modules);
+}
+
+type PracticeCourseCode = Exclude<CourseCode, 'ALL' | 'GEN'>;
+
+/**
+ * Practice course codes that apply to the active term, in term-config order.
+ * Falls back to every catalog group when the term has no practice modules yet.
+ */
+export function getPracticeCourseCodes(
+  termConfig: TermConfig = CURRENT_TERM_CONFIG
+): PracticeCourseCode[] {
+  const catalogCodes = new Set<string>(PRACTICE_CATALOG.map((group) => group.course));
+  const fromTerm = termConfig.courses
+    .map((c) => c.code)
+    .filter((code): code is PracticeCourseCode => code !== 'GEN' && catalogCodes.has(code));
+  return fromTerm.length > 0 ? fromTerm : PRACTICE_CATALOG.map((group) => group.course);
+}
+
+export function getDefaultPracticeCourse(
+  termConfig: TermConfig = CURRENT_TERM_CONFIG
+): PracticeCourseCode {
+  const codes = getPracticeCourseCodes(termConfig);
+  const preferred = codes.find((code) => code === termConfig.defaultPracticeCourse);
+  return preferred ?? codes[0] ?? 'EEE';
 }

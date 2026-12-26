@@ -1,9 +1,5 @@
-import React, { memo } from 'react';
-import {
-  handleDeckTileEnter,
-  handleDeckTileLeave,
-  handleDeckTileMove,
-} from '../utils/tileGlowPhysics';
+import React, { memo, useRef } from 'react';
+import { DashboardElectricField } from './DashboardElectricField';
 import type { CourseCode, StatusFilter } from '../utils/storageSafety';
 
 export interface CourseMasteryCell {
@@ -72,13 +68,17 @@ export const CommandDeck = memo(function CommandDeck({
   onToggleHideDetails,
   onCollapseAllTopics,
 }: CommandDeckProps) {
+  const deckRef = useRef<HTMLElement | null>(null);
+
   return (
     <section
+      ref={deckRef}
       id="commandDeck"
       className={`command-deck${bentoOpen ? ' is-open' : ' is-collapsed'}`}
       data-course={course}
       aria-label="Study Overview Command Deck"
     >
+      <DashboardElectricField containerRef={deckRef} course={course} />
       <div
         className="command-deck-header"
         role="button"
@@ -173,12 +173,7 @@ export const CommandDeck = memo(function CommandDeck({
       >
         <div className="command-deck-collapse-inner">
           <div className="command-deck-grid">
-            <div
-              className="deck-tile bento-mastery-pod"
-              onMouseEnter={handleDeckTileEnter}
-              onMouseMove={handleDeckTileMove}
-              onMouseLeave={handleDeckTileLeave}
-            >
+            <div className="deck-tile bento-mastery-pod">
               <div className="bento-kpi-row">
                 <div className="bento-kpi-main">
                   <span className="bento-kpi-num">{masteryStats.pct}%</span>
@@ -235,12 +230,7 @@ export const CommandDeck = memo(function CommandDeck({
               </div>
             </div>
 
-            <div
-              className="deck-tile bento-radar-pod"
-              onMouseEnter={handleDeckTileEnter}
-              onMouseMove={handleDeckTileMove}
-              onMouseLeave={handleDeckTileLeave}
-            >
+            <div className="deck-tile bento-radar-pod">
               <div
                 className="bento-status-strip"
                 role="group"
@@ -311,12 +301,7 @@ export const CommandDeck = memo(function CommandDeck({
               </div>
             </div>
 
-            <div
-              className="deck-tile bento-launchpad-pod"
-              onMouseEnter={handleDeckTileEnter}
-              onMouseMove={handleDeckTileMove}
-              onMouseLeave={handleDeckTileLeave}
-            >
+            <div className="deck-tile bento-launchpad-pod">
               <div className="bento-launch-grid">
                 <button
                   type="button"

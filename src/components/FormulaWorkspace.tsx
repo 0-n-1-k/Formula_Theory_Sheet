@@ -1,4 +1,5 @@
 import React, { memo, useMemo } from 'react';
+import type { TermConfig } from '../termConfig';
 import type { TopicSectionRecord } from '../utils/contentParser';
 import { groupVisibleSectionsByCourse } from '../utils/courseLedger';
 import type { FormulaCardRecord } from '../utils/formulaSearch';
@@ -18,6 +19,7 @@ export interface ComputedSectionDescriptor {
 }
 
 export interface FormulaWorkspaceProps {
+  activeTermConfig: TermConfig;
   rootId: 'fmroot' | 'thmroot';
   fallbackLabel: string;
   keyPrefix: string;
@@ -35,6 +37,7 @@ export interface FormulaWorkspaceProps {
   deepLinkFlashCardId: string;
   activeNavCardId: string;
   highlightTokens: ReadonlyArray<string> | undefined;
+  resetNonce?: number;
   onToggleTopic: (topicId: string) => void;
   onOpenTopicContextMenu: (
     section: TopicSectionRecord,
@@ -51,6 +54,7 @@ export interface FormulaWorkspaceProps {
 }
 
 export const FormulaWorkspace = memo(function FormulaWorkspace({
+  activeTermConfig,
   rootId,
   fallbackLabel,
   keyPrefix,
@@ -68,6 +72,7 @@ export const FormulaWorkspace = memo(function FormulaWorkspace({
   deepLinkFlashCardId,
   activeNavCardId,
   highlightTokens,
+  resetNonce = 0,
   onToggleTopic,
   onOpenTopicContextMenu,
   onToggleStar,
@@ -78,7 +83,7 @@ export const FormulaWorkspace = memo(function FormulaWorkspace({
 }: FormulaWorkspaceProps) {
   const renderedLedgers = useMemo(() => {
     if (computedSections.length === 0) return [];
-    const groups = groupVisibleSectionsByCourse(computedSections);
+    const groups = groupVisibleSectionsByCourse(computedSections, activeTermConfig);
     if (groups.length === 0) return [];
     const showGroupHeaders = groups.length > 1;
     let globalVisibleIdx = 0;
@@ -150,6 +155,7 @@ export const FormulaWorkspace = memo(function FormulaWorkspace({
                 deepLinkFlashCardId={deepLinkFlashCardId}
                 activeNavCardId={activeNavCardId}
                 highlightTokens={highlightTokens}
+                resetNonce={resetNonce}
                 onToggleTopic={onToggleTopic}
                 onOpenTopicContextMenu={onOpenTopicContextMenu}
                 onToggleStar={onToggleStar}
@@ -164,6 +170,7 @@ export const FormulaWorkspace = memo(function FormulaWorkspace({
       </section>
     ));
   }, [
+    activeTermConfig,
     computedSections,
     keyPrefix,
     hasActiveSearch,
@@ -178,6 +185,7 @@ export const FormulaWorkspace = memo(function FormulaWorkspace({
     deepLinkFlashCardId,
     activeNavCardId,
     highlightTokens,
+    resetNonce,
     onToggleTopic,
     onOpenTopicContextMenu,
     onToggleStar,

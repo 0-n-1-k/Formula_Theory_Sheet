@@ -221,6 +221,7 @@ export const PdfCanvasReader = memo(function PdfCanvasReader({
 
   useEffect(() => {
     let cancelled = false;
+    let activeTask: ReturnType<typeof pdfjsLib.getDocument> | null = null;
     setLoading(true);
     setErrorMsg('');
     setPdfDoc(null);
@@ -236,6 +237,7 @@ export const PdfCanvasReader = memo(function PdfCanvasReader({
           data: buffer,
           isEvalSupported: false,
         } as Parameters<typeof pdfjsLib.getDocument>[0]);
+        activeTask = loadingTask;
         const doc = await loadingTask.promise;
         if (cancelled) return;
         try {
@@ -270,6 +272,10 @@ export const PdfCanvasReader = memo(function PdfCanvasReader({
 
     return () => {
       cancelled = true;
+      // Destroying the loading task also tears down its document and worker transport.
+      if (activeTask) {
+        void activeTask.destroy();
+      }
     };
   }, [pdfUrl, retryNonce]);
 

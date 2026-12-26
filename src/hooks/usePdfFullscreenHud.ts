@@ -13,7 +13,8 @@ import {
   type getSearchDebugMode,
 } from '../utils/semanticSearch';
 import { clampHudHeightPx } from '../utils/storageSafety';
-import type { PracticeSubModule } from '../utils/practiceCatalog';
+import { getDefaultPracticeCourse, type PracticeSubModule } from '../utils/practiceCatalog';
+import type { TermConfig } from '../termConfig';
 import { computeGridRowLayout } from '../components/TopicSectionAccordion';
 import { useSemanticSearchState } from './useSemanticSearchState';
 
@@ -23,6 +24,7 @@ export interface IndexedCardEntry {
 }
 
 export interface UsePdfFullscreenHudOptions {
+  activeTermConfig: TermConfig;
   activePracticeModule: PracticeSubModule | undefined;
   fmSections: ReadonlyArray<TopicSectionRecord>;
   thmSections: ReadonlyArray<TopicSectionRecord>;
@@ -36,6 +38,7 @@ export interface UsePdfFullscreenHudOptions {
 }
 
 export function usePdfFullscreenHud({
+  activeTermConfig,
   activePracticeModule,
   fmSections,
   thmSections,
@@ -222,7 +225,7 @@ export function usePdfFullscreenHud({
   );
 
   const hudCourseSections = useMemo(() => {
-    const targetCourse = activePracticeModule?.course || 'M159';
+    const targetCourse = activePracticeModule?.course || getDefaultPracticeCourse(activeTermConfig);
     const base =
       hudScope === 'FM'
         ? [...fmSections, ...genSections]
@@ -248,7 +251,7 @@ export function usePdfFullscreenHud({
       return [...vecSecs, ...otherSecs];
     }
     return courseFiltered;
-  }, [activePracticeModule, hudScope, hudCourseScope, fmSections, thmSections, genSections, allSections]);
+  }, [activeTermConfig, activePracticeModule, hudScope, hudCourseScope, fmSections, thmSections, genSections, allSections]);
 
   const hudTotalCourseCardsCount = useMemo(
     () => hudCourseSections.reduce((acc, sec) => acc + sec.cards.length, 0),
@@ -321,7 +324,7 @@ export function usePdfFullscreenHud({
 
     // When a search query is entered, always search across all cards in the pool
     if (hudTokens.length > 0) {
-      const targetCourse = activePracticeModule?.course || 'M159';
+      const targetCourse = activePracticeModule?.course || getDefaultPracticeCourse(activeTermConfig);
       const useHudSemantic = shouldUseSemanticRanking(
         hudLexicalPass.bestHudLexicalConfidence,
         hudSemanticScores,
@@ -379,6 +382,7 @@ export function usePdfFullscreenHud({
     hudTokens,
     hudSemanticScores,
     searchDebugMode,
+    activeTermConfig,
     activePracticeModule,
     cardLayoutMetaById,
   ]);

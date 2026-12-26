@@ -115,6 +115,8 @@ export interface FormulaCardViewProps {
   topicTitle?: string;
   showTopicTag?: boolean;
   highlightTokens?: readonly string[];
+  /** Increment to collapse the Steps and Note panels through React state. */
+  resetNonce?: number;
 }
 
 export const FormulaCardView = memo(function FormulaCardView({
@@ -142,6 +144,7 @@ export const FormulaCardView = memo(function FormulaCardView({
   topicTitle,
   showTopicTag = false,
   highlightTokens,
+  resetNonce = 0,
 }: FormulaCardViewProps) {
   const [isRevealed, setIsRevealed] = useState<boolean>(false);
   const [stepsOpen, setStepsOpen] = useState<boolean>(false);
@@ -158,6 +161,15 @@ export const FormulaCardView = memo(function FormulaCardView({
   useEffect(() => {
     setNoteDraft(noteText);
   }, [noteText]);
+
+  const lastResetNonceRef = useRef<number>(resetNonce);
+  useEffect(() => {
+    if (lastResetNonceRef.current === resetNonce) return;
+    lastResetNonceRef.current = resetNonce;
+    setStepsOpen(false);
+    setNoteOpen(false);
+    setNoteEditing(false);
+  }, [resetNonce]);
 
   useEffect(() => {
     if (noteOpen && noteEditing) {

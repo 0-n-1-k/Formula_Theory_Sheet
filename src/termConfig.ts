@@ -1,4 +1,19 @@
+import type { CourseCorpusLoader } from './utils/courseCorpus';
+
 export type TermId = 'l1t1' | 'l1t2' | 'l2t1' | 'l2t2';
+
+/**
+ * How a term supplies its formula corpus.
+ * - `html`: the bundled L1-T1 `content-*.html` files (default when omitted).
+ * - `lazy-json`: per-course JSON files, resolved by dynamic import only when
+ *   the term is the active one.
+ */
+export type TermCorpusConfig =
+  | { kind: 'html' }
+  | {
+      kind: 'lazy-json';
+      loadCourseLoaders: () => Promise<ReadonlyArray<CourseCorpusLoader>>;
+    };
 
 export interface TermCourseConfig {
   code: string;
@@ -15,7 +30,12 @@ export interface TermConfig {
   brandSubtitle: string;
   archiveLabel: string;
   deployedUrl?: string;
+  /** Whether this term can be selected in-app at runtime. */
+  isAvailable?: boolean;
   courses: ReadonlyArray<TermCourseConfig>;
+  corpus?: TermCorpusConfig;
+  /** Practice course tab selected first; defaults to the first course with practice modules. */
+  defaultPracticeCourse?: string;
 }
 
 export const ACTIVE_TERM_ID: TermId = 'l1t1';
@@ -29,6 +49,8 @@ export const TERM_REGISTRY: Readonly<Record<TermId, TermConfig>> = {
     brandTitle: 'BUET L-1/T-1 EEE — Formula & Theorem Sheet',
     brandSubtitle: 'EEE 101 · MATH 157 · MATH 159 · PHY 121/165 · CSE 109',
     archiveLabel: 'Level 1 · Term 1 (EEE 101, MATH 157/159, PHY 121, CSE 109)',
+    isAvailable: true,
+    defaultPracticeCourse: 'M159',
     courses: [
       { code: 'EEE', badge: 'EEE 101', label: 'Circuits I' },
       { code: 'M157', badge: 'MATH 157', label: 'Calculus I & II' },
@@ -44,15 +66,21 @@ export const TERM_REGISTRY: Readonly<Record<TermId, TermConfig>> = {
     compactCode: 'L1 · T2',
     emblemText: 'L1 · T2',
     brandTitle: 'BUET L-1/T-2 EEE — Formula & Theorem Sheet',
-    brandSubtitle: 'EEE 105 · MATH 159/257 · CHEM 101 · HUM · GEN',
-    archiveLabel: 'Level 1 · Term 2 (EEE 105, ODE & LA, CHEM 101, HUM)',
+    brandSubtitle: 'EEE 105 · MATH 257 · PHY 165 · CHEM 101 · HUM 277',
+    archiveLabel: 'Level 1 · Term 2 (EEE 105, MATH 257, PHY 165, CHEM 101, HUM 277)',
+    isAvailable: true,
     courses: [
-      { code: 'EEE105', badge: 'EEE 105', label: 'Circuits II' },
-      { code: 'M257', badge: 'MATH 159 / 257', label: 'ODE & Linear Algebra' },
+      { code: 'EEE105', badge: 'EEE 105', label: 'Electrical Circuits II' },
+      { code: 'M257', badge: 'MATH 257', label: 'ODE & Linear Algebra' },
+      { code: 'PHY165', badge: 'PHY 165', label: 'EM & Modern Physics' },
       { code: 'CHEM101', badge: 'CHEM 101', label: 'Chemistry' },
-      { code: 'HUM', badge: 'HUM', label: 'Economics / Accounting / English' },
+      { code: 'HUM277', badge: 'HUM 277', label: 'Fundamentals of Economics' },
       { code: 'GEN', badge: 'GEN', label: 'Math & Constants' },
     ],
+    corpus: {
+      kind: 'lazy-json',
+      loadCourseLoaders: () => import('./data/l1t2').then((m) => m.L1T2_COURSE_LOADERS),
+    },
   },
   l2t1: {
     termId: 'l2t1',
@@ -89,6 +117,37 @@ export const TERM_REGISTRY: Readonly<Record<TermId, TermConfig>> = {
 };
 
 export const CURRENT_TERM_CONFIG: TermConfig = TERM_REGISTRY[ACTIVE_TERM_ID];
+
+export const ACTIVE_TERM_STORAGE_KEY = 'buet_eee_active_term_id';
+
+export function isSelectableTermId(value: unknown): value is TermId {
+  if (typeof value !== 'string') return false;
+  const candidate = TERM_REGISTRY[value as TermId];
+  return Boolean(candidate && candidate.isAvailable);
+}
+
+export function resolveInitialTermId(): TermId {
+  if (typeof window !== 'undefined') {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlTerm = params.get('term')?.trim().toLowerCase();
+      if (isSelectableTermId(urlTerm)) {
+        return urlTerm;
+      }
+    } catch {
+      // Ignore malformed search params
+    }
+    try {
+      const stored = window.localStorage.getItem(ACTIVE_TERM_STORAGE_KEY)?.trim().toLowerCase();
+      if (isSelectableTermId(stored)) {
+        return stored;
+      }
+    } catch {
+      // Ignore restricted storage access
+    }
+  }
+  return ACTIVE_TERM_ID;
+}
 
 export function formatCompactTermCode(shortCode: string): string {
   return shortCode.replace(/L-(\d+)\s*\/\/\s*T-(\d+)/i, 'L$1 · T$2');

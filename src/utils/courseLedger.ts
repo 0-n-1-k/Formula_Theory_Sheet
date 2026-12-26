@@ -83,16 +83,21 @@ export function groupVisibleSectionsByCourse<T extends GroupableSectionItem>(
     list.push(item);
   }
 
+  // Canonical L1-T1 courses first, then dynamic/future-semester courses in
+  // encounter order, with the GEN reference group always last.
   const orderedCodes: string[] = [];
   for (const canonical of CANONICAL_COURSE_ORDER) {
-    if (buckets.has(canonical)) {
+    if (canonical !== 'GEN' && buckets.has(canonical)) {
       orderedCodes.push(canonical);
     }
   }
   for (const extra of buckets.keys()) {
-    if (!orderedCodes.includes(extra)) {
+    if (extra !== 'GEN' && !orderedCodes.includes(extra)) {
       orderedCodes.push(extra);
     }
+  }
+  if (buckets.has('GEN')) {
+    orderedCodes.push('GEN');
   }
 
   return orderedCodes.map((course) => {

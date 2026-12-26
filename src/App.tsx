@@ -18,9 +18,14 @@ import {
   type TopicSectionRecord,
 } from './utils/contentParser';
 import {
-  CURRENT_TERM_CONFIG,
+  ACTIVE_TERM_ID,
+  ACTIVE_TERM_STORAGE_KEY,
+  TERM_REGISTRY,
   buildEffectiveCoursePills,
+  isSelectableTermId,
+  resolveInitialTermId,
   syncDocumentMetaForTerm,
+  type TermId,
 } from './termConfig';
 import {
   buildFormulaSearchIndex,
@@ -53,7 +58,15 @@ import {
   type TabMode,
 } from './utils/storageSafety';
 import {
+  EMPTY_TERM_CORPUS,
+  isLazyJsonTerm,
+  loadTermCorpus,
+  type LoadedTermCorpus,
+} from './utils/courseCorpus';
+import {
   PRACTICE_CATALOG,
+  getDefaultPracticeCourse,
+  getPracticeCourseCodes,
   getPracticeModulesForCourse,
 } from './utils/practiceCatalog';
 import { GlobalTooltip } from './components/GlobalTooltip';
@@ -94,27 +107,119 @@ const QUICK_SHORTCUTS = ['cif', 'divergence theorem', 'thevenin', 'mvt', 'shm', 
 const TOTAL_PRACTICE_MODULES = PRACTICE_CATALOG.reduce((acc, g) => acc + g.modules.length, 0);
 
 export default function App() {
+  const [activeTermId, setActiveTermId] = useState<TermId>(() => resolveInitialTermId());
+  const activeTermConfig = TERM_REGISTRY[activeTermId];
+
+  // Sync activeTermId when navigating browser history (?term=l1t2 <-> /)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handlePopState = () => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlTerm = params.get('term')?.trim().toLowerCase();
+        if (isSelectableTermId(urlTerm)) {
+          setActiveTermId(urlTerm);
+        } else {
+          setActiveTermId(ACTIVE_TERM_ID);
+        }
+      } catch {
+        // Ignore malformed search params
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Persist activeTermId so reloads return to the user's chosen semester
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      window.localStorage.setItem(ACTIVE_TERM_STORAGE_KEY, activeTermId);
+    } catch {
+      // Ignore storage failures in private mode
+    }
+  }, [activeTermId]);
+
+  // Terms that declare `corpus.kind === 'lazy-json'` (e.g. L1-T2) load per-course JSON on demand
+  // and never parse the bundled L1-T1 HTML corpus.
+  const lazyTerm = isLazyJsonTerm(activeTermConfig);
+  const [lazyCorpusState, setLazyCorpusState] = useState<{
+    termId: TermId | null;
+    loading: boolean;
+    corpus: LoadedTermCorpus;
+  }>(() => ({
+    termId: null,
+    loading: lazyTerm,
+    corpus: EMPTY_TERM_CORPUS,
+  }));
+
+  useEffect(() => {
+    if (!lazyTerm) return;
+    let cancelled = false;
+    setLazyCorpusState((prev) =>
+      prev.termId === activeTermId && !prev.loading
+        ? prev
+        : { termId: activeTermId, loading: true, corpus: EMPTY_TERM_CORPUS }
+    );
+    loadTermCorpus(activeTermConfig)
+      .then((corpus) => {
+        if (!cancelled) {
+          setLazyCorpusState({ termId: activeTermId, loading: false, corpus });
+        }
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        const reason = err instanceof Error ? err.message : String(err);
+        setLazyCorpusState({
+          termId: activeTermId,
+          loading: false,
+          corpus: { ...EMPTY_TERM_CORPUS, errors: [`Term data: ${reason}`] },
+        });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [lazyTerm, activeTermId, activeTermConfig]);
+
+  const lazyCorpusLoading =
+    lazyTerm && (lazyCorpusState.loading || lazyCorpusState.termId !== activeTermId);
+  const lazyCorpus =
+    lazyTerm && lazyCorpusState.termId === activeTermId
+      ? lazyCorpusState.corpus
+      : EMPTY_TERM_CORPUS;
+
   const fmParseResult = useMemo(
-    () => safeParseSectionGroup('Formulas (fmroot)', fmrootRawHtml, parseTopicSections),
-    []
+    () =>
+      lazyTerm
+        ? { sections: [] as TopicSectionRecord[], error: undefined }
+        : safeParseSectionGroup('Formulas (fmroot)', fmrootRawHtml, parseTopicSections),
+    [lazyTerm]
   );
   const thmParseResult = useMemo(
-    () => safeParseSectionGroup('Theorems (thmroot)', thmrootRawHtml, parseTopicSections),
-    []
+    () =>
+      lazyTerm
+        ? { sections: [] as TopicSectionRecord[], error: undefined }
+        : safeParseSectionGroup('Theorems (thmroot)', thmrootRawHtml, parseTopicSections),
+    [lazyTerm]
   );
+  // Shared General Math & Constants reference remains available across all terms unless overridden by term JSON.
   const genParseResult = useMemo(
     () => safeParseSectionGroup('General Math (gen)', genRawHtml, parseTopicSections),
     []
   );
-  const fmSections = fmParseResult.sections;
-  const thmSections = thmParseResult.sections;
-  const genSections = genParseResult.sections;
+  const fmSections = lazyTerm ? lazyCorpus.fm : fmParseResult.sections;
+  const thmSections = lazyTerm ? lazyCorpus.thm : thmParseResult.sections;
+  const genSections =
+    lazyTerm && lazyCorpus.gen.length > 0 ? lazyCorpus.gen : genParseResult.sections;
   const parseErrors = useMemo(
     () =>
-      [fmParseResult.error, thmParseResult.error, genParseResult.error].filter(
-        (err): err is string => Boolean(err)
-      ),
-    [fmParseResult.error, thmParseResult.error, genParseResult.error]
+      [
+        fmParseResult.error,
+        thmParseResult.error,
+        genParseResult.error,
+        ...lazyCorpus.errors,
+      ].filter((err): err is string => Boolean(err)),
+    [fmParseResult.error, thmParseResult.error, genParseResult.error, lazyCorpus.errors]
   );
   const allSections = useMemo(
     () => [...fmSections, ...thmSections, ...genSections],
@@ -171,14 +276,14 @@ export default function App() {
     return refs;
   }, [fmSections, thmSections, genSections]);
 
-  // Auto-detect course pills: combine CURRENT_TERM_CONFIG.courses with any data-c codes found in fmSections/thmSections
+  // Auto-detect course pills: combine activeTermConfig.courses with any data-c codes found in fmSections/thmSections
   const courseOptions = useMemo(() => {
     const discovered = new Set<string>();
     for (const sec of [...fmSections, ...thmSections]) {
       if (sec.course) discovered.add(sec.course);
     }
-    return buildEffectiveCoursePills(CURRENT_TERM_CONFIG, discovered);
-  }, [fmSections, thmSections]);
+    return buildEffectiveCoursePills(activeTermConfig, discovered);
+  }, [activeTermConfig, fmSections, thmSections]);
 
   const allowedCourseCodes = useMemo(
     () => courseOptions.map((c) => c.code),
@@ -319,6 +424,14 @@ export default function App() {
 
   const [toastMsg, setToastMsg] = useState<string>('');
   const toastTimerRef = useRef<number | null>(null);
+  const printTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+      if (printTimerRef.current !== null) window.clearTimeout(printTimerRef.current);
+    };
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -347,6 +460,7 @@ export default function App() {
     resetProgress,
     applyImportedJson,
   } = usePersistedAppState({
+    termId: activeTermId,
     allowedCourseCodes,
     showToast,
   });
@@ -379,7 +493,10 @@ export default function App() {
   const [highYieldOnly, setHighYieldOnly] = useState<boolean>(false);
   const selectedTopicTimerRef = useRef<number | null>(null);
   const deepLinkFlashTimerRef = useRef<number | null>(null);
-  const [selectedPracticeModuleId, setSelectedPracticeModuleId] = useState<string>('m159-complex');
+  const [selectedPracticeModuleId, setSelectedPracticeModuleId] = useState<string>(
+    () => getPracticeModulesForCourse(getDefaultPracticeCourse(activeTermConfig))[0]?.id ?? ''
+  );
+  const [resetNonce, setResetNonce] = useState<number>(0);
 
   const [openTopics, setOpenTopics] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
@@ -389,31 +506,44 @@ export default function App() {
     return initial;
   });
 
+  // Seed default open state whenever a newly selected or lazy-loaded term delivers sections.
+  useEffect(() => {
+    setOpenTopics((prev) => {
+      let changed = false;
+      const next = { ...prev };
+      for (const sec of [...fmSections, ...thmSections, ...genSections]) {
+        if (!(sec.id in next)) {
+          next[sec.id] = sec.course === 'GEN' ? false : sec.isOpenByDefault;
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, [fmSections, thmSections, genSections]);
+
   const toolsWrapRef = useRef<HTMLDivElement | null>(null);
   const termSwitcherWrapRef = useRef<HTMLDivElement | null>(null);
 
   const isGenSelected = persisted.course === 'GEN';
-  const activeCourseBadge = useMemo(
-    () =>
-      courseOptions.find((c) => c.code === persisted.course)?.badge || persisted.course,
+  const activeCourseOption = useMemo(
+    () => courseOptions.find((c) => c.code === persisted.course),
     [courseOptions, persisted.course]
   );
+  const activeCourseBadge = activeCourseOption?.badge || persisted.course;
 
   const practiceCourse = useMemo<Exclude<CourseCode, 'ALL' | 'GEN'>>(() => {
     if (
-      persisted.course === 'EEE' ||
-      persisted.course === 'M157' ||
-      persisted.course === 'M159' ||
-      persisted.course === 'PHY' ||
-      persisted.course === 'CSE'
+      persisted.course !== 'ALL' &&
+      persisted.course !== 'GEN' &&
+      getPracticeCourseCodes(activeTermConfig).includes(persisted.course)
     ) {
       return persisted.course;
     }
     const selectedMod = PRACTICE_CATALOG.flatMap((g) => g.modules).find(
       (m) => m.id === selectedPracticeModuleId
     );
-    return selectedMod?.course ?? 'EEE';
-  }, [persisted.course, selectedPracticeModuleId]);
+    return selectedMod?.course ?? getDefaultPracticeCourse(activeTermConfig);
+  }, [activeTermConfig, persisted.course, selectedPracticeModuleId]);
 
   const practiceModules = useMemo(
     () => getPracticeModulesForCourse(practiceCourse),
@@ -509,6 +639,7 @@ export default function App() {
     enterPdfFullscreen,
     exitPdfFullscreen,
   } = usePdfFullscreenHud({
+    activeTermConfig,
     activePracticeModule,
     fmSections,
     thmSections,
@@ -728,8 +859,8 @@ export default function App() {
   }, [hashTargetSections, pulseSelectedTopic, setPersisted, showToast]);
 
   useEffect(() => {
-    syncDocumentMetaForTerm(CURRENT_TERM_CONFIG);
-  }, []);
+    syncDocumentMetaForTerm(activeTermConfig);
+  }, [activeTermConfig]);
 
   // Per-course breakdown for the Bento Overview Command Deck (including ALL & GEN MATH)
   const courseMasteryBreakdown = useMemo(() => {
@@ -770,6 +901,19 @@ export default function App() {
       }
       const cards = allCourseCards.filter((card) => card.course === c.code);
       const total = cards.length;
+      if (total === 0 && lazyTerm && !lazyCorpusLoading) {
+        return {
+          code: c.code,
+          badge: c.badge,
+          displayLabel: c.code,
+          statLabel: 'SOON',
+          title: `${c.badge} (${c.label}) — course sheet coming soon`,
+          total: 0,
+          learned: 0,
+          pct: 0,
+          isReference: false,
+        };
+      }
       let learned = 0;
       for (const card of cards) {
         if (persisted.learned[card.id]) learned++;
@@ -787,7 +931,7 @@ export default function App() {
         isReference: false,
       };
     });
-  }, [courseOptions, fmCardsWithIndex, thmCardsWithIndex, genCardsWithIndex, persisted.learned]);
+  }, [courseOptions, fmCardsWithIndex, thmCardsWithIndex, genCardsWithIndex, persisted.learned, lazyTerm, lazyCorpusLoading]);
 
   const activeIndexedPool = useMemo(() => {
     if (isGenSelected) return genCardsWithIndex;
@@ -1096,6 +1240,15 @@ export default function App() {
   // Global keyboard shortcuts (F5, ?, /, Ctrl+K, Escape) and outside-click dismissal for header menus
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      // Tour, topic context menu and study modals own their keys; do not run global shortcuts under them.
+      const overlayActive = tourOpen || Boolean(topicContextMenu) || modalOpen;
+      if (overlayActive) {
+        if (e.key === 'Escape' && modalOpen && !tourOpen && !topicContextMenu) {
+          setModalOpen(false);
+        }
+        return;
+      }
+
       if (e.key === 'F5' && (isPdfFullscreen || persisted.tab === 'prac')) {
         e.preventDefault();
         e.stopPropagation();
@@ -1195,6 +1348,9 @@ export default function App() {
   }, [
     searchInput,
     shortcutsOpen,
+    tourOpen,
+    topicContextMenu,
+    modalOpen,
     isPdfFullscreen,
     persisted.tab,
     fsHudPointerTop,
@@ -1304,11 +1460,7 @@ export default function App() {
       }
       return collapsed;
     });
-    if (typeof document !== 'undefined') {
-      document.querySelectorAll<HTMLDetailsElement>('details.fmt, details.fmd').forEach((d) => {
-        d.open = false;
-      });
-    }
+    setResetNonce((n) => n + 1);
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1418,7 +1570,9 @@ export default function App() {
 
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
-          window.setTimeout(() => {
+          if (printTimerRef.current !== null) window.clearTimeout(printTimerRef.current);
+          printTimerRef.current = window.setTimeout(() => {
+            printTimerRef.current = null;
             window.print();
           }, 120);
         });
@@ -1537,16 +1691,14 @@ export default function App() {
   }, []);
 
   const handleToggleHighYield = useCallback(() => {
-    setHighYieldOnly((prev) => {
-      const next = !prev;
-      showToast(
-        next
-          ? 'SHOWING 5/5 HIGH-YIELD EXAM TOPICS ONLY'
-          : 'SHOWING ALL SYLLABUS TOPICS'
-      );
-      return next;
-    });
-  }, [showToast]);
+    const next = !highYieldOnly;
+    setHighYieldOnly(next);
+    showToast(
+      next
+        ? 'SHOWING 5/5 HIGH-YIELD EXAM TOPICS ONLY'
+        : 'SHOWING ALL SYLLABUS TOPICS'
+    );
+  }, [highYieldOnly, showToast]);
 
   const handleOpenCourseFormulas = useCallback(
     (course: CourseCode) => {
@@ -1572,7 +1724,71 @@ export default function App() {
     setPeekTopicId(null);
   }, [setHudCourseScope, setPeekTopicId]);
 
+  const handleSelectTerm = useCallback(
+    (nextTermId: TermId) => {
+      if (!isSelectableTermId(nextTermId) || nextTermId === activeTermId) return;
+      setActiveTermId(nextTermId);
+      setSearchInput('');
+      setSearchToggledTopics({});
+      setSelectedTopicId('');
+      setHighYieldOnly(false);
+      setThmFilter('all');
+      setToolsOpen(false);
+      setTermMenuOpen(false);
+      setPhoneTermOpen(false);
+      setModalOpen(false);
+      setSidebarOpen(false);
+      exitPdfFullscreen();
+      if (typeof window !== 'undefined') {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.delete('card');
+          url.hash = '';
+          if (nextTermId === ACTIVE_TERM_ID) {
+            url.searchParams.delete('term');
+          } else {
+            url.searchParams.set('term', nextTermId);
+          }
+          if (window.history?.pushState) {
+            window.history.pushState(null, '', url.pathname + url.search);
+          }
+        } catch {
+          // Ignore URL sync failures in restricted environments
+        }
+        if (typeof window.scrollTo === 'function') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+      showToast(`SWITCHED TO ${TERM_REGISTRY[nextTermId].compactCode}`);
+    },
+    [
+      activeTermId,
+      exitPdfFullscreen,
+      setModalOpen,
+      setSearchInput,
+      setSearchToggledTopics,
+      setSidebarOpen,
+      showToast,
+    ]
+  );
+
+  const isUpcomingCourseEmpty = useMemo(() => {
+    if (
+      lazyCorpusLoading ||
+      persisted.tab === 'prac' ||
+      persisted.course === 'ALL' ||
+      persisted.course === 'GEN'
+    ) {
+      return false;
+    }
+    const hasFmForCourse = fmSections.some((sec) => sec.course === persisted.course);
+    const hasThmForCourse = thmSections.some((sec) => sec.course === persisted.course);
+    return !hasFmForCourse && !hasThmForCourse;
+  }, [lazyCorpusLoading, persisted.tab, persisted.course, fmSections, thmSections]);
+
   const isZeroMatch =
+    !lazyCorpusLoading &&
+    !isUpcomingCourseEmpty &&
     (persisted.tab !== 'prac' || isGenSelected) &&
     filterSummary.visibleCards === 0 &&
     genMatchedCardsCount === 0;
@@ -1954,8 +2170,9 @@ export default function App() {
   ]);
 
   return (
-    <WorkspaceErrorBoundary fallbackLabel={CURRENT_TERM_CONFIG.brandTitle}>
+    <WorkspaceErrorBoundary fallbackLabel={activeTermConfig.brandTitle}>
       <CourseFilterBar
+        activeTermConfig={activeTermConfig}
         topChromeRef={topChromeRef}
         termSwitcherWrapRef={termSwitcherWrapRef}
         toolsWrapRef={toolsWrapRef}
@@ -1970,6 +2187,7 @@ export default function App() {
         onToggleSidebar={toggleNavDrawer}
         onToggleTermMenu={() => setTermMenuOpen((open) => !open)}
         onCloseTermMenu={() => setTermMenuOpen(false)}
+        onSelectTerm={handleSelectTerm}
         onBrandReset={handleBrandReset}
         onTabChange={handleTabChange}
         onToggleGoal={handleToggleGoal}
@@ -2032,6 +2250,7 @@ export default function App() {
         id="appLayout"
       >
         <AppSidebar
+          activeTermConfig={activeTermConfig}
           sidebarOpen={sidebarOpen}
           course={persisted.course}
           activeCourseBadge={activeCourseBadge}
@@ -2047,6 +2266,7 @@ export default function App() {
           onCloseSidebar={() => setSidebarOpen(false)}
           onTogglePhoneTerm={() => setPhoneTermOpen((prev) => !prev)}
           onClosePhoneTerm={() => setPhoneTermOpen(false)}
+          onSelectTerm={handleSelectTerm}
           onShowToast={showToast}
           onSelectTopic={handleSelectTopicFromNav}
           onOpenTopicContextMenu={handleOpenTopicContextMenu}
@@ -2079,6 +2299,34 @@ export default function App() {
               onToggleHideDetails={handleToggleHideDetails}
               onCollapseAllTopics={() => handleExpandCollapseAll(false)}
             />
+          ) : null}
+
+          {isUpcomingCourseEmpty ? (
+            <div className="search-empty-state" role="status" data-c={persisted.course}>
+              <div className="ntype-badge">
+                [:: {activeCourseBadge} // MODULE IN PROGRESS ::]
+              </div>
+              <p style={{ margin: 0, color: 'var(--text-primary)', fontSize: 'var(--fs-md)', fontWeight: 600 }}>
+                {activeCourseOption?.label
+                  ? `${activeCourseBadge} — ${activeCourseOption.label}`
+                  : activeCourseBadge}
+              </p>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--fs-base)', maxWidth: 480 }}>
+                Formula and theorem cards for this {activeTermConfig.compactCode} course have not been added yet. Available courses in this semester remain ready to browse.
+              </p>
+              <button
+                type="button"
+                className="sb-btn"
+                onClick={() => {
+                  setSearchInput('');
+                  setHighYieldOnly(false);
+                  setPersisted((prev) => ({ ...prev, course: 'ALL', status: 'all' }));
+                  setThmFilter('all');
+                }}
+              >
+                [VIEW AVAILABLE COURSES]
+              </button>
+            </div>
           ) : null}
 
           {isZeroMatch ? (
@@ -2117,6 +2365,7 @@ export default function App() {
           ) : null}
 
           <FormulaWorkspace
+            activeTermConfig={activeTermConfig}
             rootId="fmroot"
             fallbackLabel="Formula Workspace (#fmroot)"
             keyPrefix="fm-"
@@ -2134,6 +2383,7 @@ export default function App() {
             deepLinkFlashCardId={deepLinkFlashCardId}
             activeNavCardId={activeNavCardId}
             highlightTokens={activeHighlightTokensForTab}
+            resetNonce={resetNonce}
             onToggleTopic={handleToggleTopic}
             onOpenTopicContextMenu={handleOpenTopicContextMenu}
             onToggleStar={handleToggleStar}
@@ -2144,6 +2394,7 @@ export default function App() {
           />
 
           <FormulaWorkspace
+            activeTermConfig={activeTermConfig}
             rootId="thmroot"
             fallbackLabel="Theorem Workspace (#thmroot)"
             keyPrefix="thm-"
@@ -2161,6 +2412,7 @@ export default function App() {
             deepLinkFlashCardId={deepLinkFlashCardId}
             activeNavCardId={activeNavCardId}
             highlightTokens={activeHighlightTokensForTab}
+            resetNonce={resetNonce}
             onToggleTopic={handleToggleTopic}
             onOpenTopicContextMenu={handleOpenTopicContextMenu}
             onToggleStar={handleToggleStar}
@@ -2171,6 +2423,7 @@ export default function App() {
           />
 
           <PracticeWorkspace
+            activeTermConfig={activeTermConfig}
             hidden={persisted.tab !== 'prac' || isGenSelected}
             persisted={persisted}
             practiceCourse={practiceCourse}

@@ -1,5 +1,5 @@
 import type React from 'react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { TopicContextMenuState } from '../components/TopicContextMenu';
 import type { TopicSectionRecord } from '../utils/contentParser';
 import { getCourseLedgerMeta } from '../utils/courseLedger';
@@ -48,6 +48,22 @@ export function useTopicContextMenu({
 }: UseTopicContextMenuOptions) {
   const [topicContextMenu, setTopicContextMenu] = useState<TopicContextMenuState | null>(null);
   const [printOnlyTopicId, setPrintOnlyTopicId] = useState<string | null>(null);
+  const printTimerRef = useRef<number | null>(null);
+  const printFallbackTimerRef = useRef<number | null>(null);
+  const printCleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (printTimerRef.current !== null) window.clearTimeout(printTimerRef.current);
+      if (printFallbackTimerRef.current !== null) {
+        window.clearTimeout(printFallbackTimerRef.current);
+      }
+      if (printCleanupRef.current) {
+        window.removeEventListener('afterprint', printCleanupRef.current);
+        printCleanupRef.current = null;
+      }
+    };
+  }, []);
 
   const handleOpenTopicContextMenu = useCallback(
     (
@@ -264,15 +280,27 @@ export function useTopicContextMenu({
       const cleanup = () => {
         setPrintOnlyTopicId(null);
         window.removeEventListener('afterprint', cleanup);
+        if (printTimerRef.current !== null) {
+          window.clearTimeout(printTimerRef.current);
+          printTimerRef.current = null;
+        }
+        if (printFallbackTimerRef.current !== null) {
+          window.clearTimeout(printFallbackTimerRef.current);
+          printFallbackTimerRef.current = null;
+        }
+        if (printCleanupRef.current === cleanup) printCleanupRef.current = null;
       };
+      printCleanupRef.current?.();
+      printCleanupRef.current = cleanup;
       window.addEventListener('afterprint', cleanup);
 
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
-          window.setTimeout(() => {
+          printTimerRef.current = window.setTimeout(() => {
+            printTimerRef.current = null;
             window.print();
             // Fallback cleanup if browser suppresses afterprint event
-            window.setTimeout(cleanup, 1500);
+            printFallbackTimerRef.current = window.setTimeout(cleanup, 1500);
           }, 120);
         });
       });

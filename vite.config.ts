@@ -64,7 +64,13 @@ export default defineConfig(() => {
           globIgnores: ['**/*.wasm', '**/*.onnx', '**/ort-wasm*'],
           maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
           navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/404\.html$/, /^\/sitemap\./, /^\/robots\.txt$/],
+          navigateFallbackDenylist: [
+            /^\/404\.html$/,
+            /^\/sitemap\./,
+            /^\/robots\.txt$/,
+            /^\/google.*\.html$/,
+            /^\/creators\.txt$/,
+          ],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -98,9 +104,29 @@ export default defineConfig(() => {
         },
         devOptions: {
           enabled: true,
-          type: 'module',
+          type: 'classic',
+          suppressWarnings: true,
         },
       }),
+      {
+        name: 'pwa-dev-no-hmr-register',
+        apply: 'serve',
+        transformIndexHtml: {
+          order: 'post',
+          handler(html) {
+            return html.replace(
+              /<script\s+id="vite-plugin-pwa:register-dev-sw"[^>]*>[\s\S]*?<\/script>/,
+              `<script id="vite-plugin-pwa:register-dev-sw">
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/dev-sw.js?dev-sw', { scope: '/', type: 'classic' }).catch(function () {});
+  });
+}
+</script>`
+            );
+          },
+        },
+      },
     ],
     resolve: {
       alias: {

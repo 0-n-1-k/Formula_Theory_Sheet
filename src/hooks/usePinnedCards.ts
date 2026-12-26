@@ -35,6 +35,10 @@ export function usePinnedCards({
   } | null>(null);
 
   const topPinZIndexRef = useRef<number>(10010);
+  const pinnedCardsRef = useRef<FormulaCardRecord[]>(pinnedCards);
+  const pinnedLayoutsRef = useRef<Record<string, PinnedCardLayout>>(pinnedLayouts);
+  pinnedCardsRef.current = pinnedCards;
+  pinnedLayoutsRef.current = pinnedLayouts;
   const pinnedCardDomRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   const clampLayoutsForViewport = useCallback((vw: number, vh: number) => {
@@ -66,39 +70,39 @@ export function usePinnedCards({
         hasSteps: Boolean(card.steps && card.steps.length > 0),
         isWide: Boolean(cardLayoutMetaById.get(card.id)?.isWide),
       });
-      setPinnedCards((prev) => {
-        const without = prev.filter((c) => c.id !== card.id);
-        const nextList = [card, ...without].slice(0, 4);
-        setPinnedLayouts((prevLayouts) => {
-          if (prevLayouts[card.id]) {
-            topPinZIndexRef.current += 1;
-            return {
-              ...prevLayouts,
-              [card.id]: {
-                ...prevLayouts[card.id],
-                zIndex: topPinZIndexRef.current,
-              },
-            };
-          }
-          const idx = Object.keys(prevLayouts).length;
-          topPinZIndexRef.current += 1;
-          const initial = createInitialPinnedLayout(
-            idx,
-            window.innerWidth,
-            window.innerHeight,
-            topPinZIndexRef.current,
-            fittedSize
-          );
-          return {
-            ...prevLayouts,
-            [card.id]: initial,
-          };
-        });
-        return nextList;
+      const nextList = [
+        card,
+        ...pinnedCardsRef.current.filter((c) => c.id !== card.id),
+      ].slice(0, 4);
+      const keepIds = new Set(nextList.map((c) => c.id));
+      pinnedCardsRef.current = nextList;
+      topPinZIndexRef.current += 1;
+      const nextZ = topPinZIndexRef.current;
+      setPinnedCards(nextList);
+      setPinnedLayouts((prevLayouts) => {
+        // Prune layouts of cards evicted by the 4-card cap.
+        const pruned: Record<string, PinnedCardLayout> = {};
+        for (const id of Object.keys(prevLayouts)) {
+          if (keepIds.has(id)) pruned[id] = prevLayouts[id];
+        }
+        if (pruned[card.id]) {
+          pruned[card.id] = { ...pruned[card.id], zIndex: nextZ };
+          return pruned;
+        }
+        pruned[card.id] = createInitialPinnedLayout(
+          Object.keys(pruned).length,
+          window.innerWidth,
+          window.innerHeight,
+          nextZ,
+          fittedSize
+        );
+        return pruned;
       });
       setMinimizedPinnedIds((prev) => {
-        const next = { ...prev };
-        delete next[card.id];
+        const next: Record<string, boolean> = {};
+        for (const id of Object.keys(prev)) {
+          if (keepIds.has(id) && id !== card.id) next[id] = prev[id];
+        }
         return next;
       });
       onAfterPin?.();
@@ -137,46 +141,42 @@ export function usePinnedCards({
         hasSteps: Boolean(targetCard?.steps && targetCard.steps.length > 0),
         isWide: Boolean(cardLayoutMetaById.get(cardId)?.isWide),
       });
-      setPinnedLayouts((prev) => {
-        const cur =
-          prev[cardId] ??
-          createInitialPinnedLayout(0, window.innerWidth, window.innerHeight, 10010, fittedSize);
-        const currentMode = getPinnedCardSizeMode(
-          cur.width,
-          cur.height,
-          Boolean(minimizedPinnedIds[cardId])
-        );
-        const nextIsFormulaOnly = currentMode !== 'formula-only';
-        const targetW = nextIsFormulaOnly
-          ? PINNED_MIN_WIDTH
-          : Math.min(fittedSize.width, Math.max(PINNED_MIN_WIDTH, window.innerWidth - 32));
-        const targetH = nextIsFormulaOnly
-          ? PINNED_MIN_HEIGHT
-          : Math.min(fittedSize.height, Math.max(PINNED_MIN_HEIGHT, window.innerHeight - 100));
-        const clampedPos = clampPinnedCardPosition(
-          cur.x,
-          cur.y,
-          targetW,
-          targetH,
-          window.innerWidth,
-          window.innerHeight
-        );
-        topPinZIndexRef.current += 1;
-        setMinimizedPinnedIds((prevMin) => ({
-          ...prevMin,
-          [cardId]: nextIsFormulaOnly,
-        }));
-        return {
-          ...prev,
-          [cardId]: {
-            x: clampedPos.x,
-            y: clampedPos.y,
-            width: targetW,
-            height: targetH,
-            zIndex: topPinZIndexRef.current,
-          },
-        };
-      });
+      const cur =
+        pinnedLayoutsRef.current[cardId] ??
+        createInitialPinnedLayout(0, window.innerWidth, window.innerHeight, 10010, fittedSize);
+      const currentMode = getPinnedCardSizeMode(
+        cur.width,
+        cur.height,
+        Boolean(minimizedPinnedIds[cardId])
+      );
+      const nextIsFormulaOnly = currentMode !== 'formula-only';
+      const targetW = nextIsFormulaOnly
+        ? PINNED_MIN_WIDTH
+        : Math.min(fittedSize.width, Math.max(PINNED_MIN_WIDTH, window.innerWidth - 32));
+      const targetH = nextIsFormulaOnly
+        ? PINNED_MIN_HEIGHT
+        : Math.min(fittedSize.height, Math.max(PINNED_MIN_HEIGHT, window.innerHeight - 100));
+      const clampedPos = clampPinnedCardPosition(
+        cur.x,
+        cur.y,
+        targetW,
+        targetH,
+        window.innerWidth,
+        window.innerHeight
+      );
+      topPinZIndexRef.current += 1;
+      const nextLayout: PinnedCardLayout = {
+        x: clampedPos.x,
+        y: clampedPos.y,
+        width: targetW,
+        height: targetH,
+        zIndex: topPinZIndexRef.current,
+      };
+      setMinimizedPinnedIds((prevMin) => ({
+        ...prevMin,
+        [cardId]: nextIsFormulaOnly,
+      }));
+      setPinnedLayouts((prev) => ({ ...prev, [cardId]: nextLayout }));
     },
     [minimizedPinnedIds, pinnedCards, cardLayoutMetaById]
   );

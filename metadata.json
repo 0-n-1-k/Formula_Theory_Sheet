@@ -1,6 +1,1 @@
-{
-  "name": "BUET L-1/T-1 EEE — Formula & Theorem Sheet",
-  "description": "BUET L-1/T-1 EEE formula, theorem, and code reference sheet.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
+{"name":"Formula_Theory_Sheet","description":"BUET L-1/T-1 EEE formula, theorem, and code reference sheet.","requestFramePermissions":[],"majorCapabilities":["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]}

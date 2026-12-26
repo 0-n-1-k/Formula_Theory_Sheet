@@ -1364,6 +1364,37 @@ body[data-course="ALL"],
   --course-signal-border: rgba(48, 209, 88, 0.38);
 }
 
+/* L1-T2 course accents */
+[data-c="EEE105"], [data-course="EEE105"] {
+  --course-signal: #4cc9ff;
+  --course-signal-soft: rgba(76, 201, 255, 0.14);
+  --course-signal-border: rgba(76, 201, 255, 0.38);
+}
+
+[data-c="M257"], [data-course="M257"] {
+  --course-signal: #c08bff;
+  --course-signal-soft: rgba(192, 139, 255, 0.14);
+  --course-signal-border: rgba(192, 139, 255, 0.38);
+}
+
+[data-c="PHY165"], [data-course="PHY165"] {
+  --course-signal: #ffaa2b;
+  --course-signal-soft: rgba(255, 170, 43, 0.13);
+  --course-signal-border: rgba(255, 170, 43, 0.38);
+}
+
+[data-c="CHEM101"], [data-course="CHEM101"] {
+  --course-signal: #ff7a59;
+  --course-signal-soft: rgba(255, 122, 89, 0.13);
+  --course-signal-border: rgba(255, 122, 89, 0.38);
+}
+
+[data-c="HUM277"], [data-course="HUM277"] {
+  --course-signal: #e8c547;
+  --course-signal-soft: rgba(232, 197, 71, 0.13);
+  --course-signal-border: rgba(232, 197, 71, 0.38);
+}
+
 [data-c="GEN"], [data-course="GEN"] {
   --course-signal: #b0b0b8;
   --course-signal-soft: rgba(176, 176, 184, 0.12);

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { clearOnboardingTourSeen } from '../components/OnboardingTour';
+import type { TermId } from '../termConfig';
 import {
-  ACTIVE_STORAGE_KEY,
   DEFAULT_APP_STATE,
   MAX_CARD_NOTE_LENGTH,
+  getTermStorageKey,
   safeReadStorage,
   safeWriteStorage,
   sanitizePersistedState,
@@ -14,34 +15,77 @@ import {
 } from '../utils/storageSafety';
 
 export interface UsePersistedAppStateOptions {
+  termId: TermId;
   allowedCourseCodes: ReadonlyArray<string>;
   showToast: (msg: string) => void;
 }
 
 export function usePersistedAppState({
+  termId,
   allowedCourseCodes,
   showToast,
 }: UsePersistedAppStateOptions) {
+  const storageKey = getTermStorageKey(termId);
+
   const [persisted, setPersisted] = useState<PersistedAppState>(() =>
     safeReadStorage(
-      ACTIVE_STORAGE_KEY,
+      storageKey,
       DEFAULT_APP_STATE,
       undefined,
       allowedCourseCodes
     )
   );
 
+  const persistedRef = useRef<PersistedAppState>(persisted);
+  persistedRef.current = persisted;
+  const loadedStorageKeyRef = useRef<string>(storageKey);
+  const loadedAllowedCoursesRef = useRef<ReadonlyArray<string>>(allowedCourseCodes);
+  const writeTimerRef = useRef<number | null>(null);
   const storageWarnedRef = useRef<boolean>(false);
   const suppressNextStorageWriteRef = useRef<boolean>(false);
 
+  // When switching semesters at runtime, flush pending progress to the previous
+  // term's key and load the newly selected term's isolated storage cleanly.
   useEffect(() => {
+    if (loadedStorageKeyRef.current === storageKey) {
+      loadedAllowedCoursesRef.current = allowedCourseCodes;
+      return;
+    }
+    if (writeTimerRef.current !== null) {
+      window.clearTimeout(writeTimerRef.current);
+      writeTimerRef.current = null;
+      safeWriteStorage(
+        loadedStorageKeyRef.current,
+        persistedRef.current,
+        undefined,
+        loadedAllowedCoursesRef.current
+      );
+    }
+    loadedStorageKeyRef.current = storageKey;
+    loadedAllowedCoursesRef.current = allowedCourseCodes;
+    suppressNextStorageWriteRef.current = true;
+    setPersisted(
+      safeReadStorage(
+        storageKey,
+        DEFAULT_APP_STATE,
+        undefined,
+        allowedCourseCodes
+      )
+    );
+  }, [storageKey, allowedCourseCodes]);
+
+  useEffect(() => {
+    if (loadedStorageKeyRef.current !== storageKey) {
+      return;
+    }
     if (suppressNextStorageWriteRef.current) {
       suppressNextStorageWriteRef.current = false;
       return;
     }
     const timer = window.setTimeout(() => {
+      writeTimerRef.current = null;
       const saved = safeWriteStorage(
-        ACTIVE_STORAGE_KEY,
+        storageKey,
         persisted,
         undefined,
         allowedCourseCodes
@@ -51,14 +95,20 @@ export function usePersistedAppState({
         showToast('STORAGE FULL OR PRIVATE MODE — PROGRESS NOT SAVED');
       }
     }, 250);
-    return () => window.clearTimeout(timer);
-  }, [persisted, allowedCourseCodes, showToast]);
+    writeTimerRef.current = timer;
+    return () => {
+      window.clearTimeout(timer);
+      if (writeTimerRef.current === timer) {
+        writeTimerRef.current = null;
+      }
+    };
+  }, [storageKey, persisted, allowedCourseCodes, showToast]);
 
   // Multi-tab progress sync via storage event
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const handleStorageSync = (e: StorageEvent) => {
-      if (e.key !== ACTIVE_STORAGE_KEY || !e.newValue) return;
+      if (e.key !== storageKey || !e.newValue) return;
       try {
         const parsed = JSON.parse(e.newValue);
         const incoming = sanitizePersistedState(
@@ -81,7 +131,7 @@ export function usePersistedAppState({
     };
     window.addEventListener('storage', handleStorageSync);
     return () => window.removeEventListener('storage', handleStorageSync);
-  }, [allowedCourseCodes]);
+  }, [storageKey, allowedCourseCodes]);
 
   // Sync body classes for Self-Test, Hide Details, and Single-Column Layout
   useEffect(() => {
@@ -165,36 +215,21 @@ export function usePersistedAppState({
   );
 
   const handleToggleSelfTest = useCallback(() => {
-    setPersisted((prev) => {
-      const next = !prev.selfTest;
-      if (typeof document !== 'undefined') {
-        document.body.classList.toggle('self-test', next);
-      }
-      showToast(next ? 'SELF-TEST BLUR ENABLED' : 'SELF-TEST BLUR DISABLED');
-      return { ...prev, selfTest: next };
-    });
+    const next = !persistedRef.current.selfTest;
+    setPersisted((prev) => ({ ...prev, selfTest: next }));
+    showToast(next ? 'SELF-TEST BLUR ENABLED' : 'SELF-TEST BLUR DISABLED');
   }, [showToast]);
 
   const handleToggleHideDetails = useCallback(() => {
-    setPersisted((prev) => {
-      const next = !prev.hideDetails;
-      if (typeof document !== 'undefined') {
-        document.body.classList.toggle('hide-details', next);
-      }
-      showToast(next ? 'DETAILS HIDDEN' : 'DETAILS VISIBLE');
-      return { ...prev, hideDetails: next };
-    });
+    const next = !persistedRef.current.hideDetails;
+    setPersisted((prev) => ({ ...prev, hideDetails: next }));
+    showToast(next ? 'DETAILS HIDDEN' : 'DETAILS VISIBLE');
   }, [showToast]);
 
   const handleToggleSingleCol = useCallback(() => {
-    setPersisted((prev) => {
-      const next = !prev.singleCol;
-      if (typeof document !== 'undefined') {
-        document.body.classList.toggle('single-col', next);
-      }
-      showToast(next ? 'SINGLE-COLUMN VIEW' : 'MULTI-COLUMN GRID VIEW');
-      return { ...prev, singleCol: next };
-    });
+    const next = !persistedRef.current.singleCol;
+    setPersisted((prev) => ({ ...prev, singleCol: next }));
+    showToast(next ? 'SINGLE-COLUMN VIEW' : 'MULTI-COLUMN GRID VIEW');
   }, [showToast]);
 
   const resetProgress = useCallback(

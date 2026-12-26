@@ -1,9 +1,11 @@
 import React, { memo } from 'react';
+import type { TermConfig } from '../termConfig';
 import type { TopicSectionRecord } from '../utils/contentParser';
 import type { FormulaCardRecord } from '../utils/formulaSearch';
 import { highlightCppCodeToHtml } from '../utils/mathParser';
 import {
   PRACTICE_CATALOG,
+  getPracticeCourseCodes,
   type PracticeSubModule,
 } from '../utils/practiceCatalog';
 import {
@@ -22,6 +24,7 @@ import { KatexMathBlock } from './math/KatexMathBlock';
 import { SecondaryMathText } from './math/SecondaryMathText';
 
 export interface PracticeWorkspaceProps {
+  activeTermConfig: TermConfig;
   hidden: boolean;
   persisted: PersistedAppState;
   practiceCourse: Exclude<CourseCode, 'ALL' | 'GEN'>;
@@ -97,6 +100,7 @@ export interface PracticeWorkspaceProps {
 }
 
 export const PracticeWorkspace = memo(function PracticeWorkspace({
+  activeTermConfig,
   hidden,
   persisted,
   practiceCourse,
@@ -179,7 +183,7 @@ export const PracticeWorkspace = memo(function PracticeWorkspace({
             role="tablist"
             aria-label="Practice Course Tabs"
           >
-            {(['EEE', 'M157', 'M159', 'PHY', 'CSE'] as const).map((courseCode) => {
+            {getPracticeCourseCodes(activeTermConfig).map((courseCode) => {
               const group = PRACTICE_CATALOG.find((g) => g.course === courseCode);
               if (!group) return null;
               const isCourseActive = practiceCourse === group.course;

@@ -1,8 +1,9 @@
 import React, { memo } from 'react';
 import {
-  CURRENT_TERM_CONFIG,
   TERM_REGISTRY,
   formatCompactTermCode,
+  type TermConfig,
+  type TermId,
 } from '../termConfig';
 import type { TopicSectionRecord } from '../utils/contentParser';
 import { PRACTICE_CATALOG, type PracticeSubModule } from '../utils/practiceCatalog';
@@ -21,6 +22,7 @@ export interface SidebarNavGroup {
 }
 
 export interface AppSidebarProps {
+  activeTermConfig: TermConfig;
   sidebarOpen: boolean;
   course: CourseCode;
   activeCourseBadge: string;
@@ -36,6 +38,7 @@ export interface AppSidebarProps {
   onCloseSidebar: () => void;
   onTogglePhoneTerm: () => void;
   onClosePhoneTerm: () => void;
+  onSelectTerm: (termId: TermId) => void;
   onShowToast: (msg: string) => void;
   onSelectTopic: (targetId: string, href: string) => void;
   onOpenTopicContextMenu: (
@@ -49,6 +52,7 @@ export interface AppSidebarProps {
 }
 
 export const AppSidebar = memo(function AppSidebar({
+  activeTermConfig,
   sidebarOpen,
   course,
   activeCourseBadge,
@@ -64,6 +68,7 @@ export const AppSidebar = memo(function AppSidebar({
   onCloseSidebar,
   onTogglePhoneTerm,
   onClosePhoneTerm,
+  onSelectTerm,
   onShowToast,
   onSelectTopic,
   onOpenTopicContextMenu,
@@ -199,7 +204,7 @@ export const AppSidebar = memo(function AppSidebar({
             onClick={onTogglePhoneTerm}
           >
             <span className="term-switcher-code">
-              {formatCompactTermCode(CURRENT_TERM_CONFIG.shortCode)}
+              {formatCompactTermCode(activeTermConfig.shortCode)}
             </span>
             <svg
               className="term-switcher-chevron"
@@ -225,11 +230,12 @@ export const AppSidebar = memo(function AppSidebar({
             <div className="term-switcher-header">
               <span className="term-switcher-eyebrow">SEMESTERS</span>
               <span className="term-switcher-current">
-                {formatCompactTermCode(CURRENT_TERM_CONFIG.shortCode)}
+                {formatCompactTermCode(activeTermConfig.shortCode)}
               </span>
             </div>
             {Object.values(TERM_REGISTRY).map((termItem) => {
-              const isCurrentTerm = termItem.termId === CURRENT_TERM_CONFIG.termId;
+              const isCurrentTerm = termItem.termId === activeTermConfig.termId;
+              const isSelectable = Boolean(termItem.isAvailable);
               const hasDeployedUrl = Boolean(termItem.deployedUrl);
               const compactCode = formatCompactTermCode(termItem.shortCode);
               const summaryText = termItem.archiveLabel.replace(
@@ -238,7 +244,7 @@ export const AppSidebar = memo(function AppSidebar({
               );
               const rowStateCls = isCurrentTerm
                 ? ' is-active'
-                : hasDeployedUrl
+                : isSelectable || hasDeployedUrl
                 ? ' is-open'
                 : ' is-soon';
 
@@ -252,6 +258,8 @@ export const AppSidebar = memo(function AppSidebar({
                     onClosePhoneTerm();
                     if (isCurrentTerm) {
                       onShowToast(`${compactCode} is already active`);
+                    } else if (isSelectable) {
+                      onSelectTerm(termItem.termId);
                     } else if (termItem.deployedUrl) {
                       window.location.href = termItem.deployedUrl;
                     } else {
@@ -268,6 +276,8 @@ export const AppSidebar = memo(function AppSidebar({
                       <span className="term-switcher-dot" aria-hidden="true" />
                       <span>Active</span>
                     </span>
+                  ) : isSelectable ? (
+                    <span className="term-switcher-pill is-open">Switch</span>
                   ) : hasDeployedUrl ? (
                     <span className="term-switcher-pill is-open">Open</span>
                   ) : (

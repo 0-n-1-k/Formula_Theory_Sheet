@@ -70,6 +70,7 @@ export interface TopicSectionAccordionProps {
   deepLinkFlashCardId?: string;
   activeNavCardId?: string;
   highlightTokens?: readonly string[];
+  resetNonce?: number;
   onToggleTopic: (topicId: string) => void;
   onOpenTopicContextMenu?: (
     section: TopicSectionRecord,
@@ -103,6 +104,7 @@ export const TopicSectionAccordion = memo(function TopicSectionAccordion({
   deepLinkFlashCardId,
   activeNavCardId,
   highlightTokens,
+  resetNonce = 0,
   onToggleTopic,
   onOpenTopicContextMenu,
   onToggleStar,
@@ -298,6 +300,7 @@ export const TopicSectionAccordion = memo(function TopicSectionAccordion({
                 onSaveNote={onSaveNote}
                 onCopyDeepLink={onCopyDeepLink}
                 highlightTokens={highlightTokens}
+                resetNonce={resetNonce}
               />
             );
           })}

@@ -71,3 +71,18 @@ test('getCourseLedgerMeta provides fallback for future term courses', () => {
   assert.equal(meta.displayCode, 'EEE201');
   assert.equal(meta.isReference, false);
 });
+
+test('groupVisibleSectionsByCourse places GEN after dynamic future-semester courses', () => {
+  const input = [
+    makeItem('gen-1', 'GEN', [false]),
+    makeItem('hum-1', 'HUM', [false]),
+    makeItem('eee105-1', 'EEE105', [true]),
+    makeItem('m257-1', 'M257', [false]),
+  ];
+
+  const groups = groupVisibleSectionsByCourse(input);
+  assert.deepEqual(
+    groups.map((g) => g.course),
+    ['HUM', 'EEE105', 'M257', 'GEN']
+  );
+});

@@ -105,19 +105,23 @@ export const DoomsdayToggleButton = memo(function DoomsdayToggleButton({
 
 export const DoomsdayDrawerClock = memo(function DoomsdayDrawerClock({
   examDate,
+  goalOpen = true,
 }: {
   examDate: string;
+  goalOpen?: boolean;
 }) {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
   useEffect(() => {
+    if (!goalOpen || !examDate) return;
+    setNowMs(Date.now());
     const id = window.setInterval(() => {
       if (!document.hidden) {
         setNowMs(Date.now());
       }
     }, 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [goalOpen, examDate]);
 
   const parts = formatDoomsdayParts(examDate, nowMs);
   if (!parts) {

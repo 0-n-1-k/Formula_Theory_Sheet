@@ -125,16 +125,9 @@
     <code class="path" id="badPath">/404</code>
     <div class="actions">
       <a class="primary" href="/">[RETURN TO FORMULAS]</a>
-      <button class="secondary" type="button" onclick="if (history.length > 1) { history.back(); } else { location.href = '/'; }">[GO BACK]</button>
+      <a class="secondary" id="goBack" href="/">[GO BACK]</a>
     </div>
   </main>
-  <script>
-    (function () {
-      var el = document.getElementById('badPath');
-      if (el) {
-        el.textContent = location.pathname + location.search + location.hash;
-      }
-    })();
-  </script>
+  <script src="/404.js"></script>
 </body>
 </html>
