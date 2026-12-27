@@ -1,12 +1,10 @@
-import React, { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { FormulaCardRecord } from '../utils/formulaSearch';
-import { highlightCppCodeToHtml } from '../utils/mathParser';
 import { extractValidExamTag } from '../utils/titleCleaner';
 import { buildReportTypoUrl } from '../utils/activeRecall';
 import { MAX_CARD_NOTE_LENGTH } from '../utils/storageSafety';
-import { formatReadableLists } from '../utils/formatReadableLists';
-import { normalizeCardPresentation, type CardVariant } from '../utils/theoremCardModel';
-import { KatexMathBlock } from './math/KatexMathBlock';
+import { isTheoremCard, type CardVariant } from '../utils/theoremCardModel';
+import { CardContentBody } from './CardContentBody';
 import { SecondaryMathText } from './math/SecondaryMathText';
 
 /**
@@ -92,104 +90,6 @@ export function splitCardTitleAndMeta(rawTitle: string): {
   return { mainTitle: rawTitle, metaTag: null };
 }
 
-function textMatchesHighlightTokens(
-  text: string | undefined,
-  tokens: readonly string[] | undefined
-): boolean {
-  if (!text || !tokens || tokens.length === 0) return false;
-  const lower = text.toLowerCase();
-  return tokens.some((tok) => tok.length > 0 && lower.includes(tok.toLowerCase()));
-}
-
-interface ClampedSpecPodProps {
-  podClassName: string;
-  contentClassName: string;
-  label: string;
-  content: string;
-  highlightTokens?: readonly string[];
-  resetNonce: number;
-  disableClamp?: boolean;
-}
-
-const ClampedSpecPod = memo(function ClampedSpecPod({
-  podClassName,
-  contentClassName,
-  label,
-  content,
-  highlightTokens,
-  resetNonce,
-  disableClamp = false,
-}: ClampedSpecPodProps) {
-  const contentId = useId();
-  const [isExpanded, setIsExpanded] = useState<boolean>(false);
-  const [isOverflowing, setIsOverflowing] = useState<boolean>(false);
-  const contentRef = useRef<HTMLDivElement | null>(null);
-  const lastResetRef = useRef<number>(resetNonce);
-
-  const forceExpanded = useMemo(
-    () => disableClamp || textMatchesHighlightTokens(content, highlightTokens),
-    [disableClamp, content, highlightTokens]
-  );
-  const effectiveExpanded = isExpanded || forceExpanded;
-
-  useEffect(() => {
-    if (lastResetRef.current === resetNonce) return;
-    lastResetRef.current = resetNonce;
-    setIsExpanded(false);
-  }, [resetNonce]);
-
-  useLayoutEffect(() => {
-    const el = contentRef.current;
-    if (!el || effectiveExpanded) return;
-
-    const measure = () => {
-      setIsOverflowing(el.scrollHeight > el.clientHeight + 2);
-    };
-
-    measure();
-    if (typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [content, effectiveExpanded]);
-
-  return (
-    <div className={`fm-spec-pod ${podClassName}`}>
-      <span className="fm-spec-label">{label}</span>
-      <div
-        id={contentId}
-        ref={contentRef}
-        className={`fm-spec-content${!effectiveExpanded ? ' is-clamped' : ''}`}
-      >
-        <SecondaryMathText
-          className={contentClassName}
-          content={content}
-          highlightTokens={highlightTokens}
-        />
-      </div>
-      {!forceExpanded && (isOverflowing || isExpanded) ? (
-        <button
-          type="button"
-          className="fm-spec-more-btn"
-          aria-expanded={isExpanded}
-          aria-controls={contentId}
-          aria-label={
-            isExpanded
-              ? `Show less ${label.toLowerCase()}`
-              : `Show more ${label.toLowerCase()}`
-          }
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsExpanded((prev) => !prev);
-          }}
-        >
-          {isExpanded ? 'Less' : 'More'}
-        </button>
-      ) : null}
-    </div>
-  );
-});
-
 export interface FormulaCardViewProps {
   card: FormulaCardRecord;
   cardIndex?: number;
@@ -255,12 +155,7 @@ export const FormulaCardView = memo(function FormulaCardView({
   onOpenFocus,
   resetNonce = 0,
 }: FormulaCardViewProps) {
-  const cardUid = useId();
   const [isRevealed, setIsRevealed] = useState<boolean>(false);
-  const [statementRevealed, setStatementRevealed] = useState<boolean>(false);
-  const [formulaRevealed, setFormulaRevealed] = useState<boolean>(false);
-  const [cardNoteOpen, setCardNoteOpen] = useState<boolean>(false);
-  const [stepsOpen, setStepsOpen] = useState<boolean>(false);
   const [noteOpen, setNoteOpen] = useState<boolean>(false);
   const [noteEditing, setNoteEditing] = useState<boolean>(false);
   const [noteDraft, setNoteDraft] = useState<string>(noteText);
@@ -270,29 +165,7 @@ export const FormulaCardView = memo(function FormulaCardView({
   const hasHighlight = Boolean(highlightTokens && highlightTokens.length > 0);
   const activeHighlightTokens = hasHighlight ? highlightTokens : undefined;
   const hasNote = Boolean(noteText && noteText.trim().length > 0);
-  const hasCardNote = !hideContext && Boolean(card.note);
-  const hasSteps = Boolean(card.steps && card.steps.length > 0);
-
-  const noteHasMatch = useMemo(
-    () => hasCardNote && textMatchesHighlightTokens(card.note, activeHighlightTokens),
-    [hasCardNote, card.note, activeHighlightTokens]
-  );
-  const stepsHasMatch = useMemo(
-    () =>
-      hasSteps &&
-      Boolean(
-        card.steps?.some((step) => textMatchesHighlightTokens(step, activeHighlightTokens)) ||
-          textMatchesHighlightTokens(card.stepsSummary, activeHighlightTokens)
-      ),
-    [hasSteps, card.steps, card.stepsSummary, activeHighlightTokens]
-  );
-  const effectiveCardNoteOpen = cardNoteOpen || noteHasMatch;
-  const effectiveStepsOpen = stepsOpen || stepsHasMatch;
-
-  const presentation = useMemo(
-    () => normalizeCardPresentation(card, cardVariant),
-    [card, cardVariant]
-  );
+  const isTheorem = useMemo(() => isTheoremCard(card, cardVariant), [card, cardVariant]);
 
   useEffect(() => {
     setNoteDraft(noteText);
@@ -302,12 +175,8 @@ export const FormulaCardView = memo(function FormulaCardView({
   useEffect(() => {
     if (lastResetNonceRef.current === resetNonce) return;
     lastResetNonceRef.current = resetNonce;
-    setCardNoteOpen(false);
-    setStepsOpen(false);
     setNoteOpen(false);
     setNoteEditing(false);
-    setStatementRevealed(false);
-    setFormulaRevealed(false);
   }, [resetNonce]);
 
   useEffect(() => {
@@ -340,37 +209,8 @@ export const FormulaCardView = memo(function FormulaCardView({
   useEffect(() => {
     if (!selfTest) {
       setIsRevealed(false);
-      setStatementRevealed(false);
-      setFormulaRevealed(false);
     }
   }, [selfTest]);
-
-  const htmlMultiColClass = useMemo(() => {
-    if (!isWide || !card.htmlContent) {
-      return 'fmhtml';
-    }
-    const len = card.htmlContent.length;
-    const liCount = (card.htmlContent.match(/<li[\s>]/gi) || []).length;
-    const pCount = (card.htmlContent.match(/<p[\s>]/gi) || []).length;
-    const tblCount = (card.htmlContent.match(/<table[\s>]/gi) || []).length;
-    const trCount = (card.htmlContent.match(/<tr[\s>]/gi) || []).length;
-    const brCount = (card.htmlContent.match(/<br\s*\/?>/gi) || []).length;
-
-    const shouldMultiCol =
-      liCount >= 6 ||
-      tblCount >= 2 ||
-      (tblCount >= 1 && trCount >= 12) ||
-      pCount >= 3 ||
-      (len >= 1800 && brCount >= 5);
-
-    if (!shouldMultiCol) {
-      return 'fmhtml';
-    }
-    if (liCount >= 14 || (tblCount === 0 && len >= 2200)) {
-      return 'fmhtml fmhtml-cols fmhtml-cols-3';
-    }
-    return 'fmhtml fmhtml-cols';
-  }, [isWide, card.htmlContent]);
 
   const isSelfTestActive =
     !isFocusMode &&
@@ -399,27 +239,14 @@ export const FormulaCardView = memo(function FormulaCardView({
         return;
       }
 
-      onOpenFocus(card, presentation.isTheorem ? 'theorem' : 'formula');
+      onOpenFocus(card, isTheorem ? 'theorem' : 'formula');
     },
-    [isSelfTestActive, isFocusMode, onOpenFocus, card, presentation.isTheorem]
-  );
-
-  const formattedStatementContent = useMemo(
-    () =>
-      presentation.statementContent && isFocusMode
-        ? formatReadableLists(presentation.statementContent)
-        : presentation.statementContent,
-    [presentation.statementContent, isFocusMode]
-  );
-
-  const formattedCardNote = useMemo(
-    () => (card.note && isFocusMode ? formatReadableLists(card.note) : card.note),
-    [card.note, isFocusMode]
+    [isSelfTestActive, isFocusMode, onOpenFocus, card, isTheorem]
   );
 
   return (
     <div
-      className={`fmi ${typeCls}${presentation.isTheorem ? ' is-theorem' : ''}${isFocusMode ? ' is-focus-mode' : ''}${!isFocusMode && onOpenFocus && !isSelfTestActive ? ' is-focusable' : ''}${isWide ? ' is-wide' : ''}${isStarred ? ' starred' : ''}${isLearned ? ' learned' : ''}${isRevealed ? ' revealed' : ''}${isHidden ? ' hidden' : ''}${isDeepLinkFlash ? ' deep-link-flash' : ''}${isKeyboardActive ? ' kb-active' : ''}`}
+      className={`fmi ${typeCls}${isTheorem ? ' is-theorem' : ''}${isFocusMode ? ' is-focus-mode' : ''}${!isFocusMode && onOpenFocus && !isSelfTestActive ? ' is-focusable' : ''}${isWide ? ' is-wide' : ''}${isStarred ? ' starred' : ''}${isLearned ? ' learned' : ''}${isRevealed ? ' revealed' : ''}${isHidden ? ' hidden' : ''}${isDeepLinkFlash ? ' deep-link-flash' : ''}${isKeyboardActive ? ' kb-active' : ''}`}
       data-k={card.id}
       data-s={card.keywords}
       hidden={isHidden}
@@ -646,386 +473,145 @@ export const FormulaCardView = memo(function FormulaCardView({
         </h3>
       </div>
       <div className="fmbody">
-        {formattedStatementContent ? (
-          <div
-            className={`fm-statement${statementRevealed || isRevealed ? ' is-revealed' : ''}`}
-            role={isSelfTestActive ? 'button' : undefined}
-            tabIndex={isSelfTestActive ? 0 : undefined}
-            aria-label={
-              isSelfTestActive
-                ? statementRevealed || isRevealed
-                  ? `Hide statement for ${card.title}`
-                  : `Reveal statement for ${card.title}`
-                : undefined
-            }
-            onClick={(e) => {
-              if (!isSelfTestActive) return;
-              e.stopPropagation();
-              setStatementRevealed((prev) => !prev);
-            }}
-            onKeyDown={(e) => {
-              if (!isSelfTestActive) return;
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                e.stopPropagation();
-                setStatementRevealed((prev) => !prev);
-              }
-            }}
-          >
-            {presentation.statementEyebrow ? (
-              <span className="fm-statement-eyebrow">{presentation.statementEyebrow}</span>
-            ) : null}
-            {presentation.statementLeadIn ? (
-              <div className="fm-statement-text">
-                <span className="fm-statement-lead">{presentation.statementLeadIn} </span>
-                <SecondaryMathText
-                  as="span"
-                  className="fm-statement-inline"
-                  content={formattedStatementContent}
-                  highlightTokens={activeHighlightTokens}
-                />
-              </div>
-            ) : (
-              <SecondaryMathText
-                className={`fm-statement-text ${htmlMultiColClass}`}
-                content={formattedStatementContent}
-                highlightTokens={activeHighlightTokens}
-              />
-            )}
-          </div>
-        ) : null}
-        {presentation.formulaHtmlContent ? (
-          <div
-            className={`fm-math-stage${formulaRevealed || isRevealed ? ' is-revealed' : ''}`}
-            role={isSelfTestActive ? 'button' : undefined}
-            tabIndex={isSelfTestActive ? 0 : undefined}
-            onClick={(e) => {
-              if (!isSelfTestActive) return;
-              e.stopPropagation();
-              setFormulaRevealed((prev) => !prev);
-            }}
-            onKeyDown={(e) => {
-              if (!isSelfTestActive) return;
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                e.stopPropagation();
-                setFormulaRevealed((prev) => !prev);
-              }
-            }}
-          >
-            <SecondaryMathText
-              className={htmlMultiColClass}
-              content={presentation.formulaHtmlContent}
-              highlightTokens={activeHighlightTokens}
-            />
-          </div>
-        ) : null}
-        {card.rawLatex ? (
-          <div
-            className={`fm-math-stage${formulaRevealed || isRevealed ? ' is-revealed' : ''}`}
-            role={isSelfTestActive ? 'button' : undefined}
-            tabIndex={isSelfTestActive ? 0 : undefined}
-            aria-label={
-              isSelfTestActive
-                ? formulaRevealed || isRevealed
-                  ? `Hide equation for ${card.title}`
-                  : `Reveal equation for ${card.title}`
-                : undefined
-            }
-            onClick={(e) => {
-              if (!isSelfTestActive) return;
-              e.stopPropagation();
-              setFormulaRevealed((prev) => !prev);
-            }}
-            onKeyDown={(e) => {
-              if (!isSelfTestActive) return;
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                e.stopPropagation();
-                setFormulaRevealed((prev) => !prev);
-              }
-            }}
-          >
-            <KatexMathBlock
-              latex={card.rawLatex}
-              displayMode={card.fmmDisplayMode ?? true}
-              highlightTokens={activeHighlightTokens}
-            />
-          </div>
-        ) : null}
-        {card.codeContent ? (
-          <div
-            className={`fm-math-stage${formulaRevealed || isRevealed ? ' is-revealed' : ''}`}
-            role={isSelfTestActive ? 'button' : undefined}
-            tabIndex={isSelfTestActive ? 0 : undefined}
-            onClick={(e) => {
-              if (!isSelfTestActive) return;
-              e.stopPropagation();
-              setFormulaRevealed((prev) => !prev);
-            }}
-            onKeyDown={(e) => {
-              if (!isSelfTestActive) return;
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                e.stopPropagation();
-                setFormulaRevealed((prev) => !prev);
-              }
-            }}
-          >
-            <pre className="fmcode">
-              <code
-                dangerouslySetInnerHTML={{
-                  __html: highlightCppCodeToHtml(card.codeContent, activeHighlightTokens),
-                }}
-              />
-            </pre>
-          </div>
-        ) : null}
-        {onSaveNote || hasNote ? (
-          <div
-            className={`fm-note-collapse${noteOpen ? ' is-open' : ''}`}
-            aria-hidden={!noteOpen}
-            inert={!noteOpen}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="fm-note-collapse-inner">
-              <div className="fm-note-panel">
-                {noteEditing && onSaveNote ? (
-                  <>
-                    <div className="fm-note-editor-head">
-                      <span className="fm-personal-note-label">PERSONAL MARGIN NOTE</span>
-                      <span className="fm-note-char-count">
-                        {noteDraft.length}/{MAX_CARD_NOTE_LENGTH}
-                      </span>
-                    </div>
-                    <textarea
-                      ref={noteTextareaRef}
-                      className="fm-note-textarea"
-                      rows={3}
-                      maxLength={MAX_CARD_NOTE_LENGTH}
-                      placeholder="Jot down professor hints, sign-convention traps, or a quick mnemonic..."
-                      aria-label={`Personal margin note for ${card.title}`}
-                      value={noteDraft}
-                      onChange={(e) => setNoteDraft(e.target.value)}
-                      onKeyDown={(e) => {
-                        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-                          e.preventDefault();
-                          const trimmed = noteDraft.trim();
-                          onSaveNote(card.id, trimmed);
-                          if (trimmed.length > 0) {
-                            setNoteOpen(true);
-                            setNoteEditing(false);
-                          } else {
-                            setNoteOpen(false);
-                            setNoteEditing(false);
-                          }
-                        } else if (e.key === 'Escape') {
-                          e.stopPropagation();
-                          setNoteDraft(noteText);
-                          if (hasNote) {
-                            setNoteEditing(false);
-                          } else {
-                            setNoteOpen(false);
-                            setNoteEditing(false);
-                          }
-                        }
-                      }}
-                    />
-                    <div className="fm-note-editor-actions">
-                      <button
-                        type="button"
-                        className="fm-note-action-btn"
-                        onClick={() => {
-                          setNoteDraft(noteText);
-                          if (hasNote) {
-                            setNoteEditing(false);
-                          } else {
-                            setNoteOpen(false);
-                            setNoteEditing(false);
-                          }
-                        }}
-                      >
-                        Cancel
-                      </button>
-                      <button
-                        type="button"
-                        className="fm-note-action-btn primary"
-                        onClick={() => {
-                          const trimmed = noteDraft.trim();
-                          onSaveNote(card.id, trimmed);
-                          if (trimmed.length > 0) {
-                            setNoteOpen(true);
-                            setNoteEditing(false);
-                          } else {
-                            setNoteOpen(false);
-                            setNoteEditing(false);
-                          }
-                        }}
-                      >
-                        Save
-                      </button>
-                    </div>
-                  </>
-                ) : hasNote ? (
-                  <>
-                    <div className="fm-personal-note-head">
-                      <span className="fm-personal-note-label">MY MARGIN NOTE</span>
-                      {onSaveNote ? (
-                        <div className="fm-note-head-actions">
+        <CardContentBody
+          card={card}
+          cardVariant={cardVariant}
+          isWide={isWide}
+          hideContext={hideContext}
+          highlightTokens={activeHighlightTokens}
+          readableLists={isFocusMode}
+          unclampFooter={isFocusMode}
+          isSelfTestActive={isSelfTestActive}
+          isParentRevealed={isRevealed}
+          resetNonce={resetNonce}
+          betweenMediaAndDisclosure={
+            onSaveNote || hasNote ? (
+              <div
+                className={`fm-note-collapse${noteOpen ? ' is-open' : ''}`}
+                aria-hidden={!noteOpen}
+                inert={!noteOpen}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="fm-note-collapse-inner">
+                  <div className="fm-note-panel">
+                    {noteEditing && onSaveNote ? (
+                      <>
+                        <div className="fm-note-editor-head">
+                          <span className="fm-personal-note-label">PERSONAL MARGIN NOTE</span>
+                          <span className="fm-note-char-count">
+                            {noteDraft.length}/{MAX_CARD_NOTE_LENGTH}
+                          </span>
+                        </div>
+                        <textarea
+                          ref={noteTextareaRef}
+                          className="fm-note-textarea"
+                          rows={3}
+                          maxLength={MAX_CARD_NOTE_LENGTH}
+                          placeholder="Jot down professor hints, sign-convention traps, or a quick mnemonic..."
+                          aria-label={`Personal margin note for ${card.title}`}
+                          value={noteDraft}
+                          onChange={(e) => setNoteDraft(e.target.value)}
+                          onKeyDown={(e) => {
+                            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                              e.preventDefault();
+                              const trimmed = noteDraft.trim();
+                              onSaveNote(card.id, trimmed);
+                              if (trimmed.length > 0) {
+                                setNoteOpen(true);
+                                setNoteEditing(false);
+                              } else {
+                                setNoteOpen(false);
+                                setNoteEditing(false);
+                              }
+                            } else if (e.key === 'Escape') {
+                              e.stopPropagation();
+                              setNoteDraft(noteText);
+                              if (hasNote) {
+                                setNoteEditing(false);
+                              } else {
+                                setNoteOpen(false);
+                                setNoteEditing(false);
+                              }
+                            }
+                          }}
+                        />
+                        <div className="fm-note-editor-actions">
                           <button
                             type="button"
                             className="fm-note-action-btn"
-                            aria-label={`Edit personal note for ${card.title}`}
                             onClick={() => {
                               setNoteDraft(noteText);
-                              setNoteEditing(true);
+                              if (hasNote) {
+                                setNoteEditing(false);
+                              } else {
+                                setNoteOpen(false);
+                                setNoteEditing(false);
+                              }
                             }}
                           >
-                            Edit
+                            Cancel
                           </button>
                           <button
                             type="button"
-                            className="fm-note-action-btn danger"
-                            aria-label={`Delete personal note for ${card.title}`}
+                            className="fm-note-action-btn primary"
                             onClick={() => {
-                              setNoteDraft('');
-                              onSaveNote(card.id, '');
-                              setNoteOpen(false);
-                              setNoteEditing(false);
+                              const trimmed = noteDraft.trim();
+                              onSaveNote(card.id, trimmed);
+                              if (trimmed.length > 0) {
+                                setNoteOpen(true);
+                                setNoteEditing(false);
+                              } else {
+                                setNoteOpen(false);
+                                setNoteEditing(false);
+                              }
                             }}
                           >
-                            Delete
+                            Save
                           </button>
                         </div>
-                      ) : null}
-                    </div>
-                    <div className="fm-note-text">{noteText}</div>
-                  </>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        ) : null}
-        {hasCardNote || hasSteps ? (
-          <div className="fm-disclosure-group" onClick={(e) => e.stopPropagation()}>
-            <div className="fm-disclosure-strip">
-              {hasCardNote ? (
-                <button
-                  type="button"
-                  className={`fm-disc-btn is-note${effectiveCardNoteOpen ? ' is-open' : ''}`}
-                  aria-expanded={effectiveCardNoteOpen}
-                  aria-controls={`${cardUid}-note`}
-                  onClick={() => setCardNoteOpen((prev) => !prev)}
-                >
-                  <span className="fm-disc-label">Note</span>
-                  <svg
-                    className="fm-disc-chevron"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 6l4 4 4-4" />
-                  </svg>
-                </button>
-              ) : null}
-              {hasSteps ? (
-                <button
-                  type="button"
-                  className={`fm-disc-btn is-steps${effectiveStepsOpen ? ' is-open' : ''}`}
-                  aria-expanded={effectiveStepsOpen}
-                  aria-controls={`${cardUid}-steps`}
-                  onClick={() => setStepsOpen((prev) => !prev)}
-                >
-                  <SecondaryMathText
-                    as="span"
-                    className="fm-disc-label"
-                    content={card.stepsSummary || 'Derivation steps'}
-                    highlightTokens={activeHighlightTokens}
-                  />
-                  <span className="fm-disc-count">({card.steps!.length})</span>
-                  <svg
-                    className="fm-disc-chevron"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 6l4 4 4-4" />
-                  </svg>
-                </button>
-              ) : null}
-            </div>
-            {hasCardNote && formattedCardNote ? (
-              <div
-                id={`${cardUid}-note`}
-                className={`fm-drawer fm-note-drawer${effectiveCardNoteOpen ? ' is-open' : ''}`}
-                aria-hidden={!effectiveCardNoteOpen}
-                inert={!effectiveCardNoteOpen}
-              >
-                <div className="fm-drawer-inner">
-                  <div className="fm-drawer-body">
-                    <SecondaryMathText
-                      className="fmnote"
-                      content={formattedCardNote}
-                      highlightTokens={activeHighlightTokens}
-                    />
+                      </>
+                    ) : hasNote ? (
+                      <>
+                        <div className="fm-personal-note-head">
+                          <span className="fm-personal-note-label">MY MARGIN NOTE</span>
+                          {onSaveNote ? (
+                            <div className="fm-note-head-actions">
+                              <button
+                                type="button"
+                                className="fm-note-action-btn"
+                                aria-label={`Edit personal note for ${card.title}`}
+                                onClick={() => {
+                                  setNoteDraft(noteText);
+                                  setNoteEditing(true);
+                                }}
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                className="fm-note-action-btn danger"
+                                aria-label={`Delete personal note for ${card.title}`}
+                                onClick={() => {
+                                  setNoteDraft('');
+                                  onSaveNote(card.id, '');
+                                  setNoteOpen(false);
+                                  setNoteEditing(false);
+                                }}
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          ) : null}
+                        </div>
+                        <div className="fm-note-text">{noteText}</div>
+                      </>
+                    ) : null}
                   </div>
                 </div>
               </div>
-            ) : null}
-            {hasSteps && card.steps ? (
-              <div
-                id={`${cardUid}-steps`}
-                className={`fm-drawer fm-steps-drawer${effectiveStepsOpen ? ' is-open' : ''}`}
-                aria-hidden={!effectiveStepsOpen}
-                inert={!effectiveStepsOpen}
-              >
-                <div className="fm-drawer-inner">
-                  <div className="fm-drawer-body">
-                    <ol className="fmsteps">
-                      {card.steps.map((step, idx) => (
-                        <SecondaryMathText
-                          key={idx}
-                          as="li"
-                          className=""
-                          content={isFocusMode ? formatReadableLists(step) : step}
-                          highlightTokens={activeHighlightTokens}
-                        />
-                      ))}
-                    </ol>
-                  </div>
-                </div>
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-        {!hideContext && presentation.footerPods.length > 0 ? (
-          <div className="fmdet">
-            {presentation.footerPods.map((pod) => (
-              <ClampedSpecPod
-                key={`${pod.podClassName}-${pod.label}`}
-                podClassName={pod.podClassName}
-                contentClassName={pod.contentClassName}
-                label={pod.label}
-                content={isFocusMode ? formatReadableLists(pod.content) : pod.content}
-                highlightTokens={activeHighlightTokens}
-                resetNonce={resetNonce}
-                disableClamp={isFocusMode}
-              />
-            ))}
-          </div>
-        ) : null}
+            ) : null
+          }
+        />
       </div>
     </div>
   );

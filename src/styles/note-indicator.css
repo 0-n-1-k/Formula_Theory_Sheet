@@ -625,14 +625,39 @@
 .fc-back {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+}
+
+.fc-back .fm-statement-text {
+  font-size: 14px;
+  line-height: 1.64;
+  color: rgba(196, 202, 214, 0.9);
 }
 
 .fc-back .fmdet {
-  margin: 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  overflow: hidden;
+  opacity: 1 !important;
+  filter: none !important;
+  margin: 4px 0 0;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.24);
+  grid-template-columns: 1fr;
+}
+
+.fc-back .fm-spec-pod {
+  padding: 12px 14px;
+  border-right: none;
+  gap: 6px;
+}
+
+.fc-back .fmw,
+.fc-back .fmu,
+.fc-back .fmnote,
+.fc-back .fmsteps {
+  font-size: 14px;
+  line-height: 1.64;
+  color: rgba(196, 202, 214, 0.88);
 }
 
 .fc-grade-bar {

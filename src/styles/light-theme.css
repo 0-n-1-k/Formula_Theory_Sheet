@@ -1,0 +1,1168 @@
+/* ======================== MATTE DATASHEET LIGHT MODE ======================== */
+/* Scoped strictly to html[data-theme="light"] so dark mode stays untouched.    */
+/* 3-Tier Tonal Hierarchy:                                                      */
+/*   Tier 0 (Canvas / Well):    #f2f1ec (warm matte drafting paper)             */
+/*   Tier 1 (Sheets / Cards):   #fbfaf7 (elevated paper, crisp 1px hairlines)   */
+/*   Tier 2 (Recessed Stages):  #f3f2ed / #eeede7 (flat matte, zero bevels)     */
+
+html[data-theme="light"] {
+  color-scheme: light;
+  background-color: #f2f1ec !important;
+
+  /* Core paper surfaces */
+  --bg: #f2f1ec;
+  --glass-chrome: rgba(251, 250, 247, 0.94);
+  --glass-card: #fbfaf7;
+  --glass-card-hover: #ffffff;
+  --glass-elevated: #fbfaf7;
+  --glass-pill: rgba(15, 23, 42, 0.045);
+  --glass-pill-hover: rgba(15, 23, 42, 0.085);
+
+  /* Crisp 1px hairline borders & restrained elevation (zero resting card shadows) */
+  --border-crisp: rgba(15, 23, 42, 0.13);
+  --border-card: rgba(15, 23, 42, 0.095);
+  --border-highlight: rgba(11, 102, 195, 0.42);
+  --inner-glow: none;
+  --inner-top: none;
+  --shadow-card: none;
+  --shadow-card-hover: 0 2px 10px -4px rgba(15, 23, 42, 0.1);
+  --shadow-dropdown: 0 12px 32px -10px rgba(15, 23, 42, 0.16), 0 1px 3px rgba(15, 23, 42, 0.06);
+
+  /* Ink hierarchy (WCAG AA on #fbfaf7 and #f2f1ec) */
+  --text-primary: #14161c;
+  --text-secondary: #474e5d;
+  --text-tertiary: #646b7c;
+  --text-muted: #6f7687;
+
+  /* Print-grade semantic accents */
+  --accent: #0b66c3;
+  --accent-hover: #09529d;
+  --accent-glow: rgba(11, 102, 195, 0.16);
+  --accent-soft: rgba(11, 102, 195, 0.09);
+  --indigo: #4f46e5;
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #dc2626;
+
+  /* Card metadata & theorem section headings */
+  --def-heading: #0369a1;
+  --def-heading-bg: rgba(3, 105, 161, 0.08);
+  --def-heading-border: rgba(3, 105, 161, 0.32);
+  --cond-heading: #4f46e5;
+  --use-heading: #15803d;
+  --step-heading: #0b66c3;
+
+  --course-signal: var(--accent);
+  --course-signal-soft: rgba(11, 102, 195, 0.09);
+  --course-signal-border: rgba(11, 102, 195, 0.3);
+
+  /* Matte light scrollbars */
+  --sb-track: transparent;
+  --sb-thumb: rgba(15, 23, 42, 0.18);
+  --sb-thumb-hover: rgba(15, 23, 42, 0.32);
+  --sb-thumb-active: var(--course-signal, rgba(15, 23, 42, 0.45));
+}
+
+/* ======================== CANVAS & BACKGROUND ======================== */
+html[data-theme="light"] body {
+  background: #f2f1ec !important;
+  background-color: #f2f1ec !important;
+  color: var(--text-primary) !important;
+}
+
+/* Clean matte paper ground plane: no noisy dot grid or glowing ambient blobs */
+html[data-theme="light"] body::before {
+  background-color: #f2f1ec;
+  background-image: none;
+}
+
+html[data-theme="light"] body::after {
+  display: none;
+  background: none;
+}
+
+/* ======================== CALIBRATED COURSE SIGNALS ======================== */
+html[data-theme="light"] .bento-course-cell[data-c="ALL"],
+html[data-theme="light"] .sb-phone-course-btn[data-c="ALL"] {
+  --course-signal: #1e293b;
+  --course-signal-soft: rgba(30, 41, 59, 0.08);
+  --course-signal-border: rgba(30, 41, 59, 0.32);
+}
+
+html[data-theme="light"] [data-c="EEE"],
+html[data-theme="light"] [data-course="EEE"] {
+  --course-signal: #0b66c3;
+  --course-signal-soft: rgba(11, 102, 195, 0.09);
+  --course-signal-border: rgba(11, 102, 195, 0.34);
+}
+
+html[data-theme="light"] [data-c="M157"],
+html[data-theme="light"] [data-course="M157"] {
+  --course-signal: #5b4bdb;
+  --course-signal-soft: rgba(91, 75, 219, 0.09);
+  --course-signal-border: rgba(91, 75, 219, 0.34);
+}
+
+html[data-theme="light"] [data-c="M159"],
+html[data-theme="light"] [data-course="M159"] {
+  --course-signal: #0d7a66;
+  --course-signal-soft: rgba(13, 122, 102, 0.09);
+  --course-signal-border: rgba(13, 122, 102, 0.34);
+}
+
+html[data-theme="light"] [data-c="PHY"],
+html[data-theme="light"] [data-course="PHY"] {
+  --course-signal: #b85d00;
+  --course-signal-soft: rgba(184, 93, 0, 0.09);
+  --course-signal-border: rgba(184, 93, 0, 0.34);
+}
+
+html[data-theme="light"] [data-c="CSE"],
+html[data-theme="light"] [data-course="CSE"] {
+  --course-signal: #157a3c;
+  --course-signal-soft: rgba(21, 122, 60, 0.09);
+  --course-signal-border: rgba(21, 122, 60, 0.34);
+}
+
+html[data-theme="light"] [data-c="EEE105"],
+html[data-theme="light"] [data-course="EEE105"] {
+  --course-signal: #0369a1;
+  --course-signal-soft: rgba(3, 105, 161, 0.09);
+  --course-signal-border: rgba(3, 105, 161, 0.34);
+}
+
+html[data-theme="light"] [data-c="MATH257"],
+html[data-theme="light"] [data-course="MATH257"] {
+  --course-signal: #6d28d9;
+  --course-signal-soft: rgba(109, 40, 217, 0.09);
+  --course-signal-border: rgba(109, 40, 217, 0.34);
+}
+
+html[data-theme="light"] [data-c="PHY165"],
+html[data-theme="light"] [data-course="PHY165"] {
+  --course-signal: #b85d00;
+  --course-signal-soft: rgba(184, 93, 0, 0.09);
+  --course-signal-border: rgba(184, 93, 0, 0.34);
+}
+
+html[data-theme="light"] [data-c="CHEM101"],
+html[data-theme="light"] [data-course="CHEM101"] {
+  --course-signal: #c2410c;
+  --course-signal-soft: rgba(194, 65, 12, 0.09);
+  --course-signal-border: rgba(194, 65, 12, 0.34);
+}
+
+html[data-theme="light"] [data-c="HUM277"],
+html[data-theme="light"] [data-course="HUM277"] {
+  --course-signal: #92600a;
+  --course-signal-soft: rgba(146, 96, 10, 0.09);
+  --course-signal-border: rgba(146, 96, 10, 0.34);
+}
+
+html[data-theme="light"] [data-c="GEN"],
+html[data-theme="light"] [data-course="GEN"] {
+  --course-signal: #475569;
+  --course-signal-soft: rgba(71, 85, 105, 0.09);
+  --course-signal-border: rgba(71, 85, 105, 0.3);
+}
+
+/* ======================== HEADER & CHROME ======================== */
+html[data-theme="light"] .top-chrome {
+  background: #fbfaf7 !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .sb-btn,
+html[data-theme="light"] .goal-toggle-btn,
+html[data-theme="light"] .settings-icon-btn,
+html[data-theme="light"] #termSwitcherBtn.ntype-emblem {
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .sb-btn:hover,
+html[data-theme="light"] .goal-toggle-btn:hover,
+html[data-theme="light"] .settings-icon-btn:hover {
+  background: rgba(15, 23, 42, 0.05) !important;
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .settings-icon-btn.active,
+html[data-theme="light"] .goal-toggle-btn.active {
+  background: var(--course-signal-soft) !important;
+  color: var(--course-signal);
+}
+
+html[data-theme="light"] #termSwitcherBtn.ntype-emblem {
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal-border);
+  color: var(--course-signal);
+}
+
+html[data-theme="light"] #termSwitcherBtn.ntype-emblem:hover,
+html[data-theme="light"] #termSwitcherBtn.ntype-emblem.active {
+  background: color-mix(in srgb, var(--course-signal, var(--accent)) 14%, #ffffff);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .brand-title {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .brand-sub {
+  color: var(--text-tertiary);
+}
+
+html[data-theme="light"] .tabs {
+  background: transparent;
+  border-right-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .tab {
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .tab:hover {
+  color: var(--text-primary);
+  background: rgba(15, 23, 42, 0.04);
+}
+
+html[data-theme="light"] .tab.active,
+html[data-theme="light"] .tab[aria-selected="true"] {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--course-signal, var(--accent)) 8%, #ffffff);
+  box-shadow: inset 0 -2px 0 var(--course-signal, var(--accent));
+}
+
+html[data-theme="light"] .tab .tn {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .tab.active .tn,
+html[data-theme="light"] .tab[aria-selected="true"] .tn {
+  background: var(--course-signal, var(--accent));
+  color: #ffffff;
+}
+
+/* Header Dropdowns (Settings & Term Switcher) */
+html[data-theme="light"] .tools-dropdown,
+html[data-theme="light"] .settings-menu,
+html[data-theme="light"] .term-switcher-menu {
+  background: #fbfaf7 !important;
+  border: 1px solid rgba(15, 23, 42, 0.13) !important;
+  box-shadow: var(--shadow-dropdown) !important;
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .dropdown-sec-label,
+html[data-theme="light"] .term-switcher-eyebrow {
+  color: var(--text-tertiary);
+}
+
+html[data-theme="light"] .dropdown-divider {
+  background: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .term-switcher-header {
+  background: transparent;
+  border-bottom-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .dropdown-item,
+html[data-theme="light"] .term-switcher-item {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .dropdown-item:hover,
+html[data-theme="light"] .term-switcher-item:hover {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme="light"] .dropdown-item.active,
+html[data-theme="light"] .term-switcher-item.is-active {
+  background: var(--course-signal-soft);
+}
+
+html[data-theme="light"] .settings-toggle-pill {
+  background: rgba(15, 23, 42, 0.08);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .settings-toggle-pill.is-on {
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal-border);
+  color: var(--course-signal);
+}
+
+html[data-theme="light"] .settings-kbd,
+html[data-theme="light"] .search-kbd-hint,
+html[data-theme="light"] kbd {
+  background: #eeede7;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: var(--text-secondary);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.1);
+}
+
+/* Doomsday / Exam Goal Drawer */
+html[data-theme="light"] .goal {
+  background: #f6f5f0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .goal-prog,
+html[data-theme="light"] .prog-bar {
+  background: rgba(15, 23, 42, 0.1);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .goal input[type="date"],
+html[data-theme="light"] .goal-date-input {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: var(--text-primary);
+}
+
+/* ======================== SEARCH BAR & FILTER STRIP (#fmbar) ======================== */
+html[data-theme="light"] #fmbar {
+  background: #f7f6f2 !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] #fmq,
+html[data-theme="light"] .search-wrap input[type="search"],
+html[data-theme="light"] .search-wrap input[type="text"] {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .search-wrap:hover #fmq {
+  border-color: rgba(15, 23, 42, 0.24);
+}
+
+html[data-theme="light"] #fmq::placeholder {
+  color: var(--text-tertiary);
+}
+
+html[data-theme="light"] #fmq:focus,
+html[data-theme="light"] .search-wrap.has-query #fmq {
+  background: #ffffff;
+  border-color: var(--course-signal, var(--accent));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--course-signal, var(--accent)) 18%, transparent);
+}
+
+html[data-theme="light"] .search-count-badge,
+html[data-theme="light"] #fmcnt {
+  background: #eeede7;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .search-clear-btn {
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .search-clear-btn:hover {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] #thmTypeGroup,
+html[data-theme="light"] .chip-group {
+  background: #eeede7;
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .chip-btn {
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .chip-btn:hover {
+  color: var(--text-primary);
+  background: rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme="light"] .chip-btn.active,
+html[data-theme="light"] .chip-btn[aria-pressed="true"] {
+  background: #ffffff !important;
+  color: var(--course-signal, var(--accent)) !important;
+  border-color: var(--course-signal-border, rgba(11, 102, 195, 0.34)) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
+}
+
+/* ======================== COMMAND DECK (DASHBOARD) ======================== */
+html[data-theme="light"] .command-deck {
+  background: #fbfaf7 !important;
+  border: 1px solid rgba(15, 23, 42, 0.11) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .command-deck.is-open .command-deck-header {
+  background: transparent;
+}
+
+html[data-theme="light"] .command-deck-header:hover {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+html[data-theme="light"] .command-deck-led {
+  box-shadow: none;
+}
+
+html[data-theme="light"] .command-deck-scope {
+  box-shadow: none;
+}
+
+html[data-theme="light"] .deck-active-pill {
+  background: rgba(180, 83, 9, 0.1);
+  border-color: rgba(180, 83, 9, 0.34);
+  color: #9a4706;
+}
+
+html[data-theme="light"] .deck-tile {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .deck-tile:hover {
+  background: rgba(15, 23, 42, 0.015) !important;
+}
+
+/* Progress tracks inside Dashboard (override dark rgba(4,5,9,0.86) + inset shadows) */
+html[data-theme="light"] .bento-kpi-meter,
+html[data-theme="light"] .bento-course-bar,
+html[data-theme="light"] .command-deck-inline-bar,
+html[data-theme="light"] .course-ledger-bar,
+html[data-theme="light"] .fmt-progress-track {
+  background: rgba(15, 23, 42, 0.1);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Course cells, action chips, launchpad buttons (flat matte, zero dark drop shadows) */
+html[data-theme="light"] .bento-course-cell,
+html[data-theme="light"] .bento-action-chip,
+html[data-theme="light"] .bento-launch-btn {
+  background: #f3f2ed !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: var(--text-primary);
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .bento-course-cell:hover,
+html[data-theme="light"] .bento-action-chip:hover,
+html[data-theme="light"] .bento-launch-btn:hover {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.2) !important;
+  box-shadow: 0 2px 8px -3px rgba(15, 23, 42, 0.1) !important;
+  transform: translateY(-1px);
+}
+
+html[data-theme="light"] .bento-course-cell:hover {
+  background: var(--course-signal-soft) !important;
+  border-color: var(--course-signal-border) !important;
+}
+
+html[data-theme="light"] .bento-course-cell:active,
+html[data-theme="light"] .bento-launch-btn:active,
+html[data-theme="light"] .bento-action-chip:active {
+  transform: translateY(0);
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .bento-course-cell.active,
+html[data-theme="light"] .bento-course-cell[aria-pressed="true"],
+html[data-theme="light"] .bento-launch-btn.active,
+html[data-theme="light"] .bento-action-chip.active:not(.high-yield):not(.cram-sprint) {
+  background: var(--course-signal-soft) !important;
+  border-color: var(--course-signal) !important;
+  color: var(--text-primary);
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .bento-action-chip.high-yield.active {
+  background: rgba(180, 83, 9, 0.12) !important;
+  border-color: rgba(180, 83, 9, 0.45) !important;
+  color: #9a4706;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .bento-action-chip.cram-sprint.active {
+  background: rgba(220, 38, 38, 0.1) !important;
+  border-color: rgba(220, 38, 38, 0.45) !important;
+  color: #b91c1c;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .bento-status-strip {
+  background: #eeede7 !important;
+  border-color: rgba(15, 23, 42, 0.11) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .bento-status-seg {
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .bento-status-seg:hover {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .bento-status-seg.active {
+  background: #ffffff !important;
+  border-color: var(--course-signal-border) !important;
+  color: var(--course-signal) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme="light"] .bento-action-badge,
+html[data-theme="light"] .bento-status-badge {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--text-secondary);
+}
+
+/* ======================== TOPIC LEDGERS ======================== */
+html[data-theme="light"] .course-ledger-sheet {
+  background: #fbfaf7;
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  box-shadow: none;
+}
+
+html[data-theme="light"] details.fmt {
+  border-bottom-color: rgba(15, 23, 42, 0.085);
+}
+
+html[data-theme="light"] details.fmt > summary:hover {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+html[data-theme="light"] details.fmt[open] > summary {
+  background: color-mix(in srgb, var(--course-signal, var(--accent)) 6%, #fbfaf7);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* Card Grid Well inside opened Topic Accordions (override cards.css rgba(6,7,11,0.78)) */
+html[data-theme="light"] .fmgrid,
+html[data-theme="light"] details.fmt[open] > .fmgrid,
+html[data-theme="light"] details.fmt[open] > .fmt-body,
+html[data-theme="light"] .fmgrid-placeholder {
+  background: #f2f1ec;
+}
+
+html[data-theme="light"] .fmfreq {
+  background: rgba(180, 83, 9, 0.08);
+  border-color: rgba(180, 83, 9, 0.28);
+  color: #9a4706;
+}
+
+html[data-theme="light"] .fmfreq.is-legacy {
+  background: rgba(15, 23, 42, 0.045);
+  border-color: rgba(15, 23, 42, 0.14);
+  color: var(--text-tertiary);
+}
+
+/* ======================== FORMULA & THEOREM CARDS ======================== */
+html[data-theme="light"] .fmi {
+  background: #fbfaf7;
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .fmi:hover {
+  background: #ffffff;
+  border-color: color-mix(in srgb, var(--course-signal, var(--accent)) 38%, rgba(15, 23, 42, 0.16));
+  box-shadow: 0 3px 12px -6px rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .fmi.learned {
+  border-color: rgba(21, 128, 61, 0.36);
+}
+
+html[data-theme="light"] .fmi.starred {
+  border-color: rgba(180, 83, 9, 0.44);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .fmh {
+  background: transparent;
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .fmn {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.1);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .fmh-title {
+  color: var(--text-primary);
+}
+
+/* Card Action Controls */
+html[data-theme="light"] .fmi .fmb .fmst,
+html[data-theme="light"] .fmi .fmb .fmcp,
+html[data-theme="light"] .fmi .fmb .fm-note-btn,
+html[data-theme="light"] .fmi .fmb .fml,
+html[data-theme="light"] .fmi .fmb .fmlink-btn,
+html[data-theme="light"] .fmi .fmb .fmtypo {
+  border-color: rgba(15, 23, 42, 0.13);
+  background: rgba(15, 23, 42, 0.035);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .fmi .fmb .fmst:not(.on),
+html[data-theme="light"] .fmi .fmb .fmcp,
+html[data-theme="light"] .fmi .fmb .fm-note-btn:not(.has-note):not(.is-open),
+html[data-theme="light"] .fmi:not(.learned) .fmb .fml {
+  opacity: 0.65;
+  border-color: transparent;
+  background: transparent;
+}
+
+html[data-theme="light"] .fmi:hover .fmb .fmst,
+html[data-theme="light"] .fmi:hover .fmb .fmcp,
+html[data-theme="light"] .fmi:hover .fmb .fm-note-btn,
+html[data-theme="light"] .fmi:hover .fmb .fml,
+html[data-theme="light"] .fmi:hover .fmlink-btn,
+html[data-theme="light"] .fmi:hover .fmtypo,
+html[data-theme="light"] .fmi:focus-within .fmb .fmst,
+html[data-theme="light"] .fmi:focus-within .fmb .fmcp,
+html[data-theme="light"] .fmi:focus-within .fmb .fm-note-btn,
+html[data-theme="light"] .fmi:focus-within .fmb .fml {
+  opacity: 1;
+  border-color: rgba(15, 23, 42, 0.13);
+  background: rgba(15, 23, 42, 0.035);
+}
+
+html[data-theme="light"] .fm-note-btn .note-led {
+  background: rgba(15, 23, 42, 0.24);
+}
+
+html[data-theme="light"] .fmi .fmb .fm-note-btn.has-note {
+  color: var(--course-signal);
+  border-color: var(--course-signal-border);
+  background: var(--course-signal-soft);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .fmi .fmb .fm-note-btn.has-note .note-led {
+  background: var(--course-signal);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .fmi .fmb .fm-note-btn.is-open {
+  color: var(--course-signal);
+  border-color: var(--course-signal);
+  background: var(--course-signal-soft);
+}
+
+html[data-theme="light"] .fmst.on {
+  background: rgba(180, 83, 9, 0.11) !important;
+  border-color: rgba(180, 83, 9, 0.4) !important;
+  color: #9a4706 !important;
+}
+
+html[data-theme="light"] .fmi.learned .fml {
+  background: rgba(21, 128, 61, 0.1) !important;
+  border-color: rgba(21, 128, 61, 0.36) !important;
+  color: #15803d !important;
+}
+
+/* Flat Matte Recessed KaTeX Math Stage (.fmm) — clear responsive-drawer inset shadow */
+html[data-theme="light"] .fmm {
+  background: #f3f2ed;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: none !important;
+  color: #14161c;
+}
+
+html[data-theme="light"] .fmm .katex {
+  color: #14161c;
+}
+
+/* Flat Matte Code Block (.fmcode) & Light Syntax Tokens */
+html[data-theme="light"] .fmcode {
+  background: #eeede7;
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  box-shadow: none !important;
+  color: #1e293b;
+}
+
+html[data-theme="light"] code .tok-kw,
+html[data-theme="light"] .fmcode .tok-kw,
+html[data-theme="light"] .tok-kw {
+  color: #6d28d9;
+}
+
+html[data-theme="light"] code .tok-fn,
+html[data-theme="light"] .fmcode .tok-fn,
+html[data-theme="light"] .tok-fn {
+  color: #0b66c3;
+}
+
+html[data-theme="light"] code .tok-str,
+html[data-theme="light"] .fmcode .tok-str,
+html[data-theme="light"] .tok-str {
+  color: #b45309;
+}
+
+html[data-theme="light"] code .tok-num,
+html[data-theme="light"] .fmcode .tok-num,
+html[data-theme="light"] .tok-num {
+  color: #15803d;
+}
+
+html[data-theme="light"] code .tok-cm,
+html[data-theme="light"] .fmcode .tok-cm,
+html[data-theme="light"] .tok-cm {
+  color: #64748b;
+}
+
+/* Theorem Statement Block */
+html[data-theme="light"] .fm-statement {
+  border-left-color: color-mix(in srgb, var(--course-signal, var(--accent)) 62%, rgba(15, 23, 42, 0.16));
+}
+
+html[data-theme="light"] .fm-statement-eyebrow {
+  color: var(--course-signal, var(--accent));
+}
+
+html[data-theme="light"] .fm-statement .fm-statement-text,
+html[data-theme="light"] .fm-statement .fm-statement-text.fmhtml {
+  color: #343b4b;
+}
+
+html[data-theme="light"] .fm-statement .fm-statement-lead,
+html[data-theme="light"] .fm-statement .fm-statement-text b,
+html[data-theme="light"] .fm-statement .fm-statement-text strong {
+  color: #14161c;
+}
+
+/* Personal Margin Note Panel & Textarea (note-indicator.css) */
+html[data-theme="light"] .fm-note-panel {
+  background: #f4f3ee;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .fm-personal-note {
+  background: color-mix(in srgb, var(--course-signal, var(--accent)) 7%, #f4f3ee);
+  border: 1px solid var(--course-signal-border);
+}
+
+html[data-theme="light"] .fm-personal-note-label {
+  color: var(--course-signal, var(--accent));
+}
+
+html[data-theme="light"] .fm-note-textarea {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  color: #14161c;
+}
+
+html[data-theme="light"] .fm-note-textarea:focus {
+  border-color: var(--course-signal, var(--accent));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--course-signal, var(--accent)) 16%, transparent);
+}
+
+html[data-theme="light"] .fm-note-action-btn {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .fm-note-action-btn:hover {
+  background: #eeede7;
+  color: var(--text-primary);
+  border-color: rgba(15, 23, 42, 0.28);
+}
+
+html[data-theme="light"] .fm-note-action-btn.primary {
+  background: var(--course-signal, var(--accent));
+  border-color: var(--course-signal, var(--accent));
+  color: #ffffff;
+}
+
+html[data-theme="light"] .fm-note-action-btn.primary:hover {
+  background: color-mix(in srgb, var(--course-signal, var(--accent)) 88%, #000000);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .fm-note-action-btn.danger {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.38);
+  color: #b91c1c;
+}
+
+/* Notes, References & Mini Tables */
+html[data-theme="light"] .fmnote,
+html[data-theme="light"] .thsee {
+  background: #f4f3ee;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] table.mini {
+  border-color: rgba(15, 23, 42, 0.13);
+}
+
+html[data-theme="light"] table.mini th {
+  background: #eeede7;
+  color: var(--text-primary);
+  border-bottom-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] table.mini td {
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+  color: var(--text-secondary);
+}
+
+/* Derivation Steps & Shared Disclosure Strip */
+html[data-theme="light"] details.fmd {
+  background: #f4f3ee;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] details.fmd > summary {
+  color: var(--course-signal, var(--accent));
+}
+
+html[data-theme="light"] details.fmd > summary:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+html[data-theme="light"] .fmsteps,
+html[data-theme="light"] details.fmd li,
+html[data-theme="light"] details.fmd p,
+html[data-theme="light"] .fmd-body {
+  border-top-color: rgba(15, 23, 42, 0.08);
+  color: #2f3545;
+}
+
+html[data-theme="light"] details.fmd b,
+html[data-theme="light"] details.fmd strong,
+html[data-theme="light"] .fm-steps-drawer b,
+html[data-theme="light"] .fm-steps-drawer strong {
+  color: color-mix(in srgb, var(--course-signal, var(--accent)) 84%, #14161c);
+}
+
+html[data-theme="light"] .fm-disclosure-group {
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .fm-disc-btn.is-open {
+  color: var(--course-signal, var(--accent));
+  border-bottom-color: color-mix(in srgb, var(--course-signal, var(--accent)) 60%, transparent);
+}
+
+html[data-theme="light"] .fm-drawer-body {
+  border-left-color: rgba(15, 23, 42, 0.15);
+}
+
+html[data-theme="light"] .fm-note-drawer .fmnote {
+  background: transparent;
+  color: #2f3545;
+}
+
+html[data-theme="light"] .fm-spec-more-btn {
+  color: var(--course-signal, var(--accent));
+}
+
+/* Context Footer (.fmdet) — override pointer-glow.css hover rgba(0,0,0,0.34) */
+html[data-theme="light"] .fmi .fmdet {
+  background: #f6f5f0;
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .fmi:hover .fmdet,
+html[data-theme="light"] .fmi:focus-within .fmdet,
+html[data-theme="light"] .fmi.revealed .fmdet,
+html[data-theme="light"] .fmi .fmdet:has(mark.fm-hl),
+html[data-theme="light"] .fmi .fmdet:has(mark.search-hl) {
+  background: #f2f1ec;
+  border-top-color: rgba(15, 23, 42, 0.11);
+}
+
+html[data-theme="light"] .fm-spec-pod {
+  border-right-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .fm-spec-pod.fmw-pod .fm-spec-label {
+  color: var(--course-signal, var(--accent));
+}
+
+html[data-theme="light"] .fm-spec-pod.fmu-pod .fm-spec-label {
+  color: #15803d;
+}
+
+html[data-theme="light"] .fmw,
+html[data-theme="light"] .fmu {
+  color: var(--text-secondary);
+}
+
+/* Search Keyword Highlight */
+html[data-theme="light"] mark.fm-hl,
+html[data-theme="light"] .fmm mark.fm-hl {
+  background: rgba(250, 204, 21, 0.45);
+  color: #14161c;
+  border-bottom: 1.5px solid #ca8a04;
+}
+
+/* Topic Pager & View Banner */
+html[data-theme="light"] .topic-Pager,
+html[data-theme="light"] .view-banner {
+  background: #fbfaf7;
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow: none;
+}
+
+/* ======================== SIDEBAR ======================== */
+html[data-theme="light"] .sidebar {
+  background: #fbfaf7 !important;
+  border-right: 1px solid rgba(15, 23, 42, 0.11) !important;
+  box-shadow: 12px 0 36px -8px rgba(15, 23, 42, 0.14) !important;
+}
+
+html[data-theme="light"] .focus-pill {
+  background: #f7f6f2 !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .fmnavrow > b {
+  border-bottom-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .sidebar-backdrop {
+  background: rgba(15, 23, 42, 0.32);
+}
+
+html[data-theme="light"] .sb-close-btn:hover,
+html[data-theme="light"] .sidebar-close-btn:hover {
+  background: rgba(15, 23, 42, 0.07);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .fmlink:hover,
+html[data-theme="light"] .sb-item:hover,
+html[data-theme="light"] .sbl:hover {
+  background: rgba(15, 23, 42, 0.05);
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .fmlink.active,
+html[data-theme="light"] .sb-item.active,
+html[data-theme="light"] .sbl.active {
+  background: var(--course-signal-soft);
+  color: var(--course-signal);
+}
+
+/* ======================== MODALS, FOCUS READER & FLASHCARDS ======================== */
+html[data-theme="light"] .fcm,
+html[data-theme="light"] .card-focus-backdrop {
+  background: rgba(15, 23, 42, 0.36);
+}
+
+html[data-theme="light"] .fcb,
+html[data-theme="light"] .card-focus-box {
+  background: #fbfaf7;
+  border: 1px solid rgba(15, 23, 42, 0.13);
+  box-shadow: 0 20px 52px -12px rgba(15, 23, 42, 0.22);
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .card-focus-topbar,
+html[data-theme="light"] .card-focus-footer {
+  background: #f4f3ee;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .card-focus-scroll .fmi.is-focus-mode .fm-statement-text,
+html[data-theme="light"] .card-focus-scroll .fmi.is-focus-mode .fmw,
+html[data-theme="light"] .card-focus-scroll .fmi.is-focus-mode .fmu,
+html[data-theme="light"] .card-focus-scroll .fmi.is-focus-mode .fmnote,
+html[data-theme="light"] .card-focus-scroll .fmi.is-focus-mode .fmsteps {
+  color: #2f3545;
+}
+
+html[data-theme="light"] .card-focus-scroll .fmi.is-focus-mode .fmdet {
+  background: #f4f3ee;
+}
+
+html[data-theme="light"] .fm-reader-intro {
+  color: #2f3545;
+}
+
+html[data-theme="light"] .fm-reader-item-lead {
+  color: #14161c;
+}
+
+html[data-theme="light"] .card-focus-nav-btn {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .card-focus-nav-btn:hover:not(:disabled) {
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal-border);
+  color: var(--course-signal);
+}
+
+/* Flashcard & Backup Modal Internals (note-indicator.css) */
+html[data-theme="light"] .fc-front {
+  background: #f4f3ee;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .fc-reveal-btn {
+  background: var(--course-signal, var(--accent));
+  border-color: var(--course-signal, var(--accent));
+  color: #ffffff;
+}
+
+html[data-theme="light"] .fc-reveal-btn:hover,
+html[data-theme="light"] .fc-reveal-btn:focus-visible {
+  background: color-mix(in srgb, var(--course-signal, var(--accent)) 88%, #000000);
+  border-color: var(--course-signal, var(--accent));
+  color: #ffffff;
+}
+
+html[data-theme="light"] .fc-skip-btn,
+html[data-theme="light"] .fcm .fc-close,
+html[data-theme="light"] .fcb button.fc-btn,
+html[data-theme="light"] .fcb .fc-action-btn {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .fc-skip-btn:hover,
+html[data-theme="light"] .fcm .fc-close:hover,
+html[data-theme="light"] .fcb button.fc-btn:hover {
+  background: #eeede7;
+}
+
+html[data-theme="light"] .fc-back .fm-statement-text,
+html[data-theme="light"] .fc-back .fmw,
+html[data-theme="light"] .fc-back .fmu,
+html[data-theme="light"] .fc-back .fmnote,
+html[data-theme="light"] .fc-back .fmsteps {
+  color: #2f3545;
+}
+
+html[data-theme="light"] .fc-back .fmdet {
+  background: #f4f3ee;
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .fc-json-textarea,
+html[data-theme="light"] .fcb textarea,
+html[data-theme="light"] .fcb input[type="text"],
+html[data-theme="light"] .fcb select {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: var(--text-primary);
+}
+
+/* ======================== CONTEXT MENU, TOUR, TOOLTIP, TOAST ======================== */
+html[data-theme="light"] .tcm-backdrop {
+  background: rgba(15, 23, 42, 0.26);
+}
+
+html[data-theme="light"] #topicContextMenu,
+html[data-theme="light"] .topic-context-menu {
+  background: #fbfaf7 !important;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: var(--shadow-dropdown);
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .tcm-header {
+  background: transparent;
+  border-bottom-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .tcm-divider {
+  background: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .tcm-item:hover {
+  background: rgba(15, 23, 42, 0.055);
+}
+
+/* Onboarding Tour */
+html[data-theme="light"] .tour-scrim-path {
+  fill: rgba(15, 23, 42, 0.36);
+}
+
+html[data-theme="light"] .tour-dock {
+  background: #fbfaf7;
+  border-color: color-mix(in srgb, var(--tour-accent) 42%, rgba(15, 23, 42, 0.14));
+  box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.24);
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .tour-progress-track {
+  background: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .tour-dock-top {
+  border-bottom-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .tour-step-counter {
+  color: var(--tour-accent);
+}
+
+html[data-theme="light"] .tour-step-tag {
+  background: #eeede7;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: var(--text-secondary);
+}
+
+/* Global Tooltip (high-contrast dark ink chip on light paper) */
+html[data-theme="light"] #globalTooltip {
+  --tip-bg: #1c202a;
+  --tip-border: color-mix(in srgb, var(--tip-accent) 55%, rgba(255, 255, 255, 0.16));
+  --tip-text: #f8fafc;
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.28);
+}
+
+html[data-theme="light"] #globalTooltip[data-tone="neutral"] {
+  --tip-bg: #1c202a;
+  --tip-border: rgba(255, 255, 255, 0.16);
+  --tip-text: #f8fafc;
+}
+
+/* Toast */
+html[data-theme="light"] #toast {
+  background: #1c202a;
+  color: #f8fafc;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.24);
+}
+
+/* Floating Navigation Keycaps */
+html[data-theme="light"] .floating-keycap {
+  background: #fbfaf7;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: var(--text-primary);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .floating-keycap:hover {
+  background: #ffffff;
+  border-color: var(--course-signal-border);
+}
+
+/* ======================== PRACTICE WORKSPACE & HUD ======================== */
+html[data-theme="light"] .prac-card,
+html[data-theme="light"] .prac-panel,
+html[data-theme="light"] .fs-hud-drawer {
+  background: #fbfaf7;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: var(--text-primary);
+}

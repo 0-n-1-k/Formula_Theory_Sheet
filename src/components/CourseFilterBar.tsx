@@ -8,6 +8,7 @@ import {
 import { buildReportTypoUrl } from '../utils/activeRecall';
 import buetAsciiLogo from '../assets/buet-ascii-logo.svg';
 import type { PersistedAppState, TabMode } from '../utils/storageSafety';
+import type { ThemeMode } from '../hooks/useThemeMode';
 import {
   DoomsdayDrawerClock,
   DoomsdayToggleButton,
@@ -23,10 +24,12 @@ export interface CourseFilterBarProps {
   termMenuOpen: boolean;
   toolsOpen: boolean;
   persisted: PersistedAppState;
+  themeMode: ThemeMode;
   fmCount: number;
   thmCount: number;
   pracCount: number;
   masteryStats: { learnedCount: number; totalCount: number; pct: number };
+  onToggleTheme: () => void;
   onToggleSidebar: () => void;
   onToggleTermMenu: () => void;
   onCloseTermMenu: () => void;
@@ -58,10 +61,12 @@ export const CourseFilterBar = memo(function CourseFilterBar({
   termMenuOpen,
   toolsOpen,
   persisted,
+  themeMode,
   fmCount,
   thmCount,
   pracCount,
   masteryStats,
+  onToggleTheme,
   onToggleSidebar,
   onToggleTermMenu,
   onCloseTermMenu,
@@ -315,6 +320,47 @@ export const CourseFilterBar = memo(function CourseFilterBar({
             goalOpen={persisted.goalOpen}
             onToggle={onToggleGoal}
           />
+          <button
+            type="button"
+            id="themeToggleBtn"
+            className={`settings-icon-btn theme-toggle-btn${themeMode === 'light' ? ' is-light' : ''}`}
+            aria-label={themeMode === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+            aria-pressed={themeMode === 'light'}
+            data-tip={themeMode === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+            data-tip-tone="neutral"
+            onClick={onToggleTheme}
+          >
+            {themeMode === 'light' ? (
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.85"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            ) : (
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.85"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            )}
+          </button>
           <div
             ref={toolsWrapRef}
             className={`tools-menu-wrap${toolsOpen ? ' open' : ''}`}
@@ -371,6 +417,18 @@ export const CourseFilterBar = memo(function CourseFilterBar({
               </button>
               <div className="dropdown-divider" />
               <div className="dropdown-sec-label">READING &amp; DISPLAY</div>
+              <button
+                type="button"
+                className={`dropdown-item${themeMode === 'light' ? ' active' : ''}`}
+                role="menuitem"
+                id="themeMenuBtn"
+                onClick={onToggleTheme}
+              >
+                <span>Light mode</span>
+                <span className={`settings-toggle-pill${themeMode === 'light' ? ' is-on' : ''}`}>
+                  {themeMode === 'light' ? 'ON' : 'OFF'}
+                </span>
+              </button>
               <button
                 type="button"
                 className={`dropdown-item${persisted.singleCol ? ' active' : ''}`}

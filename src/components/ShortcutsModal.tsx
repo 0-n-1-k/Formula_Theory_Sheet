@@ -1,4 +1,5 @@
 import React from 'react';
+import { useModalScrollLock } from '../hooks/useModalScrollLock';
 
 export interface ShortcutsModalProps {
   open: boolean;
@@ -38,6 +39,8 @@ const SHORTCUT_GROUPS: ReadonlyArray<{
 ];
 
 export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ open, onClose }) => {
+  useModalScrollLock(open);
+
   return (
     <div
       className={`fcm${open ? ' open' : ''}`}

@@ -7,6 +7,7 @@ import { copyTextToClipboard, getTermStorageKey } from './utils/storageSafety';
 import './index.css';
 import './theme.css';
 import './styles/scrollbars.css';
+import './styles/light-theme.css';
 
 const VITE_PRELOAD_RELOAD_KEY = 'buet_eee_vite_preload_reloaded';
 

@@ -1,4 +1,5 @@
 import React, { memo, useEffect, useRef } from 'react';
+import { useModalScrollLock } from '../hooks/useModalScrollLock';
 import type { FormulaCardRecord } from '../utils/formulaSearch';
 import type { CardVariant } from '../utils/theoremCardModel';
 import { FormulaCardView } from './FormulaCardView';
@@ -56,6 +57,8 @@ export const CardFocusModal = memo(function CardFocusModal({
       scrollRef.current.scrollTop = 0;
     }
   }, [card?.id]);
+
+  useModalScrollLock(open);
 
   // Focus close button on open for keyboard accessibility
   useEffect(() => {

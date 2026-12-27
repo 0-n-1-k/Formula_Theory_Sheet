@@ -458,6 +458,15 @@
   cursor: pointer;
 }
 
+.fcm,
+.card-focus-backdrop {
+  overscroll-behavior: contain;
+}
+
+.fcb {
+  overscroll-behavior: contain;
+}
+
 .card-focus-box {
   width: min(780px, calc(100vw - 24px));
   max-height: 86dvh;
@@ -502,6 +511,7 @@
   flex: 1 1 auto;
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: contain;
   padding: 0;
   min-height: 0;
 }
@@ -656,7 +666,16 @@
 }
 
 @media (max-width: 640px) {
-  .card-focus-box {
+  .fcm,
+.card-focus-backdrop {
+  overscroll-behavior: contain;
+}
+
+.fcb {
+  overscroll-behavior: contain;
+}
+
+.card-focus-box {
     width: calc(100vw - 16px);
     max-height: 90dvh;
   }

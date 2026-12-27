@@ -1,10 +1,10 @@
 import React, { memo } from 'react';
+import { useModalScrollLock } from '../hooks/useModalScrollLock';
 import type { FlashcardQueueState } from '../utils/activeRecall';
 import type { TopicSectionRecord } from '../utils/contentParser';
 import type { FormulaCardRecord } from '../utils/formulaSearch';
-import { highlightCppCodeToHtml } from '../utils/mathParser';
 import { copyTextToClipboard } from '../utils/storageSafety';
-import { KatexMathBlock } from './math/KatexMathBlock';
+import { CardContentBody } from './CardContentBody';
 import { SecondaryMathText } from './math/SecondaryMathText';
 
 export interface StudyToolModalProps {
@@ -48,6 +48,8 @@ export const StudyToolModal = memo(function StudyToolModal({
   onImportSubmit,
   onShowToast,
 }: StudyToolModalProps) {
+  useModalScrollLock(modalOpen);
+
   return (
     <div
       className={`fcm${modalOpen ? ' open' : ''}`}
@@ -151,7 +153,7 @@ export const StudyToolModal = memo(function StudyToolModal({
               {!flashcardRevealed ? (
                 <div className="fc-front" id="fcFrontStage">
                   <p className="fc-front-prompt">
-                    Recall the exact equation, sign conventions, and derivation before revealing.
+                    Recall the exact statement, equation, and key conditions before revealing.
                   </p>
                   <div className="fc-front-actions">
                     <button
@@ -176,82 +178,12 @@ export const StudyToolModal = memo(function StudyToolModal({
                 </div>
               ) : (
                 <div className="fc-back" id="fcBackStage">
-                  {activeFlashcard.htmlContent ? (
-                    <SecondaryMathText
-                      className="fmhtml"
-                      content={activeFlashcard.htmlContent}
-                    />
-                  ) : null}
-                  {activeFlashcard.rawLatex ? (
-                    <KatexMathBlock
-                      latex={activeFlashcard.rawLatex}
-                      displayMode={activeFlashcard.fmmDisplayMode ?? true}
-                    />
-                  ) : null}
-                  {activeFlashcard.codeContent ? (
-                    <pre className="fmcode">
-                      <code
-                        dangerouslySetInnerHTML={{
-                          __html: highlightCppCodeToHtml(activeFlashcard.codeContent),
-                        }}
-                      />
-                    </pre>
-                  ) : null}
-                  {activeFlashcard.steps && activeFlashcard.steps.length > 0 ? (
-                    <details className="fmd" open>
-                      <summary>
-                        <span className="fmd-summary-text">
-                          {activeFlashcard.stepsSummary || 'Derivation & Steps'}
-                        </span>
-                        <span className="fmd-toggle" aria-hidden="true">
-                          <span className="fmd-toggle-label fmd-toggle-closed">Steps</span>
-                          <span className="fmd-toggle-label fmd-toggle-open">Hide</span>
-                          <svg
-                            className="fmd-chevron"
-                            width="13"
-                            height="13"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.75"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M4 6l4 4 4-4" />
-                          </svg>
-                        </span>
-                      </summary>
-                      <ol className="fmsteps">
-                        {activeFlashcard.steps.map((st, idx) => (
-                          <li key={idx}>
-                            <SecondaryMathText className="" as="span" content={st} />
-                          </li>
-                        ))}
-                      </ol>
-                    </details>
-                  ) : null}
-                  {activeFlashcard.bodyText || activeFlashcard.useText ? (
-                    <div className="fmdet">
-                      {activeFlashcard.bodyText ? (
-                        <div className="fm-spec-pod fmw-pod">
-                          <span className="fm-spec-label">PARAMETERS // CONTEXT</span>
-                          <SecondaryMathText
-                            className="fmw"
-                            content={activeFlashcard.bodyText}
-                          />
-                        </div>
-                      ) : null}
-                      {activeFlashcard.useText ? (
-                        <div className="fm-spec-pod fmu-pod">
-                          <span className="fm-spec-label">APPLICATION // STRATEGY</span>
-                          <SecondaryMathText
-                            className="fmu"
-                            content={activeFlashcard.useText}
-                          />
-                        </div>
-                      ) : null}
-                    </div>
-                  ) : null}
+                  <CardContentBody
+                    key={activeFlashcard.id}
+                    card={activeFlashcard}
+                    readableLists={true}
+                    unclampFooter={true}
+                  />
                   {notesMap?.[activeFlashcard.id] ? (
                     <div className="fm-personal-note">
                       <div className="fm-personal-note-head">

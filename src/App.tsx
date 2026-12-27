@@ -105,6 +105,7 @@ import { usePdfFullscreenHud } from './hooks/usePdfFullscreenHud';
 import { useFlashcardQueue } from './hooks/useFlashcardQueue';
 import { useTopicContextMenu } from './hooks/useTopicContextMenu';
 import { useOnboardingTour } from './hooks/useOnboardingTour';
+import { useThemeMode } from './hooks/useThemeMode';
 
 const DEFAULT_QUICK_SHORTCUTS = [
   'cif',
@@ -116,6 +117,7 @@ const DEFAULT_QUICK_SHORTCUTS = [
 ] as const;
 
 export default function App() {
+  const { themeMode, toggleThemeMode } = useThemeMode();
   const [activeTermId, setActiveTermId] = useState<TermId>(() => resolveInitialTermId());
   const activeTermConfig = TERM_REGISTRY[activeTermId];
 
@@ -2298,10 +2300,12 @@ export default function App() {
         termMenuOpen={termMenuOpen}
         toolsOpen={toolsOpen}
         persisted={persisted}
+        themeMode={themeMode}
         fmCount={fmCardsWithIndex.length}
         thmCount={thmCardsWithIndex.length}
         pracCount={termPracticeModuleCount}
         masteryStats={masteryStats}
+        onToggleTheme={toggleThemeMode}
         onToggleSidebar={toggleNavDrawer}
         onToggleTermMenu={() => setTermMenuOpen((open) => !open)}
         onCloseTermMenu={() => setTermMenuOpen(false)}
