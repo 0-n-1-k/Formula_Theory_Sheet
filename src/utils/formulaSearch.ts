@@ -558,7 +558,8 @@ export function generateTitleInitialisms(title: string): string[] {
  * (as opposed to Law, Theorem, Principle, Rule, Postulate, Identity, etc.).
  */
 export function isDefinitionBadge(badge?: string): boolean {
-  return (badge || '').trim().toLowerCase() === 'definition';
+  const norm = (badge || '').trim().toLowerCase();
+  return norm === 'definition' || norm === 'concept';
 }
 
 /**

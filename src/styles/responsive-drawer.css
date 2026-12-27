@@ -616,7 +616,7 @@
 .bento-radar-actions,
 .bento-quick-filters {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: 8px;
   min-width: 0;
 }
@@ -1213,19 +1213,19 @@
 }
 
 .fmw b {
-  color: var(--cond-heading);
+  color: var(--text-primary);
   font-weight: 600;
-  background: rgba(180, 178, 255, 0.08);
-  padding: 0 5px;
-  border-radius: 3px;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
 }
 
 .fmu b {
-  color: var(--use-heading);
+  color: var(--text-primary);
   font-weight: 600;
-  background: rgba(74, 224, 114, 0.08);
-  padding: 0 5px;
-  border-radius: 3px;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
 }
 
 .fmsteps li > b,

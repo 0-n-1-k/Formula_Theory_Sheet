@@ -110,3 +110,20 @@ test('Explicit card.statement takes precedence over bodyText and preserves CONDI
     ['CONDITIONS', 'APPLICATION']
   );
 });
+
+test('Formula cards strip redundant Parameters: and Application: prefixes cleanly', () => {
+  const card = makeCard({
+    bodyText: 'Parameters: $Z_s$ is series impedance.',
+    useText: 'Application: Use iteratively for ladder networks.',
+  });
+
+  const model = normalizeCardPresentation(card);
+  assert.equal(model.isTheorem, false);
+  assert.deepEqual(
+    model.footerPods.map((p) => ({ label: p.label, content: p.content })),
+    [
+      { label: 'PARAMETERS', content: '$Z_s$ is series impedance.' },
+      { label: 'APPLICATION', content: 'Use iteratively for ladder networks.' },
+    ]
+  );
+});

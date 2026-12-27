@@ -295,7 +295,7 @@ export const CommandDeck = memo(function CommandDeck({
                     {isCramSprintActive ? '● Priority Unlearned' : '○ Priority Unlearned'}
                   </span>
                   <span className="bento-chip-count">
-                    {filterSummary.cramSprintRemainingCount} LEFT
+                    {filterSummary.cramSprintRemainingCount}
                   </span>
                 </button>
               </div>

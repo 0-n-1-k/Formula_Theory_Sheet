@@ -13,6 +13,24 @@ export function parseFreqScore(freqBadge?: string): number {
   return m ? Math.min(5, Math.max(0, Number(m[1]))) : 0;
 }
 
+/**
+ * Detects legacy syllabus topics marked `0/5` or `0/5 (7/15)` so they render
+ * as a clean matte `LEGACY` badge instead of 5 empty dots.
+ */
+export function parseLegacyFreqBadge(freqBadge?: string): {
+  isLegacy: boolean;
+  historicalRatio: string | null;
+} {
+  if (!freqBadge) return { isLegacy: false, historicalRatio: null };
+  const cleaned = freqBadge.replace(/^Freq:\s*/i, '').trim();
+  const m = cleaned.match(/^0\s*\/\s*5(?:\s*\((\d+\s*\/\s*\d+)\))?$/);
+  if (!m) return { isLegacy: false, historicalRatio: null };
+  return {
+    isLegacy: true,
+    historicalRatio: m[1] ? m[1].replace(/\s+/g, '') : null,
+  };
+}
+
 export function computeGridRowLayout(
   items: ReadonlyArray<{ card: FormulaCardRecord; isWide: boolean }>
 ): {
@@ -122,6 +140,10 @@ export const TopicSectionAccordion = memo(function TopicSectionAccordion({
   onOpenFocusCard,
 }: TopicSectionAccordionProps) {
   const freqScore = useMemo(() => parseFreqScore(section.freqBadge), [section.freqBadge]);
+  const legacyInfo = useMemo(
+    () => parseLegacyFreqBadge(section.freqBadge),
+    [section.freqBadge]
+  );
   const totalCards = section.cards.length;
   const topicPct = totalCards > 0 ? Math.round((learnedInTopic / totalCards) * 100) : 0;
 
@@ -233,7 +255,9 @@ export const TopicSectionAccordion = memo(function TopicSectionAccordion({
         isContextMenuOpen ? ' is-context-active' : ''
       }${isPrintTarget ? ' is-print-target' : ''}${sectionHidden ? ' hidden' : ''}${
         freqScore === 5 ? ' is-high-yield' : ''
-      }${topicPct === 100 ? ' is-mastered' : ''}${topicPct > 0 ? ' has-progress' : ''}`}
+      }${legacyInfo.isLegacy ? ' is-legacy' : ''}${
+        topicPct === 100 ? ' is-mastered' : ''
+      }${topicPct > 0 ? ' has-progress' : ''}`}
       open={isOpen}
       hidden={sectionHidden}
     >
@@ -330,21 +354,35 @@ export const TopicSectionAccordion = memo(function TopicSectionAccordion({
         </span>
         <span className="fmmeta">
           {section.freqBadge ? (
-            <span
-              className={`fmfreq freq-${freqScore}`}
-              data-tip="How often this shows up in finals (2010–2025)"
-              data-tip-tone={freqScore === 5 ? 'warn' : 'course'}
-            >
-              {freqScore > 0 ? (
-                <span className="freq-dots" aria-hidden="true">
-                  {'●'.repeat(freqScore)}
-                  {'○'.repeat(Math.max(0, 5 - freqScore))}
-                </span>
-              ) : null}
-              <span className="freq-label">
-                {section.freqBadge.replace(/^Freq:\s*/i, '')}
+            legacyInfo.isLegacy ? (
+              <span
+                className="fmfreq is-legacy"
+                data-tip={
+                  legacyInfo.historicalRatio
+                    ? `Legacy syllabus topic · 0/5 recent (${legacyInfo.historicalRatio} pre-OBE)`
+                    : 'Legacy syllabus topic · 0/5 recent exams'
+                }
+                data-tip-tone="neutral"
+              >
+                <span className="freq-label">LEGACY</span>
               </span>
-            </span>
+            ) : (
+              <span
+                className={`fmfreq freq-${freqScore}`}
+                data-tip="Recent exam frequency (out of last 5 finals)"
+                data-tip-tone={freqScore === 5 ? 'warn' : 'course'}
+              >
+                {freqScore > 0 ? (
+                  <span className="freq-dots" aria-hidden="true">
+                    {'●'.repeat(freqScore)}
+                    {'○'.repeat(Math.max(0, 5 - freqScore))}
+                  </span>
+                ) : null}
+                <span className="freq-label">
+                  {section.freqBadge.replace(/^Freq:\s*/i, '')}
+                </span>
+              </span>
+            )
           ) : null}
           {section.course !== 'GEN' ? (
             <span className="fmcnt">

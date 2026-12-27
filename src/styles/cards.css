@@ -329,16 +329,17 @@ mark.fm-hl {
   line-height: 1.2;
 }
 
-.fm-statement-text {
+.fm-statement .fm-statement-text,
+.fm-statement .fm-statement-text.fmhtml {
   font-size: 13.5px;
   line-height: 1.56;
   color: rgba(182, 188, 200, 0.86);
   min-width: 0;
 }
 
-.fm-statement-lead,
-.fm-statement-text b,
-.fm-statement-text strong {
+.fm-statement .fm-statement-lead,
+.fm-statement .fm-statement-text b,
+.fm-statement .fm-statement-text strong {
   color: rgba(234, 238, 246, 0.94);
   font-weight: 600;
 }
@@ -742,6 +743,23 @@ details.fmd strong {
 
 .fm-spec-more-btn:active {
   opacity: 0.78;
+}
+
+/* Legacy Syllabus Section Styling */
+details.fmt.is-legacy > summary .fmt-title-text {
+  color: var(--text-secondary);
+}
+
+details.fmt.is-legacy:hover > summary .fmt-title-text,
+details.fmt.is-legacy[open] > summary .fmt-title-text {
+  color: var(--text-primary);
+}
+
+.fmfreq.is-legacy {
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-tertiary);
+  letter-spacing: 0.06em;
 }
 
 /* Topic Pager (.topic-Pager) */

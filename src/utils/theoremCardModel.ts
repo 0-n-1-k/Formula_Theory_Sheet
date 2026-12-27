@@ -42,8 +42,9 @@ const GENERIC_STATEMENT_PREFIX_RE =
 const NAMED_LEAD_IN_RE = /^([A-Z][^:$<>]{2,56}?)\s*:\s+([\s\S]+)$/;
 
 const CONDITIONS_PREFIX_RE = /^(?:conditions?|assumptions?)\s*:\s*/i;
-const APPLICATION_PREFIX_RE = /^(?:exam\s+application|application|usage)\s*:\s*/i;
+const APPLICATION_PREFIX_RE = /^(?:exam\s+application|application|when\s+to\s+use|usage)\s*:\s*/i;
 const SIGNIFICANCE_PREFIX_RE = /^(?:physical\s+significance|significance)\s*:\s*/i;
+const FORMULA_PARAMS_PREFIX_RE = /^(?:parameters?|where)\s*:\s*/i;
 
 export function isTheoremCard(
   card: FormulaCardRecord,
@@ -139,19 +140,23 @@ export function normalizeCardPresentation(
   if (!theorem) {
     const footerPods: NormalizedFooterPod[] = [];
     if (card.bodyText && card.bodyText.trim().length > 0) {
+      const cleanedParams =
+        card.bodyText.trim().replace(FORMULA_PARAMS_PREFIX_RE, '').trim() || card.bodyText;
       footerPods.push({
         podClassName: 'fmw-pod',
         contentClassName: 'fmw',
         label: 'PARAMETERS',
-        content: card.bodyText,
+        content: cleanedParams,
       });
     }
     if (card.useText && card.useText.trim().length > 0) {
+      const cleanedUse =
+        card.useText.trim().replace(APPLICATION_PREFIX_RE, '').trim() || card.useText;
       footerPods.push({
         podClassName: 'fmu-pod',
         contentClassName: 'fmu',
         label: 'APPLICATION',
-        content: card.useText,
+        content: cleanedUse,
       });
     }
     return {

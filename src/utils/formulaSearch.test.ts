@@ -294,6 +294,7 @@ test('filterFormulaCards dynamically filters by real-time query, course scope, a
 
 test('matchesTheoremCategoryFilter separates Definitions from Theorems, Laws, Principles, and Rules', () => {
   assert.equal(isDefinitionBadge('Definition'), true);
+  assert.equal(isDefinitionBadge('Concept'), true);
   assert.equal(isDefinitionBadge('Theorem'), false);
   assert.equal(isDefinitionBadge('Law'), false);
   assert.equal(isDefinitionBadge('Principle'), false);
