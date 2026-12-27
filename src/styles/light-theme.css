@@ -1166,3 +1166,189 @@ html[data-theme="light"] .fs-hud-drawer {
   border-color: rgba(15, 23, 42, 0.12);
   color: var(--text-primary);
 }
+
+/* ======================== MOBILE HEADER LIGHT POLISH ======================== */
+@media (max-width: 768px) {
+  html[data-theme="light"] #goalToggleBtn.goal-toggle-btn,
+  html[data-theme="light"] #themeToggleBtn.theme-toggle-btn,
+  html[data-theme="light"] #settingsBtn.settings-icon-btn {
+    border-color: rgba(15, 23, 42, 0.12);
+    background: rgba(15, 23, 42, 0.03);
+  }
+
+  html[data-theme="light"] .tabs {
+    border-top-color: rgba(15, 23, 42, 0.1);
+    background: #f7f6f2;
+  }
+}
+
+/* ======================== HARDWARE ECLIPSE THEME SWITCH & GPU SWEEP ======================== */
+/* Desktop (> 768px): Matte 50x26 laboratory instrument rocker switch */
+@media (min-width: 769px) {
+  #themeToggleBtn.theme-toggle-btn {
+    width: auto;
+    padding: 0 10px;
+  }
+}
+
+#themeToggleBtn.theme-toggle-btn:hover svg,
+#themeToggleBtn.theme-toggle-btn.active svg {
+  transform: none;
+}
+
+.theme-switch-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 50px;
+  height: 26px;
+  padding: 2px;
+  border-radius: var(--radius-ctl);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition:
+    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#themeToggleBtn.theme-toggle-btn:hover .theme-switch-track {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.theme-switch-thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: #1a1d26;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#themeToggleBtn.theme-toggle-btn.is-light .theme-switch-track {
+  background: #eeede7;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+#themeToggleBtn.theme-toggle-btn.is-light:hover .theme-switch-track {
+  border-color: rgba(15, 23, 42, 0.26);
+  background: #e8e6de;
+}
+
+#themeToggleBtn.theme-toggle-btn.is-light .theme-switch-thumb {
+  transform: translate3d(24px, 0, 0);
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #b45309;
+}
+
+/* Continuous SVG Sun <-> Crescent Moon Eclipse Morph */
+.theme-eclipse-svg {
+  display: block;
+  overflow: visible;
+}
+
+.theme-eclipse-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.26);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-eclipse-cutout {
+  transform: translate3d(0, 0, 0);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-eclipse-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0.35) rotate(35deg);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#themeToggleBtn.theme-toggle-btn.is-light .theme-eclipse-core {
+  transform: scale(0.88);
+}
+
+#themeToggleBtn.theme-toggle-btn.is-light .theme-eclipse-cutout {
+  transform: translate3d(9px, -9px, 0);
+}
+
+#themeToggleBtn.theme-toggle-btn.is-light .theme-eclipse-rays {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* Suppress per-node CSS transitions during the single View Transition snapshot tick,
+   while letting the hardware switch thumb and eclipse SVG glide smoothly */
+html.is-theme-vt *:not(#themeToggleBtn):not(#themeToggleBtn *),
+html.is-theme-vt *:not(#themeToggleBtn):not(#themeToggleBtn *)::before,
+html.is-theme-vt *:not(#themeToggleBtn):not(#themeToggleBtn *)::after {
+  transition: none !important;
+}
+
+/* Compositor-only GPU Radial Aperture Polarity Sweep (zero per-card repaint) */
+@keyframes themeApertureSweep {
+  from {
+    clip-path: circle(0px at var(--theme-vt-x, 92vw) var(--theme-vt-y, 28px));
+  }
+  to {
+    clip-path: circle(var(--theme-vt-r, 150vmax) at var(--theme-vt-x, 92vw) var(--theme-vt-y, 28px));
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  animation: themeApertureSweep 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 2;
+}
+
+/* Lightweight 6-surface fallback for browsers without View Transitions */
+html.is-theme-fallback,
+html.is-theme-fallback body,
+html.is-theme-fallback .top-chrome,
+html.is-theme-fallback #fmbar,
+html.is-theme-fallback .command-deck,
+html.is-theme-fallback .course-ledger-sheet {
+  transition:
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch-track,
+  .theme-switch-thumb,
+  .theme-eclipse-core,
+  .theme-eclipse-cutout,
+  .theme-eclipse-rays {
+    transition: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

@@ -29,7 +29,7 @@ export interface CourseFilterBarProps {
   thmCount: number;
   pracCount: number;
   masteryStats: { learnedCount: number; totalCount: number; pct: number };
-  onToggleTheme: () => void;
+  onToggleTheme: (event?: React.MouseEvent<HTMLElement>) => void;
   onToggleSidebar: () => void;
   onToggleTermMenu: () => void;
   onCloseTermMenu: () => void;
@@ -328,38 +328,48 @@ export const CourseFilterBar = memo(function CourseFilterBar({
             aria-pressed={themeMode === 'light'}
             data-tip={themeMode === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
             data-tip-tone="neutral"
-            onClick={onToggleTheme}
+            onClick={(e) => onToggleTheme(e)}
           >
-            {themeMode === 'light' ? (
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.85"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            ) : (
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.85"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
-            )}
+            <span className="theme-switch-track" aria-hidden="true">
+              <span className="theme-switch-thumb">
+                <svg
+                  className="theme-eclipse-svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <mask id="themeEclipseMask">
+                    <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
+                    <circle className="theme-eclipse-cutout" cx="16.5" cy="9.5" r="5.5" fill="#000000" />
+                  </mask>
+                  <circle
+                    className="theme-eclipse-core"
+                    cx="12"
+                    cy="12"
+                    r="5.2"
+                    fill="currentColor"
+                    mask="url(#themeEclipseMask)"
+                  />
+                  <g
+                    className="theme-eclipse-rays"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                  >
+                    <line x1="12" y1="2.2" x2="12" y2="4.4" />
+                    <line x1="12" y1="19.6" x2="12" y2="21.8" />
+                    <line x1="2.2" y1="12" x2="4.4" y2="12" />
+                    <line x1="19.6" y1="12" x2="21.8" y2="12" />
+                    <line x1="5.07" y1="5.07" x2="6.63" y2="6.63" />
+                    <line x1="17.37" y1="17.37" x2="18.93" y2="18.93" />
+                    <line x1="17.37" y1="6.63" x2="18.93" y2="5.07" />
+                    <line x1="5.07" y1="18.93" x2="6.63" y2="17.37" />
+                  </g>
+                </svg>
+              </span>
+            </span>
           </button>
           <div
             ref={toolsWrapRef}
@@ -422,7 +432,7 @@ export const CourseFilterBar = memo(function CourseFilterBar({
                 className={`dropdown-item${themeMode === 'light' ? ' active' : ''}`}
                 role="menuitem"
                 id="themeMenuBtn"
-                onClick={onToggleTheme}
+                onClick={(e) => onToggleTheme(e)}
               >
                 <span>Light mode</span>
                 <span className={`settings-toggle-pill${themeMode === 'light' ? ' is-on' : ''}`}>
