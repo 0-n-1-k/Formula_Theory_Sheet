@@ -25,9 +25,8 @@
 .tour-reticle-rect {
   fill: none;
   stroke: var(--tour-accent);
-  stroke-width: 1.75;
+  stroke-width: 1.5;
   pointer-events: none;
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--tour-accent) 62%, transparent));
   transition: stroke 0.24s ease, opacity 0.2s ease;
 }
 
@@ -35,45 +34,32 @@
   position: fixed;
   left: 0;
   right: 0;
+  top: 0;
   margin-inline: auto;
-  bottom: max(18px, env(safe-area-inset-bottom));
   z-index: 422;
   width: min(560px, calc(100% - 24px));
   max-width: 560px;
-  border-radius: 14px;
+  border-radius: 13px;
   overflow: hidden;
-  background: color-mix(in srgb, var(--tour-accent) 7%, rgba(11, 13, 20, 0.96));
-  border: 1px solid color-mix(in srgb, var(--tour-accent) 44%, rgba(255, 255, 255, 0.14));
-  box-shadow:
-    0 24px 56px -12px rgba(0, 0, 0, 0.92),
-    0 0 24px -8px color-mix(in srgb, var(--tour-accent) 34%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background: #0e1017;
+  border: 1px solid color-mix(in srgb, var(--tour-accent) 36%, rgba(255, 255, 255, 0.12));
+  box-shadow: 0 22px 52px -12px rgba(0, 0, 0, 0.88);
   color: var(--text-primary);
   pointer-events: auto;
   will-change: transform;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, calc(100dvh - 160px), 0);
   transition:
-    transform 0.34s var(--ease-glide),
-    border-color 0.24s ease,
-    background 0.24s ease;
-  animation: tourDockEnter 0.26s var(--ease-glide) both;
+    transform 0.36s var(--ease-glide),
+    border-color 0.24s ease;
+  animation: tourDockFadeIn 0.22s var(--ease-out) both;
 }
 
-.tour-dock[data-dock="top"] {
-  top: max(16px, env(safe-area-inset-top));
-  bottom: auto;
-}
-
-@keyframes tourDockEnter {
+@keyframes tourDockFadeIn {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -300,13 +286,7 @@
 @media (max-width: 600px) {
   .tour-dock {
     width: calc(100% - 20px);
-    bottom: max(12px, env(safe-area-inset-bottom));
     border-radius: 13px;
-  }
-
-  .tour-dock[data-dock="top"] {
-    top: max(12px, env(safe-area-inset-top));
-    bottom: auto;
   }
 
   .tour-dock-top {

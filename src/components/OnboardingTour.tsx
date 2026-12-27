@@ -23,46 +23,45 @@ export interface TourStep {
 
 export const TOUR_STEPS: readonly TourStep[] = [
   {
-    id: 'dashboard',
-    tag: 'HOME DECK',
-    title: 'Page Home',
-    body: 'Select courses, launch active-recall flashcards, and filter cards by priority or mastery.',
-    selectors: ['#commandDeck'],
+    id: 'term-switcher',
+    tag: 'SEMESTER',
+    title: 'Switch Semesters',
+    body: 'Switch between L1-T1, L1-T2, and upcoming term archives without losing your saved progress.',
+    selectors: ['#termSwitcherBtn', '.sb-phone-term-btn'],
   },
   {
     id: 'modes',
     tag: 'STUDY MODES',
     title: 'Formulas, Theory & Practice',
-    body: 'Switch seamlessly between formula sheets, theorems & proofs, and past-paper practice.',
+    body: 'Switch between Formula Sheets, Theorems & Definitions, and Past-Paper Practice.',
     selectors: ['.tabs'],
+  },
+  {
+    id: 'dashboard',
+    tag: 'DASHBOARD',
+    title: 'Study Dashboard',
+    body: 'Filter by course, Priority Topics, or Priority Unlearned. Launch Self-Test Blur, Random Flashcards, or Fold/Open All Topics here.',
+    selectors: ['#commandDeck'],
   },
   {
     id: 'search',
     tag: 'SMART SEARCH',
-    title: 'Instant & Vague Search',
-    body: 'Search by equation name, symbol, or rough concept — even vague queries find the right card.',
+    title: 'Search by Name, Symbol or Idea',
+    body: 'Press / or Ctrl+K to search by equation name, LaTeX symbol, or a rough concept to jump straight to matching cards.',
     selectors: ['#fmq'],
   },
   {
     id: 'index',
     tag: 'TOPIC INDEX',
-    title: 'Jump Straight to Any Chapter',
-    body: 'Open the slide-over index from anywhere to track chapter progress and jump to any topic.',
+    title: 'Chapter Navigation',
+    body: 'Open the slide-over index from anywhere to track chapter progress and jump straight to any topic.',
     selectors: ['#sbBtn', '#sbDetachedTab'],
   },
   {
-    id: 'controls',
-    tag: 'TOOLS & PRINT',
-    title: 'Calendar & Settings',
-    body: 'Set your exam countdown, toggle self-test blur, reset progress, or print A4 formula sheets.',
-    selectors: ['#goalToggleBtn', '#settingsBtn'],
-    combineSelectors: true,
-  },
-  {
     id: 'topic-actions',
-    tag: 'RIGHT-CLICK / HOLD',
-    title: 'Topic Quick Actions',
-    body: 'Right-click any topic header on desktop — or tap and hold on mobile — to bulk-mark learned or starred cards, quiz just that topic, copy all formulas, or print it.',
+    tag: 'TOPIC ACTIONS',
+    title: 'Exam Frequency & Quick Actions',
+    body: 'Check 1/5 to 5/5 exam frequency or LEGACY badges. Right-click a topic header (or press and hold on mobile) to bulk-mark, quiz, copy, or print it.',
     selectors: [
       'main:not([hidden]) details.fmt:not(.hidden) > summary',
       'details.fmt:not(.hidden) > summary',
@@ -70,9 +69,9 @@ export const TOUR_STEPS: readonly TourStep[] = [
   },
   {
     id: 'cards',
-    tag: 'CARD CONTROLS',
-    title: 'Formula Cards',
-    body: 'Add personal margin notes, star key equations, copy LaTeX, or share direct links to any card.',
+    tag: 'FOCUS READER',
+    title: 'Interactive Cards & Focus Reader',
+    body: 'Click any card to open the Focus Reader popup with clean numbered lists. Expand Note or Steps inline, scroll long equations with your wheel, or add personal notes.',
     selectors: [
       'main:not([hidden]) details.fmt[open] .fmi:not(.hidden)',
       'main:not([hidden]) details.fmt:not(.hidden)',
@@ -81,10 +80,18 @@ export const TOUR_STEPS: readonly TourStep[] = [
     ],
   },
   {
+    id: 'controls',
+    tag: 'TOOLS & PRINT',
+    title: 'Exam Countdown & Settings',
+    body: 'Set your exam countdown date, print A4 sheets, export or import your progress, and replay this walkthrough anytime.',
+    selectors: ['#goalToggleBtn', '#settingsBtn'],
+    combineSelectors: true,
+  },
+  {
     id: 'practice',
-    tag: 'FULLSCREEN HUD',
-    title: 'Practice Workspace',
-    body: 'Search and pin formulas right on top of practice PDFs without leaving your problem set.',
+    tag: 'PRACTICE HUD',
+    title: 'Fullscreen PDF Practice',
+    body: 'Read past-paper PDFs fullscreen while searching and pinning formula cards right on top of the page.',
     selectors: ['#tabPrac'],
   },
 ];
@@ -232,6 +239,7 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
 }) => {
   const [stepIdx, setStepIdx] = useState<number>(0);
   const [dockPos, setDockPos] = useState<TourDockPosition>('bottom');
+  const [dockOffsetY, setDockOffsetY] = useState<number>(0);
   const [accentSignal, setAccentSignal] = useState<string>('');
 
   const dockRef = useRef<HTMLDivElement | null>(null);
@@ -327,6 +335,11 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
     const nextDock = chooseTourDockPosition(rawRect, dockHeight, vh, topSafeOffset, dockMargin);
     dockPosRef.current = nextDock;
     setDockPos((prev) => (prev === nextDock ? prev : nextDock));
+    const computedY =
+      nextDock === 'top'
+        ? Math.max(12, dockMargin)
+        : Math.max(12, Math.round(vh - dockHeight - dockMargin));
+    setDockOffsetY((prev) => (Math.abs(prev - computedY) < 1 ? prev : computedY));
     const clearedRect = clampSpotlightToDockClearance(
       rawRect,
       nextDock,
@@ -380,8 +393,8 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
         return;
       }
 
-      // Exponential critically-damped glide at 60fps
-      const alpha = 1 - Math.exp(-15 * dt);
+      // Smooth critically-damped glide at 60fps
+      const alpha = 1 - Math.exp(-13 * dt);
       const next = interpolateSpotlightRect(prev, target, alpha);
 
       if (isSpotlightSettled(next, target, 0.35)) {
@@ -494,9 +507,14 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
       const els = resolveStepElements(stepRef.current);
       const { clearedRect } = computeClearedSpotlight(els);
       targetRectRef.current = clearedRect;
-      // Snap directly during active user scroll so spotlight tracks 1:1 with zero lag
-      currentRectRef.current = clearedRect;
-      applyGeometryToDom(clearedRect);
+      // During programmatic smooth-scroll transitions, let the rAF glide interpolate cleanly;
+      // snap 1:1 only when the user manually scrolls or resizes.
+      if (performance.now() >= activeScrollUntilRef.current) {
+        currentRectRef.current = clearedRect;
+        applyGeometryToDom(clearedRect);
+      } else {
+        startAnimationLoop();
+      }
     };
 
     window.addEventListener('scroll', handleViewportChange, { passive: true, capture: true });
@@ -511,7 +529,7 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
       vv?.removeEventListener('scroll', handleViewportChange);
       stopAnimationLoop();
     };
-  }, [open, applyGeometryToDom, computeClearedSpotlight, stopAnimationLoop]);
+  }, [open, applyGeometryToDom, computeClearedSpotlight, startAnimationLoop, stopAnimationLoop]);
 
   // Keyboard navigation: Escape closes, ArrowRight/Enter advances, ArrowLeft goes back
   useEffect(() => {
@@ -587,6 +605,11 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
         className="tour-dock"
         data-dock={dockPos}
         data-step={step.id}
+        style={
+          dockOffsetY > 0
+            ? { transform: `translate3d(0, ${dockOffsetY}px, 0)` }
+            : undefined
+        }
         role="dialog"
         aria-modal="true"
         aria-labelledby="tourStepTitle"
