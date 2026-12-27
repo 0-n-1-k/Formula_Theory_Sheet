@@ -4,15 +4,13 @@
   overflow: hidden;
   z-index: 1;
   background: transparent !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 15px 16px;
+  border: none;
+  padding: 14px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
-  transition:
-    background 0.24s ease,
-    box-shadow 0.24s ease;
+  transition: background 0.24s ease;
 }
 
 .deck-tile > * {
@@ -25,37 +23,30 @@
 }
 
 .deck-tile:last-child {
-  border-right: none;
   border-bottom-right-radius: calc(var(--radius-card) - 1px);
 }
 
 .deck-tile:hover {
   z-index: 2;
   transform: none;
-  background: rgba(255, 255, 255, 0.022) !important;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  background: rgba(255, 255, 255, 0.018) !important;
+  box-shadow: none;
 }
 
 .bento-course-cell,
 .bento-launch-btn,
 .bento-action-chip {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.055) 0%,
-    rgba(255, 255, 255, 0.022) 100%
-  ) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
   border-width: 1px !important;
   border-style: solid !important;
-  border-color: rgba(255, 255, 255, 0.11) rgba(255, 255, 255, 0.06) rgba(0, 0, 0, 0.65) !important;
+  border-color: transparent !important;
   border-radius: var(--radius-ctl) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.11),
-    0 2px 6px rgba(0, 0, 0, 0.38);
+  box-shadow: none;
   transition:
     transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.3s var(--ease-glide),
-    border-color 0.3s var(--ease-glide),
-    box-shadow 0.25s var(--ease-glide) !important;
+    background 0.24s var(--ease-glide),
+    border-color 0.24s var(--ease-glide),
+    box-shadow 0.24s var(--ease-glide) !important;
 }
 
 .bento-course-cell {
@@ -156,9 +147,9 @@
   gap: 4px;
   padding: 4px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(4, 5, 9, 0.86);
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  background: rgba(4, 5, 9, 0.68);
+  box-shadow: none;
 }
 
 .bento-status-btn {
@@ -216,8 +207,6 @@
   .deck-tile:last-child,
   .deck-tile.bento-launchpad-pod {
     grid-column: 1 / -1;
-    border-right: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
     border-bottom-left-radius: calc(var(--radius-card) - 1px);
     border-bottom-right-radius: calc(var(--radius-card) - 1px);
   }
@@ -231,8 +220,8 @@
     grid-template-columns: 1fr;
   }
   .deck-tile {
-    border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border: none;
+    padding: 12px 14px;
   }
   .deck-tile:first-child {
     border-bottom-left-radius: 0;
@@ -683,13 +672,12 @@ table.mini,
   }
 
   #sbBtn.fm-index-trigger {
-    width: 48px;
+    width: 44px;
     height: auto;
     min-height: 54px;
     padding: 0;
     border-radius: 0;
     border: none;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
     background: transparent;
     box-shadow: none;
   }
@@ -706,10 +694,9 @@ table.mini,
   #termSwitcherBtn.ntype-emblem {
     height: 100%;
     min-height: 54px;
-    padding: 0 14px;
+    padding: 0 12px;
     border-radius: 0;
     border: none;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
     background: transparent;
     box-shadow: none;
     display: inline-flex;
@@ -722,7 +709,6 @@ table.mini,
     background: color-mix(in srgb, var(--course-signal, var(--accent)) 10%, transparent);
     box-shadow: inset 0 -2px 0 var(--course-signal, var(--accent));
     border: none;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 0;
     color: #ffffff;
   }

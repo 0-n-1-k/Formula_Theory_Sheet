@@ -3,6 +3,7 @@ import type { TermConfig } from '../termConfig';
 import type { TopicSectionRecord } from '../utils/contentParser';
 import { groupVisibleSectionsByCourse } from '../utils/courseLedger';
 import type { FormulaCardRecord } from '../utils/formulaSearch';
+import type { CardVariant } from '../utils/theoremCardModel';
 import {
   TopicSectionAccordion,
   type VisibleSectionCardItem,
@@ -51,6 +52,12 @@ export interface FormulaWorkspaceProps {
   onCopyLatex: (latex: string) => void;
   onSaveNote: (id: string, note: string) => void;
   onCopyDeepLink: (card: FormulaCardRecord) => void;
+  onOpenFocusCard?: (
+    card: FormulaCardRecord,
+    topicTitle: string,
+    topicCards: ReadonlyArray<FormulaCardRecord>,
+    cardVariant?: CardVariant
+  ) => void;
 }
 
 export const FormulaWorkspace = memo(function FormulaWorkspace({
@@ -80,6 +87,7 @@ export const FormulaWorkspace = memo(function FormulaWorkspace({
   onCopyLatex,
   onSaveNote,
   onCopyDeepLink,
+  onOpenFocusCard,
 }: FormulaWorkspaceProps) {
   const renderedLedgers = useMemo(() => {
     if (computedSections.length === 0) return [];
@@ -163,6 +171,7 @@ export const FormulaWorkspace = memo(function FormulaWorkspace({
                 onCopyLatex={onCopyLatex}
                 onSaveNote={onSaveNote}
                 onCopyDeepLink={onCopyDeepLink}
+                onOpenFocusCard={onOpenFocusCard}
               />
             );
           })}
@@ -193,6 +202,7 @@ export const FormulaWorkspace = memo(function FormulaWorkspace({
     onCopyLatex,
     onSaveNote,
     onCopyDeepLink,
+    onOpenFocusCard,
   ]);
 
   return (

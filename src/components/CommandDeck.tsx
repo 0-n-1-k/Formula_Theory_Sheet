@@ -128,7 +128,7 @@ export const CommandDeck = memo(function CommandDeck({
                   data-tip="Show all topics again"
                   data-tip-tone="course"
                 >
-                  IMPORTANT ONES ×
+                  PRIORITY TOPICS ×
                 </button>
               ) : null}
               {status !== 'all' ? (
@@ -276,7 +276,7 @@ export const CommandDeck = memo(function CommandDeck({
                   onClick={onToggleHighYield}
                 >
                   <span className="bento-chip-label">
-                    {highYieldOnly ? '● Important Ones' : '○ Important Ones'}
+                    {highYieldOnly ? '● Priority Topics' : '○ Priority Topics'}
                   </span>
                   <span className="bento-chip-count">
                     {filterSummary.highYieldCountInScope}
@@ -287,7 +287,7 @@ export const CommandDeck = memo(function CommandDeck({
                   id="cramSprintBtn"
                   className={`bento-action-chip cram-sprint${isCramSprintActive ? ' active' : ''}`}
                   aria-pressed={isCramSprintActive}
-                  data-tip="Filter to unlearned cards in important topics"
+                  data-tip="Filter to unlearned cards in priority topics"
                   data-tip-tone="course"
                   onClick={onToggleCramSprint}
                 >

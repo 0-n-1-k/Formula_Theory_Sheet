@@ -4,6 +4,8 @@ import { highlightCppCodeToHtml } from '../utils/mathParser';
 import { extractValidExamTag } from '../utils/titleCleaner';
 import { buildReportTypoUrl } from '../utils/activeRecall';
 import { MAX_CARD_NOTE_LENGTH } from '../utils/storageSafety';
+import { formatReadableLists } from '../utils/formatReadableLists';
+import { normalizeCardPresentation, type CardVariant } from '../utils/theoremCardModel';
 import { KatexMathBlock } from './math/KatexMathBlock';
 import { SecondaryMathText } from './math/SecondaryMathText';
 
@@ -106,6 +108,7 @@ interface ClampedSpecPodProps {
   content: string;
   highlightTokens?: readonly string[];
   resetNonce: number;
+  disableClamp?: boolean;
 }
 
 const ClampedSpecPod = memo(function ClampedSpecPod({
@@ -115,6 +118,7 @@ const ClampedSpecPod = memo(function ClampedSpecPod({
   content,
   highlightTokens,
   resetNonce,
+  disableClamp = false,
 }: ClampedSpecPodProps) {
   const contentId = useId();
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
@@ -123,8 +127,8 @@ const ClampedSpecPod = memo(function ClampedSpecPod({
   const lastResetRef = useRef<number>(resetNonce);
 
   const forceExpanded = useMemo(
-    () => textMatchesHighlightTokens(content, highlightTokens),
-    [content, highlightTokens]
+    () => disableClamp || textMatchesHighlightTokens(content, highlightTokens),
+    [disableClamp, content, highlightTokens]
   );
   const effectiveExpanded = isExpanded || forceExpanded;
 
@@ -211,6 +215,12 @@ export interface FormulaCardViewProps {
   topicTitle?: string;
   showTopicTag?: boolean;
   highlightTokens?: readonly string[];
+  /** Explicit card presentation variant (defaults to auto-detection from card metadata). */
+  cardVariant?: CardVariant;
+  /** Render inside the Focus Reader Modal (unclamped pods + readable numbered lists). */
+  isFocusMode?: boolean;
+  /** Invoked when the user clicks a non-interactive region of a grid card to open Focus Reader. */
+  onOpenFocus?: (card: FormulaCardRecord, cardVariant?: CardVariant) => void;
   /** Increment to collapse the Steps and Note panels through React state. */
   resetNonce?: number;
 }
@@ -240,10 +250,15 @@ export const FormulaCardView = memo(function FormulaCardView({
   topicTitle,
   showTopicTag = false,
   highlightTokens,
+  cardVariant,
+  isFocusMode = false,
+  onOpenFocus,
   resetNonce = 0,
 }: FormulaCardViewProps) {
   const cardUid = useId();
   const [isRevealed, setIsRevealed] = useState<boolean>(false);
+  const [statementRevealed, setStatementRevealed] = useState<boolean>(false);
+  const [formulaRevealed, setFormulaRevealed] = useState<boolean>(false);
   const [cardNoteOpen, setCardNoteOpen] = useState<boolean>(false);
   const [stepsOpen, setStepsOpen] = useState<boolean>(false);
   const [noteOpen, setNoteOpen] = useState<boolean>(false);
@@ -274,6 +289,11 @@ export const FormulaCardView = memo(function FormulaCardView({
   const effectiveCardNoteOpen = cardNoteOpen || noteHasMatch;
   const effectiveStepsOpen = stepsOpen || stepsHasMatch;
 
+  const presentation = useMemo(
+    () => normalizeCardPresentation(card, cardVariant),
+    [card, cardVariant]
+  );
+
   useEffect(() => {
     setNoteDraft(noteText);
   }, [noteText]);
@@ -286,6 +306,8 @@ export const FormulaCardView = memo(function FormulaCardView({
     setStepsOpen(false);
     setNoteOpen(false);
     setNoteEditing(false);
+    setStatementRevealed(false);
+    setFormulaRevealed(false);
   }, [resetNonce]);
 
   useEffect(() => {
@@ -318,6 +340,8 @@ export const FormulaCardView = memo(function FormulaCardView({
   useEffect(() => {
     if (!selfTest) {
       setIsRevealed(false);
+      setStatementRevealed(false);
+      setFormulaRevealed(false);
     }
   }, [selfTest]);
 
@@ -348,15 +372,54 @@ export const FormulaCardView = memo(function FormulaCardView({
     return 'fmhtml fmhtml-cols';
   }, [isWide, card.htmlContent]);
 
-  const handleCardClick = useCallback(() => {
-    if (selfTest || (typeof document !== 'undefined' && document.body.classList.contains('self-test'))) {
-      setIsRevealed((prev) => !prev);
-    }
-  }, [selfTest]);
+  const isSelfTestActive =
+    !isFocusMode &&
+    (selfTest || (typeof document !== 'undefined' && document.body.classList.contains('self-test')));
+
+  const handleCardClick = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (isSelfTestActive) {
+        setIsRevealed((prev) => !prev);
+        return;
+      }
+      if (isFocusMode || !onOpenFocus) return;
+
+      // Ignore drag text selections so users can copy snippets freely
+      if (typeof window !== 'undefined') {
+        const sel = window.getSelection()?.toString().trim();
+        if (sel && sel.length > 0) return;
+      }
+
+      const target = e.target as HTMLElement | null;
+      if (
+        target?.closest(
+          'button, a, input, label, textarea, select, .fm-disclosure-group, .fm-note-collapse'
+        )
+      ) {
+        return;
+      }
+
+      onOpenFocus(card, presentation.isTheorem ? 'theorem' : 'formula');
+    },
+    [isSelfTestActive, isFocusMode, onOpenFocus, card, presentation.isTheorem]
+  );
+
+  const formattedStatementContent = useMemo(
+    () =>
+      presentation.statementContent && isFocusMode
+        ? formatReadableLists(presentation.statementContent)
+        : presentation.statementContent,
+    [presentation.statementContent, isFocusMode]
+  );
+
+  const formattedCardNote = useMemo(
+    () => (card.note && isFocusMode ? formatReadableLists(card.note) : card.note),
+    [card.note, isFocusMode]
+  );
 
   return (
     <div
-      className={`fmi ${typeCls}${isWide ? ' is-wide' : ''}${isStarred ? ' starred' : ''}${isLearned ? ' learned' : ''}${isRevealed ? ' revealed' : ''}${isHidden ? ' hidden' : ''}${isDeepLinkFlash ? ' deep-link-flash' : ''}${isKeyboardActive ? ' kb-active' : ''}`}
+      className={`fmi ${typeCls}${presentation.isTheorem ? ' is-theorem' : ''}${isFocusMode ? ' is-focus-mode' : ''}${!isFocusMode && onOpenFocus && !isSelfTestActive ? ' is-focusable' : ''}${isWide ? ' is-wide' : ''}${isStarred ? ' starred' : ''}${isLearned ? ' learned' : ''}${isRevealed ? ' revealed' : ''}${isHidden ? ' hidden' : ''}${isDeepLinkFlash ? ' deep-link-flash' : ''}${isKeyboardActive ? ' kb-active' : ''}`}
       data-k={card.id}
       data-s={card.keywords}
       hidden={isHidden}
@@ -583,28 +646,140 @@ export const FormulaCardView = memo(function FormulaCardView({
         </h3>
       </div>
       <div className="fmbody">
-        {card.htmlContent ? (
-          <SecondaryMathText
-            className={htmlMultiColClass}
-            content={card.htmlContent}
-            highlightTokens={activeHighlightTokens}
-          />
+        {formattedStatementContent ? (
+          <div
+            className={`fm-statement${statementRevealed || isRevealed ? ' is-revealed' : ''}`}
+            role={isSelfTestActive ? 'button' : undefined}
+            tabIndex={isSelfTestActive ? 0 : undefined}
+            aria-label={
+              isSelfTestActive
+                ? statementRevealed || isRevealed
+                  ? `Hide statement for ${card.title}`
+                  : `Reveal statement for ${card.title}`
+                : undefined
+            }
+            onClick={(e) => {
+              if (!isSelfTestActive) return;
+              e.stopPropagation();
+              setStatementRevealed((prev) => !prev);
+            }}
+            onKeyDown={(e) => {
+              if (!isSelfTestActive) return;
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                setStatementRevealed((prev) => !prev);
+              }
+            }}
+          >
+            {presentation.statementEyebrow ? (
+              <span className="fm-statement-eyebrow">{presentation.statementEyebrow}</span>
+            ) : null}
+            {presentation.statementLeadIn ? (
+              <div className="fm-statement-text">
+                <span className="fm-statement-lead">{presentation.statementLeadIn} </span>
+                <SecondaryMathText
+                  as="span"
+                  className="fm-statement-inline"
+                  content={formattedStatementContent}
+                  highlightTokens={activeHighlightTokens}
+                />
+              </div>
+            ) : (
+              <SecondaryMathText
+                className={`fm-statement-text ${htmlMultiColClass}`}
+                content={formattedStatementContent}
+                highlightTokens={activeHighlightTokens}
+              />
+            )}
+          </div>
+        ) : null}
+        {presentation.formulaHtmlContent ? (
+          <div
+            className={`fm-math-stage${formulaRevealed || isRevealed ? ' is-revealed' : ''}`}
+            role={isSelfTestActive ? 'button' : undefined}
+            tabIndex={isSelfTestActive ? 0 : undefined}
+            onClick={(e) => {
+              if (!isSelfTestActive) return;
+              e.stopPropagation();
+              setFormulaRevealed((prev) => !prev);
+            }}
+            onKeyDown={(e) => {
+              if (!isSelfTestActive) return;
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                setFormulaRevealed((prev) => !prev);
+              }
+            }}
+          >
+            <SecondaryMathText
+              className={htmlMultiColClass}
+              content={presentation.formulaHtmlContent}
+              highlightTokens={activeHighlightTokens}
+            />
+          </div>
         ) : null}
         {card.rawLatex ? (
-          <KatexMathBlock
-            latex={card.rawLatex}
-            displayMode={card.fmmDisplayMode ?? true}
-            highlightTokens={activeHighlightTokens}
-          />
+          <div
+            className={`fm-math-stage${formulaRevealed || isRevealed ? ' is-revealed' : ''}`}
+            role={isSelfTestActive ? 'button' : undefined}
+            tabIndex={isSelfTestActive ? 0 : undefined}
+            aria-label={
+              isSelfTestActive
+                ? formulaRevealed || isRevealed
+                  ? `Hide equation for ${card.title}`
+                  : `Reveal equation for ${card.title}`
+                : undefined
+            }
+            onClick={(e) => {
+              if (!isSelfTestActive) return;
+              e.stopPropagation();
+              setFormulaRevealed((prev) => !prev);
+            }}
+            onKeyDown={(e) => {
+              if (!isSelfTestActive) return;
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                setFormulaRevealed((prev) => !prev);
+              }
+            }}
+          >
+            <KatexMathBlock
+              latex={card.rawLatex}
+              displayMode={card.fmmDisplayMode ?? true}
+              highlightTokens={activeHighlightTokens}
+            />
+          </div>
         ) : null}
         {card.codeContent ? (
-          <pre className="fmcode">
-            <code
-              dangerouslySetInnerHTML={{
-                __html: highlightCppCodeToHtml(card.codeContent, activeHighlightTokens),
-              }}
-            />
-          </pre>
+          <div
+            className={`fm-math-stage${formulaRevealed || isRevealed ? ' is-revealed' : ''}`}
+            role={isSelfTestActive ? 'button' : undefined}
+            tabIndex={isSelfTestActive ? 0 : undefined}
+            onClick={(e) => {
+              if (!isSelfTestActive) return;
+              e.stopPropagation();
+              setFormulaRevealed((prev) => !prev);
+            }}
+            onKeyDown={(e) => {
+              if (!isSelfTestActive) return;
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                setFormulaRevealed((prev) => !prev);
+              }
+            }}
+          >
+            <pre className="fmcode">
+              <code
+                dangerouslySetInnerHTML={{
+                  __html: highlightCppCodeToHtml(card.codeContent, activeHighlightTokens),
+                }}
+              />
+            </pre>
+          </div>
         ) : null}
         {onSaveNote || hasNote ? (
           <div
@@ -791,7 +966,7 @@ export const FormulaCardView = memo(function FormulaCardView({
                 </button>
               ) : null}
             </div>
-            {hasCardNote && card.note ? (
+            {hasCardNote && formattedCardNote ? (
               <div
                 id={`${cardUid}-note`}
                 className={`fm-drawer fm-note-drawer${effectiveCardNoteOpen ? ' is-open' : ''}`}
@@ -802,7 +977,7 @@ export const FormulaCardView = memo(function FormulaCardView({
                   <div className="fm-drawer-body">
                     <SecondaryMathText
                       className="fmnote"
-                      content={card.note}
+                      content={formattedCardNote}
                       highlightTokens={activeHighlightTokens}
                     />
                   </div>
@@ -824,7 +999,7 @@ export const FormulaCardView = memo(function FormulaCardView({
                           key={idx}
                           as="li"
                           className=""
-                          content={step}
+                          content={isFocusMode ? formatReadableLists(step) : step}
                           highlightTokens={activeHighlightTokens}
                         />
                       ))}
@@ -835,28 +1010,20 @@ export const FormulaCardView = memo(function FormulaCardView({
             ) : null}
           </div>
         ) : null}
-        {!hideContext && (card.bodyText || card.useText) ? (
+        {!hideContext && presentation.footerPods.length > 0 ? (
           <div className="fmdet">
-            {card.bodyText ? (
+            {presentation.footerPods.map((pod) => (
               <ClampedSpecPod
-                podClassName="fmw-pod"
-                contentClassName="fmw"
-                label="PARAMETERS"
-                content={card.bodyText}
+                key={`${pod.podClassName}-${pod.label}`}
+                podClassName={pod.podClassName}
+                contentClassName={pod.contentClassName}
+                label={pod.label}
+                content={isFocusMode ? formatReadableLists(pod.content) : pod.content}
                 highlightTokens={activeHighlightTokens}
                 resetNonce={resetNonce}
+                disableClamp={isFocusMode}
               />
-            ) : null}
-            {card.useText ? (
-              <ClampedSpecPod
-                podClassName="fmu-pod"
-                contentClassName="fmu"
-                label="APPLICATION"
-                content={card.useText}
-                highlightTokens={activeHighlightTokens}
-                resetNonce={resetNonce}
-              />
-            ) : null}
+            ))}
           </div>
         ) : null}
       </div>

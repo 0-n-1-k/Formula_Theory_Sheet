@@ -92,7 +92,10 @@ html {
 details.fmt > summary:focus-visible,
 details.fmd > summary:focus-visible,
 .fm-disc-btn:focus-visible,
-.fm-spec-more-btn:focus-visible {
+.fm-spec-more-btn:focus-visible,
+.fm-statement:focus-visible,
+.fm-math-stage:focus-visible,
+.card-focus-nav-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

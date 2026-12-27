@@ -453,3 +453,239 @@
   transform: translateY(1px);
 }
 
+/* ======================== CARD FOCUS READER MODAL ======================== */
+.fmi.is-focusable {
+  cursor: pointer;
+}
+
+.card-focus-box {
+  width: min(780px, calc(100vw - 24px));
+  max-height: 86dvh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0d0f15;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+.card-focus-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0;
+}
+
+.card-focus-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.card-focus-topic {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-focus-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  min-height: 0;
+}
+
+.card-focus-scroll .fmi.is-focus-mode {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.card-focus-scroll .fmi.is-focus-mode:hover {
+  transform: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.card-focus-scroll .fmi.is-focus-mode .fmh {
+  padding: 16px 22px 14px;
+  background: transparent;
+}
+
+.card-focus-scroll .fmi.is-focus-mode .fmh-title {
+  font-size: 18px;
+  line-height: 1.38;
+  margin-top: 8px;
+}
+
+.card-focus-scroll .fmi.is-focus-mode .fmbody {
+  padding: 16px 22px 0;
+  gap: 16px;
+}
+
+.card-focus-scroll .fmi.is-focus-mode .fm-statement {
+  padding: 4px 0 4px 14px;
+}
+
+.card-focus-scroll .fmi.is-focus-mode .fm-statement-text {
+  font-size: 14.5px;
+  line-height: 1.66;
+  color: rgba(196, 202, 214, 0.9);
+}
+
+.card-focus-scroll .fmi.is-focus-mode .fmm {
+  padding: 14px 16px;
+}
+
+.card-focus-scroll .fmi.is-focus-mode .fmdet {
+  opacity: 1 !important;
+  filter: none !important;
+  margin: 4px -22px 0;
+  background: rgba(0, 0, 0, 0.28);
+  grid-template-columns: 1fr;
+}
+
+.card-focus-scroll .fmi.is-focus-mode .fm-spec-pod {
+  padding: 14px 22px 16px;
+  border-right: none;
+  gap: 6px;
+}
+
+.card-focus-scroll .fmi.is-focus-mode .fmw,
+.card-focus-scroll .fmi.is-focus-mode .fmu,
+.card-focus-scroll .fmi.is-focus-mode .fmnote,
+.card-focus-scroll .fmi.is-focus-mode .fmsteps {
+  font-size: 14px;
+  line-height: 1.66;
+  color: rgba(196, 202, 214, 0.88);
+}
+
+/* Readable Structured Numbered Lists inside Focus Reader */
+.fm-reader-intro {
+  margin: 0 0 8px;
+  color: rgba(212, 218, 228, 0.92);
+}
+
+.fm-reader-list {
+  list-style-type: decimal;
+  list-style-position: outside;
+  margin: 4px 0 2px;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fm-reader-list[type="i"] {
+  list-style-type: lower-roman;
+}
+
+.fm-reader-list li {
+  padding-left: 4px;
+  line-height: 1.64;
+}
+
+.fm-reader-list li::marker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: color-mix(in srgb, var(--course-signal, var(--accent)) 72%, var(--text-secondary));
+}
+
+.fm-reader-item-lead {
+  color: rgba(238, 241, 248, 0.96);
+  font-weight: 600;
+}
+
+.card-focus-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0;
+}
+
+.card-focus-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.card-focus-nav-btn:hover:not(:disabled) {
+  background: var(--course-signal-soft, rgba(255, 255, 255, 0.08));
+  border-color: var(--course-signal-border, rgba(255, 255, 255, 0.2));
+}
+
+.card-focus-nav-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.card-focus-counter {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 640px) {
+  .card-focus-box {
+    width: calc(100vw - 16px);
+    max-height: 90dvh;
+  }
+
+  .card-focus-scroll .fmi.is-focus-mode .fmh {
+    padding: 12px 14px 10px;
+  }
+
+  .card-focus-scroll .fmi.is-focus-mode .fmh-title {
+    font-size: 16px;
+  }
+
+  .card-focus-scroll .fmi.is-focus-mode .fmbody {
+    padding: 12px 14px 0;
+    gap: 12px;
+  }
+
+  .card-focus-scroll .fmi.is-focus-mode .fmdet {
+    margin: 4px -14px 0;
+  }
+
+  .card-focus-scroll .fmi.is-focus-mode .fm-spec-pod {
+    padding: 12px 14px 14px;
+  }
+
+  .card-focus-nav-btn {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+}
+
+

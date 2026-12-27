@@ -1,6 +1,7 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { TopicSectionRecord } from '../utils/contentParser';
 import type { FormulaCardRecord } from '../utils/formulaSearch';
+import type { CardVariant } from '../utils/theoremCardModel';
 import { FormulaCardView } from './FormulaCardView';
 
 /**
@@ -84,6 +85,12 @@ export interface TopicSectionAccordionProps {
   onCopyLatex: (latex: string) => void;
   onSaveNote: (id: string, note: string) => void;
   onCopyDeepLink: (card: FormulaCardRecord) => void;
+  onOpenFocusCard?: (
+    card: FormulaCardRecord,
+    topicTitle: string,
+    topicCards: ReadonlyArray<FormulaCardRecord>,
+    cardVariant?: CardVariant
+  ) => void;
 }
 
 export const TopicSectionAccordion = memo(function TopicSectionAccordion({
@@ -112,12 +119,90 @@ export const TopicSectionAccordion = memo(function TopicSectionAccordion({
   onCopyLatex,
   onSaveNote,
   onCopyDeepLink,
+  onOpenFocusCard,
 }: TopicSectionAccordionProps) {
   const freqScore = useMemo(() => parseFreqScore(section.freqBadge), [section.freqBadge]);
   const totalCards = section.cards.length;
   const topicPct = totalCards > 0 ? Math.round((learnedInTopic / totalCards) * 100) : 0;
 
   const rowLayout = useMemo(() => computeGridRowLayout(visibleCards), [visibleCards]);
+
+  const detailsRef = useRef<HTMLDetailsElement | null>(null);
+  const needsImmediateHydration =
+    isIndexSelected ||
+    isPrintTarget ||
+    Boolean(deepLinkFlashCardId) ||
+    Boolean(activeNavCardId);
+  const [isHydrated, setIsHydrated] = useState<boolean>(
+    () => isOpen && needsImmediateHydration
+  );
+
+  useEffect(() => {
+    if (!isOpen || sectionHidden) {
+      setIsHydrated(false);
+      return;
+    }
+    if (needsImmediateHydration) {
+      setIsHydrated(true);
+      return;
+    }
+    const el = detailsRef.current;
+    if (!el || typeof window === 'undefined') {
+      setIsHydrated(true);
+      return;
+    }
+
+    const rect = el.getBoundingClientRect();
+    const marginPx = 600;
+    if (rect.top <= window.innerHeight + marginPx && rect.bottom >= -marginPx) {
+      setIsHydrated(true);
+      return;
+    }
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setIsHydrated(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsHydrated(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(el);
+
+    const handleBeforePrint = () => {
+      setIsHydrated(true);
+      observer.disconnect();
+    };
+    window.addEventListener('beforeprint', handleBeforePrint);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('beforeprint', handleBeforePrint);
+    };
+  }, [isOpen, sectionHidden, needsImmediateHydration]);
+
+  const estimatedPlaceholderHeight = useMemo(() => {
+    const rows = Math.max(1, Math.ceil(visibleCards.length / 2));
+    return Math.min(rows * 240, 2200);
+  }, [visibleCards.length]);
+
+  const topicCardsList = useMemo(
+    () => visibleCards.map((item) => item.card),
+    [visibleCards]
+  );
+
+  const handleOpenCardFocus = useCallback(
+    (card: FormulaCardRecord, variant?: CardVariant) => {
+      onOpenFocusCard?.(card, section.title, topicCardsList, variant);
+    },
+    [onOpenFocusCard, section.title, topicCardsList]
+  );
 
   const longPressTimerRef = useRef<number | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -135,6 +220,7 @@ export const TopicSectionAccordion = memo(function TopicSectionAccordion({
 
   return (
     <details
+      ref={detailsRef}
       id={domId}
       data-c={section.course}
       style={
@@ -276,35 +362,45 @@ export const TopicSectionAccordion = memo(function TopicSectionAccordion({
         </span>
       </summary>
       {isOpen && !sectionHidden ? (
-        <div className="fmgrid fmt-body">
-          {visibleCards.map(({ card, isLearned, isStarred, isWide }, idx) => {
-            const effectiveIsWide = isWide || rowLayout.promotedWideIds.has(card.id);
+        isHydrated ? (
+          <div className="fmgrid fmt-body">
+            {visibleCards.map(({ card, isLearned, isStarred, isWide }, idx) => {
+              const effectiveIsWide = isWide || rowLayout.promotedWideIds.has(card.id);
 
-            return (
-              <FormulaCardView
-                key={`${keyPrefix}${card.id}`}
-                card={card}
-                cardIndex={idx + 1}
-                staggerIndex={idx < 8 ? idx : undefined}
-                isWide={effectiveIsWide}
-                isLearned={isLearned}
-                isStarred={isStarred}
-                noteText={notesMap?.[card.id] || ''}
-                isDeepLinkFlash={deepLinkFlashCardId === card.id}
-                isKeyboardActive={activeNavCardId === card.id}
-                isHidden={false}
-                selfTest={selfTest}
-                onToggleStar={onToggleStar}
-                onToggleLearned={onToggleLearned}
-                onCopyLatex={onCopyLatex}
-                onSaveNote={onSaveNote}
-                onCopyDeepLink={onCopyDeepLink}
-                highlightTokens={highlightTokens}
-                resetNonce={resetNonce}
-              />
-            );
-          })}
-        </div>
+              return (
+                <FormulaCardView
+                  key={`${keyPrefix}${card.id}`}
+                  card={card}
+                  cardIndex={idx + 1}
+                  staggerIndex={idx < 8 ? idx : undefined}
+                  isWide={effectiveIsWide}
+                  isLearned={isLearned}
+                  isStarred={isStarred}
+                  noteText={notesMap?.[card.id] || ''}
+                  isDeepLinkFlash={deepLinkFlashCardId === card.id}
+                  isKeyboardActive={activeNavCardId === card.id}
+                  isHidden={false}
+                  selfTest={selfTest}
+                  onToggleStar={onToggleStar}
+                  onToggleLearned={onToggleLearned}
+                  onCopyLatex={onCopyLatex}
+                  onSaveNote={onSaveNote}
+                  onCopyDeepLink={onCopyDeepLink}
+                  onOpenFocus={onOpenFocusCard ? handleOpenCardFocus : undefined}
+                  highlightTokens={highlightTokens}
+                  cardVariant={keyPrefix.startsWith('thm') ? 'theorem' : undefined}
+                  resetNonce={resetNonce}
+                />
+              );
+            })}
+          </div>
+        ) : (
+          <div
+            className="fmgrid-placeholder"
+            aria-hidden="true"
+            style={{ minHeight: `${estimatedPlaceholderHeight}px` }}
+          />
+        )
       ) : null}
     </details>
   );

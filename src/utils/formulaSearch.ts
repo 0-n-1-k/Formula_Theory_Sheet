@@ -14,6 +14,7 @@ export interface FormulaCardRecord {
   keywords: string;
   rawLatex: string;
   fmmDisplayMode?: boolean;
+  statement?: string;
   htmlContent?: string;
   codeContent?: string;
   bodyText: string;

@@ -13,6 +13,11 @@ details.fmt[open] > .fmt-body {
   animation: cardReveal var(--dur-med) var(--ease-out);
 }
 
+.fmgrid-placeholder {
+  background: rgba(6, 7, 11, 0.78);
+  min-width: 0;
+}
+
 body.single-col .fmgrid,
 body.single-col details.fmt[open] > .fmgrid,
 body.single-col details.fmt[open] > .fmt-body,
@@ -280,6 +285,16 @@ mark.fm-hl {
 
 /* Desktop 2-column row balance: center .fmm and share slack cleanly with .fmdet */
 @media (min-width: 961px) {
+  body:not(.single-col) .fmgrid:not(.single-col) .fmi:not(.is-wide) .fmbody > .fm-math-stage,
+  body:not(.single-col) details.fmt[open] > .fmt-body .fmi:not(.is-wide) .fmbody > .fm-math-stage {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    min-width: 0;
+  }
+
+  body:not(.single-col) .fmgrid:not(.single-col) .fmi:not(.is-wide) .fmbody > .fm-math-stage > .fmm,
+  body:not(.single-col) details.fmt[open] > .fmt-body .fmi:not(.is-wide) .fmbody > .fm-math-stage > .fmm,
   body:not(.single-col) .fmgrid:not(.single-col) .fmi:not(.is-wide) .fmbody > .fmm,
   body:not(.single-col) details.fmt[open] > .fmt-body .fmi:not(.is-wide) .fmbody > .fmm {
     display: flex;
@@ -294,22 +309,66 @@ mark.fm-hl {
   }
 }
 
-/* Self-Test Blur Mode */
-body.self-test .fmbody .fmm,
-body.self-test .fmbody .fmcode,
-body.self-test .fmbody .fmhtml {
+/* Matte Theorem Statement Block */
+.fm-statement {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 0 2px 11px;
+  border-left: 1.5px solid color-mix(in srgb, var(--course-signal, var(--accent)) 55%, rgba(255, 255, 255, 0.14));
+  min-width: 0;
+}
+
+.fm-statement-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--course-signal, var(--accent)) 72%, var(--text-secondary));
+  line-height: 1.2;
+}
+
+.fm-statement-text {
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: rgba(182, 188, 200, 0.86);
+  min-width: 0;
+}
+
+.fm-statement-lead,
+.fm-statement-text b,
+.fm-statement-text strong {
+  color: rgba(234, 238, 246, 0.94);
+  font-weight: 600;
+}
+
+.fm-math-stage {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Self-Test Blur Mode (independent statement vs. equation reveal) */
+body.self-test .fmbody .fm-statement,
+body.self-test .fmbody .fm-math-stage,
+body.self-test .fmbody > .fmm,
+body.self-test .fmbody > .fmcode,
+body.self-test .fmbody > .fmhtml {
   filter: blur(7px);
   user-select: none;
   cursor: pointer;
   transition: filter var(--dur-fast) var(--ease-out);
 }
 
-body.self-test .fmi:hover .fmbody .fmm,
-body.self-test .fmi:hover .fmbody .fmcode,
-body.self-test .fmi:hover .fmbody .fmhtml,
-body.self-test .fmi.revealed .fmbody .fmm,
-body.self-test .fmi.revealed .fmbody .fmcode,
-body.self-test .fmi.revealed .fmbody .fmhtml {
+body.self-test .fmbody .fm-statement:hover,
+body.self-test .fmbody .fm-statement.is-revealed,
+body.self-test .fmbody .fm-math-stage:hover,
+body.self-test .fmbody .fm-math-stage.is-revealed,
+body.self-test .fmi.revealed .fmbody .fm-statement,
+body.self-test .fmi.revealed .fmbody .fm-math-stage,
+body.self-test .fmi.revealed .fmbody > .fmm,
+body.self-test .fmi.revealed .fmbody > .fmcode,
+body.self-test .fmi.revealed .fmbody > .fmhtml {
   filter: blur(0);
   user-select: auto;
 }

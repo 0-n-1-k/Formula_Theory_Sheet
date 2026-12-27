@@ -75,6 +75,8 @@ import { TopicContextMenu } from './components/TopicContextMenu';
 import { OnboardingTour } from './components/OnboardingTour';
 import { OfflineIndicator } from './components/PWAControls';
 import { ShortcutsModal } from './components/ShortcutsModal';
+import { CardFocusModal } from './components/CardFocusModal';
+import type { CardVariant } from './utils/theoremCardModel';
 import { WorkspaceErrorBoundary } from './components/WorkspaceErrorBoundary';
 import {
   computeCardLengthScore,
@@ -508,6 +510,65 @@ export default function App() {
       )[0]?.id ?? ''
   );
   const [resetNonce, setResetNonce] = useState<number>(0);
+  const [focusedCardSession, setFocusedCardSession] = useState<{
+    cardId: string;
+    topicTitle: string;
+    cards: ReadonlyArray<FormulaCardRecord>;
+    cardVariant?: CardVariant;
+  } | null>(null);
+
+  const handleOpenFocusCard = useCallback(
+    (
+      card: FormulaCardRecord,
+      topicTitle: string,
+      topicCards: ReadonlyArray<FormulaCardRecord>,
+      cardVariant?: CardVariant
+    ) => {
+      setFocusedCardSession({
+        cardId: card.id,
+        topicTitle,
+        cards: topicCards.length > 0 ? topicCards : [card],
+        cardVariant,
+      });
+    },
+    []
+  );
+
+  const handleCloseFocusCard = useCallback(() => {
+    setFocusedCardSession(null);
+  }, []);
+
+  const focusedCardResolved = useMemo(() => {
+    if (!focusedCardSession) return null;
+    const idx = focusedCardSession.cards.findIndex(
+      (c) => c.id === focusedCardSession.cardId
+    );
+    const safeIdx = idx >= 0 ? idx : 0;
+    const card = focusedCardSession.cards[safeIdx] ?? null;
+    if (!card) return null;
+    return {
+      card,
+      cardIndex: safeIdx,
+      totalInTopic: focusedCardSession.cards.length,
+      topicTitle: focusedCardSession.topicTitle,
+      cardVariant: focusedCardSession.cardVariant,
+    };
+  }, [focusedCardSession]);
+
+  const handleStepFocusCard = useCallback((delta: -1 | 1) => {
+    setFocusedCardSession((prev) => {
+      if (!prev || prev.cards.length <= 1) return prev;
+      const idx = prev.cards.findIndex((c) => c.id === prev.cardId);
+      const nextIdx = (idx >= 0 ? idx : 0) + delta;
+      if (nextIdx < 0 || nextIdx >= prev.cards.length) return prev;
+      return { ...prev, cardId: prev.cards[nextIdx].id };
+    });
+  }, []);
+
+  // Close focus modal when switching tabs or terms
+  useEffect(() => {
+    setFocusedCardSession(null);
+  }, [persisted.tab, activeTermId]);
 
   const [openTopics, setOpenTopics] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
@@ -1565,7 +1626,7 @@ export default function App() {
       status: 'unlearned',
       tab: prev.tab === 'prac' ? 'fm' : prev.tab,
     }));
-    showToast('PRIORITY UNLEARNED ACTIVE: IMPORTANT UNLEARNED CARDS');
+    showToast('PRIORITY UNLEARNED ACTIVE: 5/5 UNLEARNED CARDS');
   }, [isCramSprintActive, setPersisted, showToast]);
 
   const handlePrintSheet = useCallback(
@@ -1637,22 +1698,24 @@ export default function App() {
         : persisted.tab === 'fm'
         ? [...fmSections, ...genSections]
         : [...thmSections, ...genSections];
-      setOpenTopics((prev) => {
-        const next = { ...prev };
-        for (const sec of targetSections) {
-          next[sec.id] = expand;
-        }
-        return next;
-      });
-      if (deferredTokens.length > 0) {
-        setSearchToggledTopics(() => {
-          const next: Record<string, boolean> = {};
+      React.startTransition(() => {
+        setOpenTopics((prev) => {
+          const next = { ...prev };
           for (const sec of targetSections) {
             next[sec.id] = expand;
           }
           return next;
         });
-      }
+        if (deferredTokens.length > 0) {
+          setSearchToggledTopics(() => {
+            const next: Record<string, boolean> = {};
+            for (const sec of targetSections) {
+              next[sec.id] = expand;
+            }
+            return next;
+          });
+        }
+      });
       setToolsOpen(false);
       showToast(expand ? 'ALL TOPICS EXPANDED' : 'ALL TOPICS COLLAPSED');
     },
@@ -1744,7 +1807,7 @@ export default function App() {
     setHighYieldOnly(next);
     showToast(
       next
-        ? 'SHOWING IMPORTANT TOPICS ONLY'
+        ? 'SHOWING PRIORITY TOPICS ONLY'
         : 'SHOWING ALL SYLLABUS TOPICS'
     );
   }, [highYieldOnly, showToast]);
@@ -2465,6 +2528,7 @@ export default function App() {
             onCopyLatex={handleCopyLatex}
             onSaveNote={handleSaveNote}
             onCopyDeepLink={handleCopyDeepLink}
+            onOpenFocusCard={handleOpenFocusCard}
           />
 
           <FormulaWorkspace
@@ -2494,6 +2558,7 @@ export default function App() {
             onCopyLatex={handleCopyLatex}
             onSaveNote={handleSaveNote}
             onCopyDeepLink={handleCopyDeepLink}
+            onOpenFocusCard={handleOpenFocusCard}
           />
 
           <PracticeWorkspace
@@ -2672,6 +2737,39 @@ export default function App() {
         onCopyTopicLink={handleTopicCopyLink}
         onCopyAllFormulas={handleTopicCopyAllFormulas}
         onPrintTopic={handleTopicPrint}
+      />
+
+      <CardFocusModal
+        card={focusedCardResolved?.card ?? null}
+        cardVariant={focusedCardResolved?.cardVariant}
+        cardIndex={focusedCardResolved?.cardIndex ?? 0}
+        totalInTopic={focusedCardResolved?.totalInTopic ?? 0}
+        topicTitle={focusedCardResolved?.topicTitle ?? ''}
+        isLearned={
+          focusedCardResolved
+            ? Boolean(persisted.learned[focusedCardResolved.card.id])
+            : false
+        }
+        isStarred={
+          focusedCardResolved
+            ? Boolean(persisted.starred[focusedCardResolved.card.id])
+            : false
+        }
+        noteText={
+          focusedCardResolved
+            ? persisted.notes?.[focusedCardResolved.card.id] || ''
+            : ''
+        }
+        hideContext={Boolean(persisted.hideDetails)}
+        highlightTokens={activeHighlightTokensForTab}
+        onClose={handleCloseFocusCard}
+        onPrev={() => handleStepFocusCard(-1)}
+        onNext={() => handleStepFocusCard(1)}
+        onToggleStar={handleToggleStar}
+        onToggleLearned={handleToggleLearned}
+        onCopyLatex={handleCopyLatex}
+        onSaveNote={handleSaveNote}
+        onCopyDeepLink={handleCopyDeepLink}
       />
 
       <GlobalTooltip />
