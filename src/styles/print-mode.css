@@ -20,6 +20,7 @@
   }
 
   .course-ledger-group,
+  details.fmt,
   .fmi,
   .fmgrid {
     content-visibility: visible !important;

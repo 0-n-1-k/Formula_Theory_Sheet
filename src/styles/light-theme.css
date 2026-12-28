@@ -282,6 +282,57 @@ html[data-theme="light"] .term-switcher-item:hover {
 html[data-theme="light"] .dropdown-item.active,
 html[data-theme="light"] .term-switcher-item.is-active {
   background: var(--course-signal-soft);
+  border-color: var(--course-signal-border);
+}
+
+html[data-theme="light"] .term-switcher-item.is-active:hover {
+  background: color-mix(in srgb, var(--course-signal, var(--accent)) 14%, #ffffff);
+}
+
+html[data-theme="light"] .term-switcher-item.is-soon {
+  opacity: 0.72;
+}
+
+html[data-theme="light"] .term-switcher-item.is-soon:hover {
+  opacity: 0.92;
+  background: rgba(15, 23, 42, 0.045);
+}
+
+html[data-theme="light"] .term-switcher-title {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .term-switcher-summary {
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .term-switcher-pill.is-active {
+  background: rgba(21, 128, 61, 0.12);
+  border: 1px solid rgba(21, 128, 61, 0.34);
+  color: #15803d;
+}
+
+html[data-theme="light"] .term-switcher-dot {
+  background: #16a34a;
+  box-shadow: none;
+}
+
+html[data-theme="light"] .term-switcher-pill.is-open {
+  background: var(--course-signal-soft);
+  border: 1px solid var(--course-signal-border);
+  color: var(--course-signal);
+}
+
+html[data-theme="light"] .term-switcher-pill.is-soon {
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .pwa-install-icon {
+  filter: none;
+  mix-blend-mode: normal;
+  opacity: 0.88;
 }
 
 html[data-theme="light"] .settings-toggle-pill {
@@ -308,12 +359,19 @@ html[data-theme="light"] kbd {
 /* Doomsday / Exam Goal Drawer */
 html[data-theme="light"] .goal {
   background: #f6f5f0;
+  border-top: 1px solid rgba(15, 23, 42, 0.09);
   border-bottom: 1px solid rgba(15, 23, 42, 0.1);
 }
 
+html[data-theme="light"] #pb,
 html[data-theme="light"] .goal-prog,
 html[data-theme="light"] .prog-bar {
-  background: rgba(15, 23, 42, 0.1);
+  background: rgba(15, 23, 42, 0.11);
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: none;
+}
+
+html[data-theme="light"] #pf {
   box-shadow: none;
 }
 
@@ -356,19 +414,132 @@ html[data-theme="light"] .search-wrap.has-query #fmq {
 }
 
 html[data-theme="light"] .search-count-badge,
-html[data-theme="light"] #fmcnt {
+html[data-theme="light"] #fmcnt,
+html[data-theme="light"] .fmstat {
   background: #eeede7;
-  border-color: rgba(15, 23, 42, 0.12);
+  border: 1px solid rgba(15, 23, 42, 0.12);
   color: var(--text-secondary);
+}
+
+html[data-theme="light"] .search-wrap.has-query .fmstat {
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal-border);
+  color: var(--course-signal);
+}
+
+html[data-theme="light"] .search-wrap.zero-match .fmstat {
+  background: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.36);
+  color: #b91c1c;
 }
 
 html[data-theme="light"] .search-clear-btn {
-  color: var(--text-secondary);
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal-border);
+  color: var(--course-signal);
 }
 
 html[data-theme="light"] .search-clear-btn:hover {
-  background: rgba(15, 23, 42, 0.08);
+  background: var(--course-signal);
+  border-color: var(--course-signal);
+  color: #ffffff;
+}
+
+/* Search History & Quick Shortcuts Dropdown */
+html[data-theme="light"] .search-history-dropdown {
+  background: #fbfaf7 !important;
+  border: 1px solid rgba(15, 23, 42, 0.15) !important;
+  box-shadow: var(--shadow-dropdown) !important;
   color: var(--text-primary);
+}
+
+html[data-theme="light"] .sh-label {
+  color: var(--text-tertiary);
+}
+
+html[data-theme="light"] .sh-clear-all {
+  color: var(--course-signal, var(--accent));
+}
+
+html[data-theme="light"] .sh-clear-all:hover {
+  background: var(--course-signal-soft);
+  color: var(--course-signal, var(--accent));
+}
+
+html[data-theme="light"] .sh-item:hover {
+  background: rgba(15, 23, 42, 0.055);
+}
+
+html[data-theme="light"] .sh-item-query {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .sh-item-del {
+  color: var(--text-tertiary);
+}
+
+html[data-theme="light"] .sh-item-del:hover {
+  color: #b91c1c;
+  border-color: rgba(220, 38, 38, 0.34);
+  background: rgba(220, 38, 38, 0.08);
+}
+
+html[data-theme="light"] .sh-shortcuts {
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .sh-shortcut-pill {
+  background: #f3f2ed;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .sh-shortcut-pill:hover {
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal-border);
+  color: var(--course-signal, var(--accent));
+}
+
+/* Empty State & Corpus Loading Cards */
+html[data-theme="light"] .search-empty-state {
+  background: #fbfaf7;
+  border: 1px dashed rgba(15, 23, 42, 0.22);
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .search-empty-state .ntype-badge {
+  color: var(--course-signal, var(--accent));
+  background: var(--course-signal-soft);
+  border: 1px solid var(--course-signal-border);
+  padding: 3px 10px;
+  border-radius: var(--radius-badge);
+}
+
+html[data-theme="light"] .search-empty-state h3,
+html[data-theme="light"] .search-empty-state strong {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .search-empty-state p {
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .search-empty-state .sb-btn {
+  background: #f3f2ed;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .search-empty-state .sb-btn:hover {
+  background: var(--course-signal-soft) !important;
+  border-color: var(--course-signal-border);
+  color: var(--course-signal, var(--accent));
+}
+
+html[data-theme="light"] .corpus-loading-state {
+  background: #fbfaf7;
+  border: 1px solid rgba(15, 23, 42, 0.13);
 }
 
 html[data-theme="light"] #thmTypeGroup,
@@ -504,15 +675,20 @@ html[data-theme="light"] .bento-status-strip {
   box-shadow: none !important;
 }
 
-html[data-theme="light"] .bento-status-seg {
+html[data-theme="light"] .bento-status-seg,
+html[data-theme="light"] .bento-status-btn {
   color: var(--text-secondary);
+  background: transparent;
 }
 
-html[data-theme="light"] .bento-status-seg:hover {
+html[data-theme="light"] .bento-status-seg:hover,
+html[data-theme="light"] .bento-status-btn:hover {
   color: var(--text-primary);
+  background: rgba(15, 23, 42, 0.05);
 }
 
-html[data-theme="light"] .bento-status-seg.active {
+html[data-theme="light"] .bento-status-seg.active,
+html[data-theme="light"] .bento-status-btn.active {
   background: #ffffff !important;
   border-color: var(--course-signal-border) !important;
   color: var(--course-signal) !important;
@@ -520,9 +696,18 @@ html[data-theme="light"] .bento-status-seg.active {
 }
 
 html[data-theme="light"] .bento-action-badge,
-html[data-theme="light"] .bento-status-badge {
+html[data-theme="light"] .bento-status-badge,
+html[data-theme="light"] .bento-chip-count {
   background: rgba(15, 23, 42, 0.08);
+  border-color: rgba(15, 23, 42, 0.1);
   color: var(--text-secondary);
+}
+
+html[data-theme="light"] .bento-status-btn.active .bento-chip-count,
+html[data-theme="light"] .bento-action-chip.active .bento-chip-count {
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal-border);
+  color: var(--course-signal);
 }
 
 /* ======================== TOPIC LEDGERS ======================== */
@@ -904,9 +1089,11 @@ html[data-theme="light"] .fmu {
 
 /* Search Keyword Highlight */
 html[data-theme="light"] mark.fm-hl,
-html[data-theme="light"] .fmm mark.fm-hl {
+html[data-theme="light"] .fmm mark.fm-hl,
+html[data-theme="light"] mark.search-hl {
   background: rgba(250, 204, 21, 0.45);
   color: #14161c;
+  border: none;
   border-bottom: 1.5px solid #ca8a04;
 }
 
@@ -957,6 +1144,92 @@ html[data-theme="light"] .sb-item.active,
 html[data-theme="light"] .sbl.active {
   background: var(--course-signal-soft);
   color: var(--course-signal);
+}
+
+/* Mobile Sidebar Semester Switcher & Course Grid */
+html[data-theme="light"] .sb-phone-brand-row {
+  background: #f6f5f0;
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .sb-phone-term-btn.ntype-emblem {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .sb-phone-term-btn.ntype-emblem:hover,
+html[data-theme="light"] .sb-phone-term-btn.ntype-emblem.active,
+html[data-theme="light"] .sb-phone-term-btn.ntype-emblem[aria-expanded="true"] {
+  background: var(--course-signal-soft) !important;
+  color: var(--course-signal, var(--accent)) !important;
+  box-shadow: inset 0 -2px 0 var(--course-signal, var(--accent)) !important;
+}
+
+html[data-theme="light"] .sb-phone-term-caret {
+  color: var(--course-signal, var(--accent));
+}
+
+html[data-theme="light"] .sb-phone-term-list {
+  background: #f4f3ee !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.11) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] .sb-phone-term-list .term-switcher-header {
+  border-bottom-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .sb-phone-term-list .term-switcher-item {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .sb-phone-term-list .term-switcher-item:hover {
+  background: rgba(15, 23, 42, 0.055);
+}
+
+html[data-theme="light"] .sb-phone-term-list .term-switcher-item.is-active {
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal-border);
+}
+
+html[data-theme="light"] .sb-phone-courses {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .sb-phone-course-btn {
+  background: #f3f2ed;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .sb-phone-course-btn:hover {
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal-border);
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .sb-phone-course-btn:active {
+  box-shadow: none;
+}
+
+html[data-theme="light"] .sb-phone-course-btn.active {
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal);
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .sb-phone-course-code {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .sb-phone-course-btn.active .sb-phone-course-code {
+  color: var(--course-signal);
+}
+
+html[data-theme="light"] .sb-phone-course-name {
+  color: var(--text-secondary);
 }
 
 /* ======================== MODALS, FOCUS READER & FLASHCARDS ======================== */
@@ -1160,10 +1433,184 @@ html[data-theme="light"] .floating-keycap:hover {
 /* ======================== PRACTICE WORKSPACE & HUD ======================== */
 html[data-theme="light"] .prac-card,
 html[data-theme="light"] .prac-panel,
-html[data-theme="light"] .fs-hud-drawer {
+html[data-theme="light"] .fs-hud-drawer,
+html[data-theme="light"] .practice-toolbar,
+html[data-theme="light"] .practice-slot-card {
   background: #fbfaf7;
   border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: none;
   color: var(--text-primary);
+}
+
+html[data-theme="light"] .practice-course-bar,
+html[data-theme="light"] .practice-slot-header {
+  border-bottom-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] .practice-course-btn {
+  border-right-color: rgba(15, 23, 42, 0.08);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .practice-course-btn:hover {
+  color: var(--text-primary);
+  background: rgba(15, 23, 42, 0.04);
+}
+
+html[data-theme="light"] .practice-course-btn.active {
+  background: color-mix(in srgb, var(--course-signal, var(--accent)) 9%, #ffffff);
+  color: var(--text-primary);
+  box-shadow: inset 0 -2px 0 var(--course-signal, var(--accent));
+}
+
+html[data-theme="light"] .practice-module-bar {
+  background: #f6f5f0;
+}
+
+html[data-theme="light"] .practice-mod-btn {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.13);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .practice-mod-btn:hover {
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal-border);
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .practice-mod-btn.active {
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal);
+  color: var(--course-signal);
+}
+
+html[data-theme="light"] .practice-topic-item,
+html[data-theme="light"] .practice-pending-topic-chip {
+  background: #f4f3ee;
+  border-color: rgba(15, 23, 42, 0.11);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .practice-viewer-shell.is-pending:not(.is-fullscreen) {
+  background: #f4f3ee;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .practice-pending-cta {
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal-border);
+  color: var(--course-signal);
+}
+
+html[data-theme="light"] .practice-pending-cta:hover {
+  background: var(--course-signal);
+  border-color: var(--course-signal);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .fs-hud-pull-tab {
+  background: rgba(251, 250, 247, 0.96);
+  border-color: var(--course-signal-border);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-dropdown);
+}
+
+html[data-theme="light"] .fs-hud-pull-tab:hover {
+  background: #ffffff;
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] #fsSearchHud {
+  background: rgba(251, 250, 247, 0.98);
+  border-bottom-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 20px 52px -12px rgba(15, 23, 42, 0.22);
+}
+
+html[data-theme="light"] .fs-hud-scope-strip {
+  background: #eeede7;
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .fs-hud-scope-btn {
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .fs-hud-scope-btn.active {
+  background: #ffffff;
+  border-color: var(--course-signal-border);
+  color: var(--course-signal);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .fs-hud-back-btn {
+  color: var(--course-signal);
+}
+
+html[data-theme="light"] .fs-hud-shortcut-pill,
+html[data-theme="light"] .fs-scope-toggle-pill,
+html[data-theme="light"] .fs-topic-scroll-btn,
+html[data-theme="light"] .fs-topic-pill,
+html[data-theme="light"] .fs-hud-close-btn,
+html[data-theme="light"] .fs-search-clear-btn,
+html[data-theme="light"] .fs-hud-load-more-btn,
+html[data-theme="light"] .fm-hud-btn {
+  background: #f3f2ed;
+  border-color: rgba(15, 23, 42, 0.13);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .fs-hud-shortcut-pill:hover,
+html[data-theme="light"] .fs-hud-shortcut-pill.active,
+html[data-theme="light"] .fs-scope-toggle-pill.active,
+html[data-theme="light"] .fs-topic-pill.active,
+html[data-theme="light"] .fm-hud-btn.on,
+html[data-theme="light"] .fm-pin-btn.on {
+  background: var(--course-signal-soft);
+  border-color: var(--course-signal);
+  color: var(--course-signal);
+}
+
+html[data-theme="light"] .fs-topic-pill.active .fs-topic-pill-count {
+  color: var(--course-signal);
+}
+
+html[data-theme="light"] #fsFmq {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .fs-hud-count-pill {
+  background: #eeede7;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .fs-search-hud .fmi,
+html[data-theme="light"] .fs-pinned-card {
+  background: #fbfaf7;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: var(--shadow-dropdown);
+}
+
+html[data-theme="light"] .fs-pinned-header {
+  background: #f4f3ee;
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .fs-pin-icon-btn {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .pdf-floating-controls {
+  background: rgba(251, 250, 247, 0.94);
+  border-color: rgba(15, 23, 42, 0.15);
+  box-shadow: var(--shadow-dropdown);
 }
 
 /* ======================== MOBILE HEADER LIGHT POLISH ======================== */
@@ -1291,8 +1738,25 @@ html[data-theme="light"] .fs-hud-drawer {
   transform: scale(1) rotate(0deg);
 }
 
-/* Suppress per-surface CSS transitions on top-level chrome/cards during desktop View Transition
-   snapshot tick without using a universal * selector that invalidates thousands of KaTeX spans */
+/* Pure GPU Compositor Radial Veil Sweep Overlay (mobile, tablet, low-spec, heavy DOM) */
+.theme-veil-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99990;
+  border-radius: 50%;
+  pointer-events: none;
+  contain: strict;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.theme-veil-overlay[hidden] {
+  display: none !important;
+}
+
+/* Suppress per-surface CSS transitions on top-level chrome/controls/cards during polarity
+   flips without using a universal * selector that invalidates thousands of KaTeX spans */
 html.is-theme-vt body,
 html.is-theme-vt .top-chrome,
 html.is-theme-vt #fmbar,
@@ -1300,7 +1764,38 @@ html.is-theme-vt .command-deck,
 html.is-theme-vt .course-ledger-sheet,
 html.is-theme-vt .fmi,
 html.is-theme-vt .fmi .fmdet,
-html.is-theme-vt .sidebar {
+html.is-theme-vt .sidebar,
+html.is-theme-switching body,
+html.is-theme-switching .top-chrome,
+html.is-theme-switching #fmbar,
+html.is-theme-switching #fmq,
+html.is-theme-switching .fmstat,
+html.is-theme-switching .tab,
+html.is-theme-switching .tab .tn,
+html.is-theme-switching .sb-btn,
+html.is-theme-switching .ntype-emblem,
+html.is-theme-switching .command-deck,
+html.is-theme-switching .bento-course-cell,
+html.is-theme-switching .bento-action-chip,
+html.is-theme-switching .bento-launch-btn,
+html.is-theme-switching .bento-status-btn,
+html.is-theme-switching .chip-btn,
+html.is-theme-switching .course-ledger-sheet,
+html.is-theme-switching details.fmt > summary,
+html.is-theme-switching .fmi,
+html.is-theme-switching .fmi .fmdet,
+html.is-theme-switching .fmm,
+html.is-theme-switching .fmnote,
+html.is-theme-switching .fmst,
+html.is-theme-switching .fmcp,
+html.is-theme-switching .fml,
+html.is-theme-switching .fm-note-btn,
+html.is-theme-switching .sidebar,
+html.is-theme-switching .sb-phone-course-btn,
+html.is-theme-switching .search-history-dropdown,
+html.is-theme-switching .practice-toolbar,
+html.is-theme-switching .practice-course-btn,
+html.is-theme-switching .practice-mod-btn {
   transition: none !important;
 }
 
@@ -1336,6 +1831,10 @@ html.is-theme-vt .sidebar {
   .theme-eclipse-cutout,
   .theme-eclipse-rays {
     transition: none !important;
+  }
+
+  .theme-veil-overlay {
+    display: none !important;
   }
 
   ::view-transition-old(root),

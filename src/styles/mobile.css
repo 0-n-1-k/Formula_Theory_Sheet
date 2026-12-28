@@ -597,9 +597,18 @@
 }
 
 /* ======================== MOBILE / LOW-POWER GPU PERFORMANCE ======================== */
-/* Replace stacked backdrop-filter blurs and full-viewport fixed ambient layers with
-   crisp matte fills on phones and touch devices to keep scrolling and theme flips at 60fps. */
+/* Replace stacked backdrop-filter blurs, fixed multi-gradient ambient layers, and hover-only
+   color/background transitions with crisp matte fills on phones and touch devices to keep
+   scrolling and GPU radial-veil theme flips at 60fps. */
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  html {
+    text-rendering: optimizeSpeed;
+  }
+
+  body::before {
+    background-image: none;
+  }
+
   body::after,
   .command-deck-field-canvas {
     display: none !important;
@@ -612,6 +621,8 @@
   .sidebar-backdrop,
   .term-switcher-menu,
   .tools-dropdown,
+  .search-history-dropdown,
+  .practice-toolbar,
   .modal-backdrop,
   #globalTooltip {
     backdrop-filter: none !important;
@@ -651,8 +662,30 @@
     animation: none;
   }
 
-  /* Avoid hover transition repaints on cards during mobile theme flips */
-  .fmi {
+  /* Suppress hover-only non-composited transitions on phones so theme switches never
+     trigger 150+ simultaneous color/background/border animations across visible controls */
+  .fmi,
+  .fmi .fmdet,
+  .fmm,
+  .fmnote,
+  details.fmt > summary,
+  .tab,
+  .tab .tn,
+  .sb-btn,
+  .ntype-emblem,
+  .bento-course-cell,
+  .bento-action-chip,
+  .bento-launch-btn,
+  .bento-status-btn,
+  .chip-btn,
+  .fmst,
+  .fmcp,
+  .fml,
+  .fm-note-btn,
+  .search-wrap #fmq,
+  .fmstat,
+  .sb-phone-course-btn {
     transition: none;
   }
 }
+

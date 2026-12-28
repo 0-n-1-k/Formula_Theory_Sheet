@@ -73,3 +73,42 @@ export function resolveSweepOriginMetrics(
 
   return { x, y, r };
 }
+
+export const THEME_VEIL_BASE_DIAMETER_PX = 120;
+
+export interface RadialVeilMetrics {
+  offsetX: number;
+  offsetY: number;
+  targetScale: number;
+}
+
+/**
+ * Computes GPU compositor transform parameters for a lightweight 120x120 circular veil
+ * centered at (x, y) that scales cleanly to cover the farthest viewport corner.
+ */
+export function computeRadialVeilMetrics(
+  x: number,
+  y: number,
+  radiusPx: number,
+  baseDiameterPx: number = THEME_VEIL_BASE_DIAMETER_PX
+): RadialVeilMetrics {
+  const safeDiameter = Math.max(16, baseDiameterPx);
+  const baseRadius = safeDiameter / 2;
+  const safeRadius = Math.max(baseRadius, radiusPx);
+  const targetScale = Number(((safeRadius * 1.06) / baseRadius).toFixed(3));
+
+  return {
+    offsetX: Math.round(x - baseRadius),
+    offsetY: Math.round(y - baseRadius),
+    targetScale: Math.max(1, targetScale),
+  };
+}
+
+export function resolveNextThemeMode<T extends 'dark' | 'light'>(
+  currentTheme: T,
+  pendingTheme: T | null
+): 'dark' | 'light' {
+  const effectiveTheme = pendingTheme ?? currentTheme;
+  return effectiveTheme === 'light' ? 'dark' : 'light';
+}
+

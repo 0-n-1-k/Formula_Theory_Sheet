@@ -124,6 +124,8 @@ details.fmt {
   margin: 0;
   overflow: hidden;
   contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 48px;
 }
 
 .course-ledger-sheet details.fmt:last-child {
