@@ -15,8 +15,6 @@
 .course-ledger-group {
   margin-bottom: 22px;
   min-width: 0;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 280px;
 }
 
 .course-ledger-group:last-child {
@@ -124,8 +122,6 @@ details.fmt {
   margin: 0;
   overflow: hidden;
   contain: layout style;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 48px;
 }
 
 .course-ledger-sheet details.fmt:last-child {

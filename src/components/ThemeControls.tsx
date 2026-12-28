@@ -3,7 +3,7 @@ import { useThemeMode } from '../hooks/useThemeMode';
 
 /**
  * Isolated theme switch button subscribed directly to the external theme store.
- * Clicking it updates only this button and the settings menu row — never App.tsx or cards.
+ * Clicking it updates only this button and the settings menu row, never App.tsx or cards.
  */
 export const ThemeToggleButton = memo(function ThemeToggleButton() {
   const { themeMode, toggleThemeMode } = useThemeMode();

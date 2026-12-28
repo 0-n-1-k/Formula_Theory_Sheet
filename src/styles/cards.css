@@ -53,8 +53,9 @@ body.single-col details.fmt[open] > .fmt-body,
 .fs-search-hud .fmi,
 .fs-pinned-card,
 .fs-pinned-card .fmi,
-.card-focus-modal .fmi,
-.flashcard-modal .fmi {
+.fcm .fmi,
+.card-focus-box .fmi,
+.fmi.is-focus-mode {
   content-visibility: visible;
 }
 
