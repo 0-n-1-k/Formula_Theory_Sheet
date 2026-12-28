@@ -1,1 +1,2 @@
 https://formula-theory-sheet.vercel.app/
+https://formula-theory-sheet.vercel.app/?term=l1t2
