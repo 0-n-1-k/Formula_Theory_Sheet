@@ -182,7 +182,12 @@ export const GlobalTooltip: React.FC = () => {
       if (!supportsFineHoverPointer()) return;
       const trigger = findTooltipTrigger(e.target);
       if (!trigger) return;
-      // Show on keyboard focus or focusable controls, skip if already active
+      // Only show tooltip on keyboard focus (:focus-visible), never on mouse/touch click focus
+      try {
+        if (!trigger.matches(':focus-visible')) return;
+      } catch {
+        // Ignore unsupported selector engines
+      }
       if (trigger === activeTriggerRef.current && isVisibleRef.current) return;
       showForTrigger(trigger);
     };

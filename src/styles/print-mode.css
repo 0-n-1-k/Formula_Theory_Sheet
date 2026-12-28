@@ -19,6 +19,13 @@
     transition: none !important;
   }
 
+  .course-ledger-group,
+  .fmi,
+  .fmgrid {
+    content-visibility: visible !important;
+    contain: none !important;
+  }
+
   html,
   body {
     background: #ffffff !important;

@@ -248,8 +248,7 @@
   .fmi:hover .fmdet,
   .fmi:focus-within .fmdet,
   .fmi.revealed .fmdet,
-  .fmi .fmdet:has(mark.fm-hl),
-  .fmi .fmdet:has(mark.search-hl) {
+  .fmi .fmdet.has-hl {
     opacity: 1;
     filter: saturate(1);
     background: rgba(0, 0, 0, 0.34);

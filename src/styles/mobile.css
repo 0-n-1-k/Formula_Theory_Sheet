@@ -596,8 +596,63 @@
   }
 }
 
+/* ======================== MOBILE / LOW-POWER GPU PERFORMANCE ======================== */
+/* Replace stacked backdrop-filter blurs and full-viewport fixed ambient layers with
+   crisp matte fills on phones and touch devices to keep scrolling and theme flips at 60fps. */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  body::after,
+  .command-deck-field-canvas {
+    display: none !important;
+  }
 
+  .top-chrome,
+  #fmbar,
+  .command-deck,
+  .sidebar,
+  .sidebar-backdrop,
+  .term-switcher-menu,
+  .tools-dropdown,
+  .modal-backdrop,
+  #globalTooltip {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
 
+  .top-chrome,
+  #fmbar {
+    background: #0d0f15;
+  }
 
+  html[data-theme="light"] .top-chrome,
+  html[data-theme="light"] #fmbar {
+    background: #fbfaf7;
+  }
 
+  .command-deck {
+    background: #0c0e15 !important;
+  }
 
+  html[data-theme="light"] .command-deck {
+    background: #fbfaf7 !important;
+  }
+
+  .sidebar-backdrop {
+    background: rgba(3, 5, 10, 0.72);
+  }
+
+  html[data-theme="light"] .sidebar-backdrop {
+    background: rgba(15, 23, 42, 0.36);
+  }
+
+  /* Avoid promoting massive multi-card grids into temporary GPU textures on topic open */
+  .fmgrid,
+  details.fmt[open] > .fmgrid,
+  details.fmt[open] > .fmt-body {
+    animation: none;
+  }
+
+  /* Avoid hover transition repaints on cards during mobile theme flips */
+  .fmi {
+    transition: none;
+  }
+}

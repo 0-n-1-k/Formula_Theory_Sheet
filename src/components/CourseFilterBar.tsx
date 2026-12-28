@@ -8,12 +8,12 @@ import {
 import { buildReportTypoUrl } from '../utils/activeRecall';
 import buetAsciiLogo from '../assets/buet-ascii-logo.svg';
 import type { PersistedAppState, TabMode } from '../utils/storageSafety';
-import type { ThemeMode } from '../hooks/useThemeMode';
 import {
   DoomsdayDrawerClock,
   DoomsdayToggleButton,
 } from './DoomsdayClock';
 import { PWAInstallMenuItem } from './PWAControls';
+import { ThemeSettingsMenuItem, ThemeToggleButton } from './ThemeControls';
 
 export interface CourseFilterBarProps {
   activeTermConfig: TermConfig;
@@ -24,12 +24,10 @@ export interface CourseFilterBarProps {
   termMenuOpen: boolean;
   toolsOpen: boolean;
   persisted: PersistedAppState;
-  themeMode: ThemeMode;
   fmCount: number;
   thmCount: number;
   pracCount: number;
   masteryStats: { learnedCount: number; totalCount: number; pct: number };
-  onToggleTheme: (event?: React.MouseEvent<HTMLElement>) => void;
   onToggleSidebar: () => void;
   onToggleTermMenu: () => void;
   onCloseTermMenu: () => void;
@@ -61,12 +59,10 @@ export const CourseFilterBar = memo(function CourseFilterBar({
   termMenuOpen,
   toolsOpen,
   persisted,
-  themeMode,
   fmCount,
   thmCount,
   pracCount,
   masteryStats,
-  onToggleTheme,
   onToggleSidebar,
   onToggleTermMenu,
   onCloseTermMenu,
@@ -320,57 +316,7 @@ export const CourseFilterBar = memo(function CourseFilterBar({
             goalOpen={persisted.goalOpen}
             onToggle={onToggleGoal}
           />
-          <button
-            type="button"
-            id="themeToggleBtn"
-            className={`settings-icon-btn theme-toggle-btn${themeMode === 'light' ? ' is-light' : ''}`}
-            aria-label={themeMode === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-            aria-pressed={themeMode === 'light'}
-            data-tip={themeMode === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-            data-tip-tone="neutral"
-            onClick={(e) => onToggleTheme(e)}
-          >
-            <span className="theme-switch-track" aria-hidden="true">
-              <span className="theme-switch-thumb">
-                <svg
-                  className="theme-eclipse-svg"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <mask id="themeEclipseMask">
-                    <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
-                    <circle className="theme-eclipse-cutout" cx="16.5" cy="9.5" r="5.5" fill="#000000" />
-                  </mask>
-                  <circle
-                    className="theme-eclipse-core"
-                    cx="12"
-                    cy="12"
-                    r="5.2"
-                    fill="currentColor"
-                    mask="url(#themeEclipseMask)"
-                  />
-                  <g
-                    className="theme-eclipse-rays"
-                    stroke="currentColor"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                  >
-                    <line x1="12" y1="2.2" x2="12" y2="4.4" />
-                    <line x1="12" y1="19.6" x2="12" y2="21.8" />
-                    <line x1="2.2" y1="12" x2="4.4" y2="12" />
-                    <line x1="19.6" y1="12" x2="21.8" y2="12" />
-                    <line x1="5.07" y1="5.07" x2="6.63" y2="6.63" />
-                    <line x1="17.37" y1="17.37" x2="18.93" y2="18.93" />
-                    <line x1="17.37" y1="6.63" x2="18.93" y2="5.07" />
-                    <line x1="5.07" y1="18.93" x2="6.63" y2="17.37" />
-                  </g>
-                </svg>
-              </span>
-            </span>
-          </button>
+          <ThemeToggleButton />
           <div
             ref={toolsWrapRef}
             className={`tools-menu-wrap${toolsOpen ? ' open' : ''}`}
@@ -427,18 +373,7 @@ export const CourseFilterBar = memo(function CourseFilterBar({
               </button>
               <div className="dropdown-divider" />
               <div className="dropdown-sec-label">READING &amp; DISPLAY</div>
-              <button
-                type="button"
-                className={`dropdown-item${themeMode === 'light' ? ' active' : ''}`}
-                role="menuitem"
-                id="themeMenuBtn"
-                onClick={(e) => onToggleTheme(e)}
-              >
-                <span>Light mode</span>
-                <span className={`settings-toggle-pill${themeMode === 'light' ? ' is-on' : ''}`}>
-                  {themeMode === 'light' ? 'ON' : 'OFF'}
-                </span>
-              </button>
+              <ThemeSettingsMenuItem />
               <button
                 type="button"
                 className={`dropdown-item${persisted.singleCol ? ' active' : ''}`}

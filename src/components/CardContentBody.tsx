@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FormulaCardRecord } from '../utils/formulaSearch';
 import { formatReadableLists } from '../utils/formatReadableLists';
 import { highlightCppCodeToHtml } from '../utils/mathParser';
@@ -13,6 +13,34 @@ function textMatchesHighlightTokens(
   if (!text || !tokens || tokens.length === 0) return false;
   const lower = text.toLowerCase();
   return tokens.some((tok) => tok.length > 0 && lower.includes(tok.toLowerCase()));
+}
+
+// Single shared ResizeObserver across all spec pods so expanding topics never
+// creates hundreds of observers or triggers synchronous useLayoutEffect reflows.
+const specPodCallbacks = new WeakMap<Element, () => void>();
+let sharedSpecPodObserver: ResizeObserver | null = null;
+
+function observeSpecPod(el: Element, cb: () => void): () => void {
+  if (typeof ResizeObserver === 'undefined') {
+    const rafId = typeof window !== 'undefined' ? window.requestAnimationFrame(cb) : 0;
+    return () => {
+      if (rafId && typeof window !== 'undefined') window.cancelAnimationFrame(rafId);
+    };
+  }
+  if (!sharedSpecPodObserver) {
+    sharedSpecPodObserver = new ResizeObserver((entries) => {
+      for (let i = 0; i < entries.length; i++) {
+        const fn = specPodCallbacks.get(entries[i].target);
+        if (fn) fn();
+      }
+    });
+  }
+  specPodCallbacks.set(el, cb);
+  sharedSpecPodObserver.observe(el);
+  return () => {
+    specPodCallbacks.delete(el);
+    sharedSpecPodObserver?.unobserve(el);
+  };
 }
 
 interface ClampedSpecPodProps {
@@ -52,19 +80,16 @@ const ClampedSpecPod = memo(function ClampedSpecPod({
     setIsExpanded(false);
   }, [resetNonce]);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const el = contentRef.current;
     if (!el || effectiveExpanded) return;
 
     const measure = () => {
-      setIsOverflowing(el.scrollHeight > el.clientHeight + 2);
+      const overflowing = el.scrollHeight > el.clientHeight + 2;
+      setIsOverflowing((prev) => (prev === overflowing ? prev : overflowing));
     };
 
-    measure();
-    if (typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
+    return observeSpecPod(el, measure);
   }, [content, effectiveExpanded]);
 
   return (
@@ -498,7 +523,17 @@ export const CardContentBody = memo(function CardContentBody({
       ) : null}
 
       {!hideContext && presentation.footerPods.length > 0 ? (
-        <div className="fmdet">
+        <div
+          className={`fmdet${
+            activeHighlightTokens &&
+            activeHighlightTokens.length > 0 &&
+            presentation.footerPods.some((pod) =>
+              textMatchesHighlightTokens(pod.content, activeHighlightTokens)
+            )
+              ? ' has-hl'
+              : ''
+          }`}
+        >
           {presentation.footerPods.map((pod) => (
             <ClampedSpecPod
               key={`${pod.podClassName}-${pod.label}`}

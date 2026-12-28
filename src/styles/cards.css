@@ -10,6 +10,7 @@ details.fmt[open] > .fmt-body {
   background: rgba(6, 7, 11, 0.78);
   border-top: none;
   min-width: 0;
+  contain: style;
   animation: cardReveal var(--dur-med) var(--ease-out);
 }
 
@@ -44,12 +45,16 @@ body.single-col details.fmt[open] > .fmt-body,
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
   transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
 }
 
 .fs-search-hud .fmi,
 .fs-pinned-card,
-.fs-pinned-card .fmi {
+.fs-pinned-card .fmi,
+.card-focus-modal .fmi,
+.flashcard-modal .fmi {
   content-visibility: visible;
 }
 

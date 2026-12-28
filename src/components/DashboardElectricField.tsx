@@ -63,6 +63,13 @@ function prefersReducedMotion(): boolean {
   );
 }
 
+function isTouchOnlyDevice(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    Boolean(window.matchMedia?.('(hover: none), (pointer: coarse)').matches)
+  );
+}
+
 export const DashboardElectricField = memo(function DashboardElectricField({
   containerRef,
   course,
@@ -88,6 +95,7 @@ export const DashboardElectricField = memo(function DashboardElectricField({
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas || typeof window === 'undefined') return;
+    if (isTouchOnlyDevice()) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -222,6 +230,7 @@ export const DashboardElectricField = memo(function DashboardElectricField({
     };
 
     const updatePointer = (e: PointerEvent, isEnter: boolean) => {
+      if (e.pointerType === 'touch') return;
       const rect = container.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));

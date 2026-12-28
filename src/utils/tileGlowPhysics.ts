@@ -31,6 +31,13 @@ function prefersReducedMotion(): boolean {
   );
 }
 
+function isCoarseTouchPointer(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    Boolean(window.matchMedia?.('(hover: none), (pointer: coarse)').matches)
+  );
+}
+
 function clampPct(value: number): number {
   return Math.max(0, Math.min(100, value));
 }
@@ -164,6 +171,7 @@ function startTileLoop(el: HTMLElement, st: TileGlowState) {
 }
 
 export function handleDeckTileEnter(e: React.MouseEvent<HTMLElement>): void {
+  if (isCoarseTouchPointer()) return;
   const el = e.currentTarget;
   const st = getOrCreateTileState(el);
   const { x, y } = getRelativePointerPct(el, e.clientX, e.clientY);
@@ -189,6 +197,7 @@ export function handleDeckTileEnter(e: React.MouseEvent<HTMLElement>): void {
 }
 
 export function handleDeckTileMove(e: React.MouseEvent<HTMLElement>): void {
+  if (isCoarseTouchPointer()) return;
   const el = e.currentTarget;
   const st = getOrCreateTileState(el);
   const { x, y } = getRelativePointerPct(el, e.clientX, e.clientY);
@@ -205,6 +214,7 @@ export function handleDeckTileMove(e: React.MouseEvent<HTMLElement>): void {
 }
 
 export function handleDeckTileLeave(e: React.MouseEvent<HTMLElement>): void {
+  if (isCoarseTouchPointer()) return;
   const el = e.currentTarget;
   const st = getOrCreateTileState(el);
 

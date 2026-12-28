@@ -77,8 +77,8 @@ html[data-theme="light"] body::before {
 }
 
 html[data-theme="light"] body::after {
-  display: none;
-  background: none;
+  opacity: 0;
+  visibility: hidden;
 }
 
 /* ======================== CALIBRATED COURSE SIGNALS ======================== */
@@ -880,8 +880,7 @@ html[data-theme="light"] .fmi .fmdet {
 html[data-theme="light"] .fmi:hover .fmdet,
 html[data-theme="light"] .fmi:focus-within .fmdet,
 html[data-theme="light"] .fmi.revealed .fmdet,
-html[data-theme="light"] .fmi .fmdet:has(mark.fm-hl),
-html[data-theme="light"] .fmi .fmdet:has(mark.search-hl) {
+html[data-theme="light"] .fmi .fmdet.has-hl {
   background: #f2f1ec;
   border-top-color: rgba(15, 23, 42, 0.11);
 }
@@ -1292,15 +1291,20 @@ html[data-theme="light"] .fs-hud-drawer {
   transform: scale(1) rotate(0deg);
 }
 
-/* Suppress per-node CSS transitions during the single View Transition snapshot tick,
-   while letting the hardware switch thumb and eclipse SVG glide smoothly */
-html.is-theme-vt *:not(#themeToggleBtn):not(#themeToggleBtn *),
-html.is-theme-vt *:not(#themeToggleBtn):not(#themeToggleBtn *)::before,
-html.is-theme-vt *:not(#themeToggleBtn):not(#themeToggleBtn *)::after {
+/* Suppress per-surface CSS transitions on top-level chrome/cards during desktop View Transition
+   snapshot tick without using a universal * selector that invalidates thousands of KaTeX spans */
+html.is-theme-vt body,
+html.is-theme-vt .top-chrome,
+html.is-theme-vt #fmbar,
+html.is-theme-vt .command-deck,
+html.is-theme-vt .course-ledger-sheet,
+html.is-theme-vt .fmi,
+html.is-theme-vt .fmi .fmdet,
+html.is-theme-vt .sidebar {
   transition: none !important;
 }
 
-/* Compositor-only GPU Radial Aperture Polarity Sweep (zero per-card repaint) */
+/* Compositor-only GPU Radial Aperture Polarity Sweep (desktop high-power devices only) */
 @keyframes themeApertureSweep {
   from {
     clip-path: circle(0px at var(--theme-vt-x, 92vw) var(--theme-vt-y, 28px));
@@ -1321,21 +1325,8 @@ html.is-theme-vt *:not(#themeToggleBtn):not(#themeToggleBtn *)::after {
 }
 
 ::view-transition-new(root) {
-  animation: themeApertureSweep 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: themeApertureSweep 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
   z-index: 2;
-}
-
-/* Lightweight 6-surface fallback for browsers without View Transitions */
-html.is-theme-fallback,
-html.is-theme-fallback body,
-html.is-theme-fallback .top-chrome,
-html.is-theme-fallback #fmbar,
-html.is-theme-fallback .command-deck,
-html.is-theme-fallback .course-ledger-sheet {
-  transition:
-    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

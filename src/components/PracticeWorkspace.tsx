@@ -168,6 +168,10 @@ export const PracticeWorkspace = memo(function PracticeWorkspace({
   onStartDragPin,
   onStartResizePin,
 }: PracticeWorkspaceProps) {
+  if (hidden) {
+    return null;
+  }
+
   const termPracticeCatalog = getPracticeCatalogForTerm(activeTermConfig);
 
   if (termPracticeCatalog.length === 0) {
